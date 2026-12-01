@@ -1,0 +1,225 @@
+# backend/db/models.py
+"""
+Схема БД проекта ТРИЗ-Агент.
+
+Пять таблиц:
+- ``triz_terms``          — справочник терминов и понятий ТРИЗ;
+- ``solution_cases``      — база кейсов (условие задачи → найденное решение);
+- ``uncertain_solutions`` — очередь HITL: решения, требующие проверки эксперта;
+- ``solution_cache``      — кэш результатов подбора/решения;
+- ``users``               — пользователи сервиса.
+"""
+
+import uuid
+
+from sqlalchemy import (
+    Boolean,
+    Column,
+    DateTime,
+    Float,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.orm import declarative_base
+
+Base = declarative_base()
+
+
+class TrizTermDB(Base):
+    """Термин или понятие ТРИЗ (глоссарий)."""
+
+    __tablename__ = "triz_terms"
+
+    # id детерминированный: "<category>|<sha256(term)>", вычисляется в data-слое.
+    # Это позволяет повторному импорту CSV не создавать дубли:
+    # INSERT ... ON CONFLICT (id) DO NOTHING.
+    id = Column(String, primary_key=True)
+    term = Column(String, nullable=False)
+    definition = Column(Text, nullable=False)
+    category = Column(String, nullable=False, default="general")
+    source = Column(String, nullable=True)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+
+    __table_args__ = (
+        # Список терминов фильтруется по категории.
+        Index("ix_terms_category", "category"),
+    )
+
+
+class SolutionCaseDB(Base):
+    """Разобранный кейс: изобретательская задача и её решение."""
+
+    __tablename__ = "solution_cases"
+
+    # id детерминированный: "<industry>|<sha256(title)>".
+    id = Column(String, primary_key=True)
+    title = Column(String, nullable=False)
+    problem_text = Column(Text, nullable=False)
+    solution_text = Column(Text, nullable=False)
+    # Методы через запятую: "ifr,principles_40".
+    methods = Column(Text, nullable=False, default="")
+    industry = Column(String, nullable=False, default="general")
+    source = Column(String, nullable=True)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+
+    __table_args__ = (
+        Index("ix_cases_industry", "industry"),
+    )
+
+
+class UncertainSolution(Base):
+    """
+    Решение, в котором система не уверена.
+
+    Попадает в очередь HITL: эксперт подтверждает, исправляет или
+    отклоняет предложенный вариант.
+    """
+
+    __tablename__ = "uncertain_solutions"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    project_name = Column(String, nullable=False)
+    task_text = Column(Text, nullable=False)
+    desired_result = Column(Text, nullable=False)
+    proposed_solution = Column(Text, nullable=False)
+    # Рекомендованные методы через запятую.
+    recommended_methods = Column(Text, nullable=False, default="")
+    corrected_solution = Column(Text, nullable=True)
+    critic_score = Column(Float, nullable=True)
+    validation_passed = Column(Boolean, default=False)
+    status = Column(String, default="pending")
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+    confirmed_at = Column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    __table_args__ = (
+        # get_pending_examples / count_pending:
+        #   WHERE status='pending' ORDER BY created_at DESC
+        Index(
+            "ix_uncertain_status_created_at",
+            "status",
+            "created_at",
+        ),
+        # Очередь «только непрошедшие валидацию»:
+        #   WHERE validation_passed=false AND status='pending'
+        Index(
+            "ix_uncertain_validation_status",
+            "validation_passed",
+            "status",
+            "created_at",
+        ),
+    )
+
+
+class SolutionCache(Base):
+    """
+    Постоянный кэш результатов.
+
+    Ключ кэша:
+        (engine_used, eval_mode, model_used, task_text, desired_result)
+
+    - ``eval_mode`` разделяет режимы baseline / methods / rag / full;
+    - ``model_used`` разделяет прогоны на разных LLM, чтобы смена
+      ``LLM_MODEL`` не возвращала устаревшее решение;
+    - все ключевые колонки NOT NULL с сентинелом ``"unknown"``:
+      SQL считает NULL-ы различными в UNIQUE, поэтому NULL-колонка
+      молча разрешала бы дубли.
+    """
+
+    __tablename__ = "solution_cache"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    task_text = Column(Text, nullable=False)
+    desired_result = Column(Text, nullable=False)
+    solution = Column(Text, nullable=False)
+    recommended_methods = Column(Text, nullable=False, default="")
+    model_used = Column(
+        String,
+        nullable=False,
+        default="unknown",
+        server_default="unknown",
+    )
+    engine_used = Column(
+        String,
+        nullable=False,
+        default="unknown",
+        server_default="unknown",
+    )
+    eval_mode = Column(
+        String,
+        nullable=False,
+        default="unknown",
+        server_default="unknown",
+    )
+    hits = Column(Integer, default=1, nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "engine_used",
+            "eval_mode",
+            "model_used",
+            "task_text",
+            "desired_result",
+            name="unique_solution_engine_mode_model",
+        ),
+        # Standalone index on eval_mode: clear_cache() может фильтровать
+        # только по режиму, без фильтра по задаче.
+        Index("ix_cache_eval_mode", "eval_mode"),
+    )
+
+
+class User(Base):
+    """Пользователь сервиса."""
+
+    __tablename__ = "users"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    email = Column(String, unique=True, nullable=False)
+    username = Column(String, unique=True, nullable=False)
+    hashed_password = Column(String, nullable=False)
+    full_name = Column(String, nullable=True)
+    role = Column(String, default="user")
+    is_active = Column(Boolean, default=True)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+    updated_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
+
+    __table_args__ = (
+        # unique=True уже создаёт UNIQUE-индекс для email и username,
+        # поэтому отдельные Index(...) для них не нужны (иначе возможен
+        # DuplicateIndex при create_all).
+        Index("ix_users_role", "role"),
+    )
+
+    def __repr__(self):
+        return f"<User {self.email} ({self.role})>"
