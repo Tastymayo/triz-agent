@@ -1,0 +1,51 @@
+[tool.poetry]
+name = "triz-agent"
+version = "0.1.0"
+description = "TRIZ AI assistant: method selection and invention support"
+authors = ["Degustatory Mayoneza <twofangak@gmail.com>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.12"
+torch = {version = "^2.15.0", source = "pytorch-cpu"}
+fastapi = "^0.165.0"
+uvicorn = {extras = ["standard"], version = "^0.55.0"}
+python-dotenv = "^1.2.4"
+pydantic-settings = "^2.16.3"
+httpx = "^0.29.0"
+sqlalchemy = "^2.1.9"
+asyncpg = "^0.32.0"
+aiosqlite = "^0.22.1"
+python-multipart = "^0.0.34"
+passlib = {extras = ["bcrypt"], version = "^1.9.5"}
+python-jose = {extras = ["cryptography"], version = "^3.5.0"}
+email-validator = "^2.4.0"
+celery = "^5.7.0"
+redis = "^8.2.0"
+qdrant-client = "^1.20.0"
+python-json-logger = "^4.2.0"
+psycopg2-binary = "^2.9.13"
+sentence-transformers = "^6.3.0"
+rank-bm25 = "^0.2.2"
+nltk = "^3.10.4"
+
+[[tool.poetry.source]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-asyncio (>=1.5.0,<2.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "pytest-mock (>=3.17.0,<4.0.0)",
+    "black (>=26.10.1,<27.0.0)",
+    "mypy (>=2.4.1,<3.0.0)",
+    "ruff (>=0.17.6,<0.18.0)"
+]
