@@ -56,7 +56,7 @@
 - [x] Этап 3: база данных и Docker
 - [x] Этап 4: аутентификация
 - [x] Этап 5: мультиагентная система
-- [ ] Этап 6: данные
+- [x] Этап 6: данные
 - [ ] Этап 7: RAG
 - [ ] Этап 8: LLM
 - [ ] Этап 9: API
@@ -172,3 +172,45 @@ state = {
 state = asyncio.run(Supervisor().process(state))
 print(state["supervisor_final"], state["critic_score"])
 ```
+
+### База знаний
+
+База знаний ТРИЗ собирается из открытых источников (MIT) и хранится в
+`data/import/`. Подробное описание источников, лицензий и форматов —
+в [`data/import/README.md`](data/import/README.md).
+
+| Набор | Записей |
+| --- | ---: |
+| Глоссарий: базовые термины | 67 |
+| Глоссарий: 40 приёмов | 40 |
+| Глоссарий: 39 параметров | 39 |
+| Глоссарий: 67 стандартов | 67 |
+| Глоссарий: эффекты | 949 |
+| **Всего терминов** | **1162** |
+| Кейсы: таблица противоречий | 1190 |
+| Кейсы: стандартные решения | 67 |
+| Кейсы: проверенные эффекты | 54 |
+| **Всего кейсов** | **1311** |
+
+Импорт идемпотентен: id записи — детерминированный хеш естественного
+ключа, поэтому повторный запуск не создаёт дубликатов.
+
+```powershell
+# пересобрать нормализованные JSON из закреплённых источников (нужен интернет)
+python -m poetry run python scripts/import/build_triz_sources.py
+
+# импортировать всё в БД
+python -m poetry run python scripts/import/add_glossary.py
+python -m poetry run python scripts/import/add_cases.py
+
+# или только выбранные наборы
+python -m poetry run python scripts/import/add_glossary.py --builtin core,principles_40
+python -m poetry run python scripts/import/add_cases.py --builtin standards_67
+
+# срезы для оценки качества (10..1000)
+python -m poetry run python scripts/eval/prepare_eval_datasets.py
+```
+
+CSV/JSON-файлы своих терминов и кейсов подключаются через
+`--file`/`--csv`/`--json`; русские заголовки поддерживаются.
+
