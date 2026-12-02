@@ -49,7 +49,7 @@
 
 - [x] Этап 1: выбор темы и настройка окружения
 - [x] Этап 2: каркас приложения
-- [ ] Этап 3: база данных
+- [x] Этап 3: база данных и Docker
 - [ ] Этап 4: аутентификация
 - [ ] Этап 5: мультиагентная система
 - [ ] Этап 6: данные
@@ -84,7 +84,7 @@ ProjectA/
 
 ## Установка и запуск
 
-```bash
+```powershell
 # зависимости
 python -m poetry install
 
@@ -98,4 +98,17 @@ python -m poetry run python run.py
 python -m poetry run pytest tests/ -v
 ```
 
-Требования: Python 3.12, Poetry 2.x, Ollama с моделью `qwen2.5:7b`.
+Запуск с PostgreSQL в Docker:
+
+```powershell
+cd infrastructure
+# один раз: скопировать шаблон и задать пароль
+Copy-Item .env.example .env
+
+docker compose up -d --build
+docker compose ps                # оба сервиса должны быть healthy
+curl http://localhost:8000/health
+```
+
+Требования: Python 3.12, Poetry 2.x, Docker Desktop с WSL2,
+Ollama с моделью `qwen2.5:7b`.
