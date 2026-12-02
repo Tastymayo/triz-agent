@@ -33,12 +33,14 @@ logs/*
 # Local data (датасеты в data/import — коммитим)
 data/*
 !data/import/
-!data/import/*.csv
-!data/import/*.json
+!data/import/**
 !data/import/.gitkeep
 *.db
 *.sqlite
 *.sqlite3
+
+# Сгенерированные eval-датасеты (создаются скриптом)
+eval_datasets/
 
 # ML caches / models
 .cache/

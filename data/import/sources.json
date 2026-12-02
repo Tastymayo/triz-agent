@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "generated_by": "scripts/import/build_triz_sources.py",
+  "sources": {
+    "triz-engineering-solver": {
+      "repository": "https://github.com/Antropocosmist/triz-engineering-solver",
+      "commit": "251084f171508e774507c36140af55096213ad30",
+      "license": "MIT",
+      "files": [
+        "resources/39_parameters.md",
+        "resources/40_principles.md",
+        "resources/76_standard_solutions.md",
+        "resources/contradiction_matrix.json"
+      ]
+    },
+    "open-effects-catalog": {
+      "repository": "https://github.com/truinorva/open-effects-catalog",
+      "commit": "b242bbee6bac1c91abaea06e8525eda3ff7abd3c",
+      "license": "MIT",
+      "files": [
+        "effects/*.yaml"
+      ]
+    },
+    "russian-editorial-maps": {
+      "path": "data/import/i18n/",
+      "license": "собственная редакция проекта"
+    }
+  },
+  "counts": {
+    "glossary_entries": 1162,
+    "cases": 1311,
+    "matrix_cells": 1190,
+    "standards": 67,
+    "effects_total": 949,
+    "effects_reviewed_cases": 54
+  }
+}

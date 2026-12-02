@@ -1,0 +1,404 @@
+[
+  {
+    "term": "Стандарт 1.1.1. Синтез простого веполя",
+    "definition": "Два объекта S₁ и S₂ не взаимодействуют или взаимодействуют плохо. Решение: Ввести недостающее поле F или вещество, чтобы замкнуть триаду.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.1.2. Внутренний сложный веполь",
+    "definition": "Существующий веполь неэффективен, а изменять основные элементы нельзя. Решение: Ввести постоянную добавку в S₁ или S₂, чтобы получить внутреннюю смесь, взаимодействующую с F.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.1.3. Внешний сложный веполь",
+    "definition": "Веполь неэффективен, внутреннее изменение невозможно. Решение: Ввести отдельное третье вещество S₃ между S₁ и S₂ или вокруг них для передачи или изменения действия F.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.1.4. Веполь в среде",
+    "definition": "Система не допускает добавок или внешнего вещества. Решение: Использовать окружающую среду как S₃.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.1.5. Веполь в среде с добавкой",
+    "definition": "Среде не хватает нужного свойства. Решение: Модифицировать среду, введя добавки.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.1.6. Максимальный режим действия",
+    "definition": "Нужно интенсивное действие на S₂, но оно повредит S₁. Решение: Применить максимальный режим через промежуточное вещество S₃.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.1.7. Избирательное максимальное действие",
+    "definition": "Требуется минимальное действие в целом, но максимальное в нужных точках. Решение: Ввести вещество, локально создающее поле высокой интенсивности.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.1.8. Материалы с фазовым сигналом",
+    "definition": "Нужно включить или сообщить о действии при достижении порога. Решение: Использовать вещество, меняющее состояние (цвет, магнетизм, геометрию) при критическом пороге.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.2.1. Устранение третьим веществом",
+    "definition": "Поле F вызывает вредное взаимодействие S₁ и S₂. Решение: Ввести S₃, перехватывающее, экранирующее или нейтрализующее вредное действие при сохранении полезной функции.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.2.2. Устранение изменением существующих веществ",
+    "definition": "Вводить чужеродное вещество запрещено. Решение: Получить S₃ изменением, фазовым переходом или разделением самих S₁ или S₂.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.2.3. Отвод вредного действия третьим веществом",
+    "definition": "Вредное поле F достигает S₂. Решение: Добавить S₃, поглощающее или отводящее F до контакта с S₂.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.2.4. Контрполе",
+    "definition": "Вредное поле F нарушает работу системы. Решение: Приложить второе поле F₂, нейтрализующее F.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 1.2.5. Отключение магнетизма выше точки Кюри",
+    "definition": "Вредное взаимодействие опосредовано ферромагнетиком. Решение: Нагреть ферромагнетик выше температуры Кюри, чтобы разорвать связь.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.1.1. Цепной веполь",
+    "definition": "Простой веполь плохо управляется. Решение: Добавить F₂, действующее через промежуточное S₃.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.1.2. Двойной веполь",
+    "definition": "Нужно усилить или направить основное действие. Решение: Ввести второе независимое поле F₂ параллельно F₁.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.2.1. Замена неуправляемого поля управляемым",
+    "definition": "Поле плохо управляется. Решение: Перейти к более управляемому полю: гравитационное → механическое → тепловое → химическое → электрическое → магнитное → электромагнитное.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.2.2. Дробление вещества",
+    "definition": "Крупное S₂ недостаточно отзывчиво. Решение: Заменить массивное S₂ более дисперсной формой: стержень → гранулы → порошок → жидкость → газ.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.2.3. Динамизация статического поля",
+    "definition": "Непрерывное поле недостаточно эффективно. Решение: Перейти к импульсному, модулированному или резонансному действию; подобрать частоту.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.2.4. Структурирование поля",
+    "definition": "Однородное поле не даёт нужного эффекта. Решение: Заменить однородное поле структурированным: градиенты, периодические или стоячие волны.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.2.5. Структурирование вещества",
+    "definition": "Однородное вещество не обеспечивает нужных свойств. Решение: Заменить его структурированным: пористым, слоистым, градиентным, перфорированным.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.3.1. Ферромагнетик и магнитное поле",
+    "definition": "Механическое действие грубое и плохо управляется. Решение: Применить магнитное действие на ферромагнитный промежуточный элемент для бесконтактного точного управления.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.3.2. Феррочастицы в немагнитной среде",
+    "definition": "Среда не управляется магнитным полем. Решение: Диспергировать феррочастицы в жидкости, газе или полимере.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.3.3. Ферромагнитная жидкость",
+    "definition": "Нужно бесконтактно формовать, позиционировать или герметизировать среду. Решение: Использовать коллоидную суспензию феррочастиц в жидкости, управляемую внешним полем.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.3.4. Капиллярные и пористые структуры с ферровеществом",
+    "definition": "Нужен локальный магнитный отклик. Решение: Геометрически локализовать ферровещество в капиллярах или порах.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.3.5. Динамизация ферромагнитной системы",
+    "definition": "Статическое магнитное поле недостаточно. Решение: Применять импульсные, модулированные или вращающиеся магнитные поля.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.4.1. Согласование частот",
+    "definition": "Нужно усилить полезное действие. Решение: Согласовать частоту поля с собственной частотой вещества — использовать резонанс.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.4.2. Рассогласование частот",
+    "definition": "Нужно подавить вредную связь. Решение: Сместить частоту поля от собственной частоты соседнего вещества — использовать антирезонанс.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 2.4.3. Два периодических действия",
+    "definition": "Однопериодное действие ограничено. Решение: Использовать два периодических действия с разными, но связанными периодами: биения, модуляцию.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 3.1.1. Би- и полисистемы",
+    "definition": "Возможности одной системы исчерпаны. Решение: Объединить систему с одной или несколькими одинаковыми либо подобными системами.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 3.1.2. Развитие связей между элементами",
+    "definition": "Элементы би- или полисистемы слабо связаны. Решение: Связать их через общее вещество или поле.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 3.1.3. Увеличение различий между элементами",
+    "definition": "Одинаковые элементы ограничивают диапазон. Решение: Переходить от одинаковых к подобным, разнородным и противоположным элементам.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 3.2.1. Замена массивного вещества частицами",
+    "definition": "Массивное вещество не даёт нужных поверхностных явлений. Решение: Использовать порошки, гранулы, пены и гели с развитой поверхностью.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 3.2.2. Молекулярные и атомные явления",
+    "definition": "Макроуровень исчерпан. Решение: Использовать поверхностное натяжение, капиллярность, адсорбцию, катализ и фазовые переходы на границах.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 3.2.3. Поля на микроструктуру",
+    "definition": "Нужно управлять микроструктурой. Решение: Использовать электрическую поляризацию, магнитное выравнивание и термокапиллярные эффекты.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.1.1. Изменять, а не измерять",
+    "definition": "Величину трудно измерить напрямую. Решение: Заменить её легко измеримым прокси, преобразовав систему.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.1.2. Избегать измерения",
+    "definition": "Измерение сложно или ненадёжно. Решение: Перепроектировать систему так, чтобы величина не требовала измерения, например за счёт саморегулирования.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.2.1. Синтез измерительного веполя",
+    "definition": "Измерительного веполя нет. Решение: Ввести чувствительное вещество и поле, создав измерительный веполь.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.2.2. Использование копии объекта",
+    "definition": "Прямое измерение объекта затруднено. Решение: Измерять акустическую, оптическую, магнитную или тепловую копию, а не оригинал.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.2.3. Вещество-маркер",
+    "definition": "Нужно дистанционно регистрировать величину. Решение: Добавить краситель, флуоресцентный трассер, индикатор или радиоизотоп.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.2.4. Измерение поля объекта",
+    "definition": "Прямое измерение объекта неудобно. Решение: Измерять электрическое, магнитное или тепловое излучение объекта.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.3.1. Цепной измерительный веполь",
+    "definition": "Одно преобразование даёт слабый сигнал. Решение: Построить каскад преобразований, например тепловое → механическое → электрическое.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.3.2. Динамизация измерения",
+    "definition": "Разрешения недостаточно. Решение: Применять развёртку, сканирование, модуляцию и синхронное детектирование.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.3.3. Измерение производной или интеграла",
+    "definition": "Мгновенное значение малоинформативно. Решение: Измерять скорость изменения или накопленную величину.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.4.1. Магнитные явления для ферромагнетиков",
+    "definition": "Нужно обнаружить ферромагнитное вещество. Решение: Использовать датчики Холла, магнитосопротивление и вихревые токи.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.4.2. Намагничивание объекта",
+    "definition": "Нужно узнать состав или фазу объекта. Решение: Намагнитить объект: поле насыщения покажет состав, точка Кюри — фазу.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.4.3. Ферромагнитные добавки",
+    "definition": "Нужно обнаружить следы в немагнитной системе. Решение: Ввести ферромагнитные добавки-маркеры.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.5.1. Би- и полиизмерительные системы",
+    "definition": "Один датчик ограничен. Решение: Перейти к нескольким датчикам, разным модальностям и объединённым сенсорным массивам.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.5.2. Совмещение измерения с действием",
+    "definition": "Измерение требует отдельной операции. Решение: Сделать так, чтобы система сообщала о состоянии через собственное действие.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.5.3. Микроуровневое измерение",
+    "definition": "Обычные датчики не дают нужного разрешения. Решение: Перейти к измерению на молекулярном уровне и зондовой микроскопии.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 4.5.4. Самокоррекция измерения",
+    "definition": "Дрейф и рассогласование искажают результат. Решение: Ввести обратную связь для компенсации дрейфа и взаимную калибровку каналов.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.1.1. «Ничто» вместо вещества",
+    "definition": "Вводить вещество нельзя или не нужно. Решение: Использовать пустоты, полости, вакуум, пузыри и пены.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.1.2. Поле вместо вещества",
+    "definition": "Добавлять вещество запрещено. Решение: Использовать поле.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.1.3. Внешняя добавка",
+    "definition": "Нужно изменить систему, не модифицируя её навсегда. Решение: Применить внешнюю добавку, которая не остаётся в системе.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.1.4. Максимальная доза только там, где нужно",
+    "definition": "Большая доза вредна для остальной системы. Решение: Применять точечно, градиентно или с избирательной концентрацией.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.1.5. Исчезающее вещество",
+    "definition": "Введённое вещество не должно мешать после использования. Решение: Использовать сублимацию, растворение, испарение или биодеградацию.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.2.1. Существующее внутреннее поле",
+    "definition": "Вводить новое поле дорого или нельзя. Решение: Использовать отходное тепло, вибрацию и уже имеющиеся поля.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.2.2. Внешние поля среды",
+    "definition": "Нужно поле без дополнительных затрат. Решение: Использовать гравитацию, фоновое электромагнитное излучение, солнце и ветер.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.2.3. Поля соседних надсистем",
+    "definition": "Собственных полей недостаточно. Решение: Использовать поля, создаваемые соседними надсистемами.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.3.1. Фазовые переходы",
+    "definition": "Нужно эффективное взаимодействие поля и вещества. Решение: Использовать переходы твёрдое ↔ жидкое ↔ газообразное.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.3.2. Двухфазные состояния",
+    "definition": "Требования к системе меняются в процессе. Решение: Использовать смеси льда и воды, газожидкостные аэрозоли и пористые структуры с жидкостью.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.3.3. Явления при переходе",
+    "definition": "Нужен резкий отклик на достижение условия. Решение: Использовать изменение объёма, теплоты, магнитных свойств или скачок проводимости.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.4.1. Самоуправляемые переходы",
+    "definition": "Нужно управление по порогу без датчика. Решение: Использовать явление с порогом, совпадающим с нужной точкой: точка Кюри, стеклование, эвтектика.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.4.2. Усиление слабых сил обратной связью",
+    "definition": "Полезный сигнал слишком слаб. Решение: Использовать лазерную генерацию, лавинные фотодиоды и цепные реакции.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.4.3. Преобразование энергии на пороге",
+    "definition": "Нужно преобразовать энергию в удобную форму. Решение: Использовать пьезоэлектрический, фотоэлектрический, термоэлектрический или магнитострикционный эффект.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.5.1. Самогенерация полезного вещества",
+    "definition": "Нужное вещество дорого или недоступно. Решение: Получать его из побочного продукта системы.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.5.2. Противоположное вещество для нейтрализации вреда",
+    "definition": "Вредное вещество нужно нейтрализовать. Решение: Использовать противоположное вещество: кислоту и основание, окислитель и восстановитель.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "Стандарт 5.5.3. Получение частиц разложением",
+    "definition": "Нужны частицы вещества. Решение: Получать их электролизом, абляцией, распылением или плазменным разрядом.",
+    "category": "standard",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/76_standard_solutions.md@251084f171508e774507c36140af55096213ad30"
+  }
+]

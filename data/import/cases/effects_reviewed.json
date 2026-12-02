@@ -1,0 +1,434 @@
+[
+  {
+    "title": "Эффект: Acoustic levitation",
+    "problem_text": "Требуется реализовать функцию: hold → liquid, hold → particles, move → liquid, move → particles, orient → liquid, orient → particles, orient → solid.",
+    "solution_text": "A sample such as polystyrene beads or water droplets can be made to levitate by standing ultrasonic waves. The standing wave field is based on forces acting on the levitating body in the alternating pressure field of the ultrasonic waves. Пример применения: Ultrasonic air bearings",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/acoustic-levitation.yaml"
+  },
+  {
+    "title": "Эффект: Acoustic streaming",
+    "problem_text": "Требуется реализовать функцию: deform → gas, mix → gas, mix → liquid, move → gas, move → liquid, move → particles, vibrate → gas, vibrate → liquid, vibrate → solid.",
+    "solution_text": "Acoustic streaming refers to a time-averaged, steady motion of liquids or gases induced by sound waves. Due to the attenuation of sound in the medium or near a boundary surface, momentum is transferred, so that a permanent flow is superimposed on the rapid oscillations. This effect can be observed, for example, in the vicinity of ultrasound sources or as flow vortices in the standing sound field of a Kundt's tube. Пример применения: Kundt's tube",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/acoustic-streaming.yaml"
+  },
+  {
+    "title": "Эффект: Air Classification",
+    "problem_text": "Требуется реализовать функцию: dilute → particles, remove → particles, separate → particles. Ограничения: Excessive moisture causes particles to agglomerate, which prevents separation based on individual physical properties. Nearly identical settling velocities among different materials impede a clean fractionation.",
+    "solution_text": "An upward gas stream generates aerodynamic drag forces on particles that counteract gravity. Because these forces depend on the geometry, mass, and aerodynamics of the solids, light or large-surface particles ascend while heavy or compact ones sink. Separation occurs within the fluid medium based on the settling of velocity to flow velocity. Пример применения: Circulating air classifier for cement grinding, cascade classifier for plastic sorting, zig-zag classifier for shredder light fraction, air separation channel in municipal waste recycling, seed winnower",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/air-classification.yaml"
+  },
+  {
+    "title": "Эффект: Archimedes' screw",
+    "problem_text": "Требуется реализовать функцию: move → liquid, move → particles, remove → liquid, remove → particles.",
+    "solution_text": "The Archimedes' screw is mainly known from children's playgrounds, where it is used to transport water upwards with a rotating movement. Пример применения: Screw conveyor",
+    "methods": "effects",
+    "industry": "geometry",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/archimedes-screw.yaml"
+  },
+  {
+    "title": "Эффект: Barometric Flow",
+    "problem_text": "Требуется реализовать функцию: move → liquid. Ограничения: The effect stops if air enters the tubing system or if the highest point of the conduit exceeds the maximum geodetic suction lift of the respective liquid.",
+    "solution_text": "The siphon effect enables the automatic transfer of a liquid from a higher reservoir to a lower one across an intervening barrier. This is achieved using a pre-filled pipe or hose, where the difference in hydrostatic pressure between the two liquid levels drives a continuous flow. Once the flow is initiated, the falling liquid column in the longer discharge arm creates a partial vacuum that continuously draws in new medium. Пример применения: U-bend odour trap under a sink, siphoning a vehicle fuel tank",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/barometric-flow.yaml"
+  },
+  {
+    "title": "Эффект: Capillary action",
+    "problem_text": "Требуется реализовать функцию: absorb → liquid, hold → liquid, move → liquid.",
+    "solution_text": "The capillary effect causes liquids to rise or fall on their own in narrow tubes, crevices, or pores relative to the surrounding liquid level. Surface tension and the wetting of the adjacent solid surface are crucial in this process, together determining the direction and strength of the effect. This allows, for example, water to penetrate absorbent paper or melted wax to reach the flame through a candle wick. Пример применения: Candle wick, fountain pen, paper, blood sampling, soldering, cleaning cloth",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/capillary-action.yaml"
+  },
+  {
+    "title": "Эффект: Cavitation",
+    "problem_text": "Требуется реализовать функцию: destroy → liquid, disassemble → liquid, expand → liquid, mix → liquid, remove → liquid, remove → solid, vibrate → liquid. Ограничения: The effect does not occur if the static pressure in the system remains constantly above the material-specific vapor pressure of the liquid or if high viscosity prevents rapid bubble growth.",
+    "solution_text": "Local pressure drops in flowing liquids lead to the formation of vapor bubbles as soon as the static pressure falls below the vapor pressure. If the pressure rises again further downstream, the vapor condenses abruptly and the cavities collapse implosively. This collapse generates extreme, localized pressure pulses and liquid jets with high destructive power. Пример применения: Ultrasonic cleaning bath, ultrasonic scaler, shockwave lithotripter, supercavitating torpedo, homogenizer, cavitation reactor",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/cavitation.yaml"
+  },
+  {
+    "title": "Эффект: Centrifugal force",
+    "problem_text": "Требуется реализовать функцию: hold → liquid, move → liquid, remove → liquid, rotate → liquid, separate → liquid, separate → particles.",
+    "solution_text": "Centrifugal force describes an outward inertial effect that occurs from the perspective of an observer that co-rotates. Its magnitude increases proportionally to the body mass and the distance from axis of rotation, and quadratically with the angular velocity of the reference system. This effect is clearly demonstrated by a swing ride, whose seats swing outward during rotation. Пример применения: Separation of water and lettuce in a salad spinner; Washing machine spin cycle; Two-wheeler rider leaning into a curve; Rotating liquid rising up the walls of the glass; Roller coaster; Centrifugal clutch; Centrifuge; Centrifugal governor",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/centrifugal-force.yaml"
+  },
+  {
+    "title": "Эффект: Coriolis effect",
+    "problem_text": "Требуется реализовать функцию: dilute → particles, move → gas, move → liquid, orient → solid, rotate → gas, rotate → liquid, rotate → particles, rotate → solid.",
+    "solution_text": "The Coriolis force describes an apparent deflection of moving bodies from the perspective of a co-rotating observer. Unless the movement occurs exclusively along the axis of rotation, this inertial force acts transversely to the direction of movement and thereby changes the direction, but not directly the speed. On Earth, the Coriolis effect primarily influences large-scale air and ocean currents, thus shaping the circulation in the atmosphere and oceans. Пример применения: Coriolis mass flow meter, Coriolis scale, centrifugal pumps, gyroscopes",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/coriolis-effect.yaml"
+  },
+  {
+    "title": "Эффект: Desublimation",
+    "problem_text": "Требуется реализовать функцию: change-phase → gas, change-phase → solid, join → gas, produce → solid, remove → gas. Ограничения: Requires system pressures and temperatures strictly below the triple point. Exceeding these thresholds causes the material to melt or transition primarily into the liquid phase.",
+    "solution_text": "A substance transitions directly from the gaseous to a new solid state at pressures and temperatures below its triple point. This exothermic phase transition releases the enthalpy of sublimation without creating an intermediate liquid phase. Crystallization usually occurs on cool surfaces or condensation nuclei. Пример применения: Electron beam evaporation, thermal evaporation, ice deposition on the condenser during freeze-drying",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/deposition-phase-transition.yaml"
+  },
+  {
+    "title": "Эффект: Dielectrophoresis",
+    "problem_text": "Требуется реализовать функцию: hold → liquid, move → liquid, move → particles, orient → liquid, orient → particles, separate → liquid, separate → particles. Ограничения: Very small particles below the micrometer scale evade manipulation because thermal Brownian motion overrides the acting force. Additionally, highly conductive media shield the electric field and prevent polarization.",
+    "solution_text": "A non-uniform electric field polarizes neutral particles within a medium, thereby inducing a dipole moment. The unequal field strengths at the poles of the particle result in a net force that moves the particle along the field gradient. Depending on the relative polarizability of medium and particle, the latter migrates toward regions of higher or lower field intensity. Пример применения: Dielectrophoretic field cage, cell sorter, nanowire alignment device, virus detection system, impedance spectroscopy chip",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/dielectrophoresis.yaml"
+  },
+  {
+    "title": "Эффект: Electroosmotic flow",
+    "problem_text": "Требуется реализовать функцию: move → liquid, orient → liquid.",
+    "solution_text": "In an electric field, liquid moves. Occurs in capillaries under the application of a voltage. Пример применения: Nanopump",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/electro-osmotic-flow.yaml"
+  },
+  {
+    "title": "Эффект: Electroactive Polymers (EAP)",
+    "problem_text": "Требуется реализовать функцию: deform → solid, expand → solid, move → solid, vibrate → solid. Ограничения: Dielectric types require operating voltages in the kilovolt range. Ionic types function at low voltages but depend on a wet environment and exhibit slow response times.",
+    "solution_text": "Electroactive polymers undergo a change in shape or size when an electric voltage is applied. This deformation is driven either by the migration of ions within the material or by electrostatic forces between electrodes that compress the polymer. Пример применения: Artificial muscle, adaptive building shading, adjustable optical aperture, acoustic transducer, piezoelectric sensor",
+    "methods": "effects",
+    "industry": "materials science",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/electroactive-polymers-eap.yaml"
+  },
+  {
+    "title": "Эффект: Electrohydrodynamic (EHD) Flow",
+    "problem_text": "Требуется реализовать функцию: cool → solid, move → gas, move → liquid, move → particles, rotate → gas, rotate → liquid, rotate → particles, rotate → solid. Ограничения: The process requires a minimum field strength for ionization and fails if the electrical conductivity of the medium is too high, which causes a short circuit.",
+    "solution_text": "An electric field exerts forces on charged particles or polarizable molecules within a fluid, thereby inducing motion. This direct interaction between the field and the charge carriers generates a mechanical flow without any moving parts. Пример применения: Electrohydrodynamic ion-drag blower, Electrohydrodynamic thruster, Microfluidic pump, Electrostatic paint sprayer, Electrospinning",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/electrohydrodynamic-ehd-flow.yaml"
+  },
+  {
+    "title": "Эффект: Electrophoresis",
+    "problem_text": "Требуется реализовать функцию: concentrate → liquid, hold → liquid, move → liquid, move → solid, separate → liquid.",
+    "solution_text": "In electrophoresis, an electric field causes charged particles or molecules to move in a directed motion relative to the surrounding medium. How fast they migrate depends, among other things, on their charge, their size, and the properties of the carrier material. These differences make it possible, for example, to separate DNA fragments or proteins from one another in a gel and subsequently analyze them. Пример применения: Analysis in biology and medicine, preparative protein purification",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/electrophoresis.yaml"
+  },
+  {
+    "title": "Эффект: Electrophoretic Expansion (Electro-osmosis)",
+    "problem_text": "Требуется реализовать функцию: expand → liquid, move → liquid, separate → liquid. Ограничения: The effect is restricted to narrow channels or pores in the nanometer to micrometer range, as viscous friction and bulk volume effects dominate in larger dimensions. Additionally, electrically conductive wall materials short-circuit the required electric field.",
+    "solution_text": "An electrochemical double layer with excess ions forms in a liquid adjacent to a charged solid surface. Applying an electric field parallel to this interface causes these mobile charge carriers to migrate, dragging the surrounding fluid along via viscous shear. This generates a uniform flow profile across the entire cross-section of thin channels. Пример применения: capillary electrophoresis, electroosmotic micropump, electro-osmotic damp-proofing, clay dewatering system",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/electrophoretic-expansion-electro-osmosis.yaml"
+  },
+  {
+    "title": "Эффект: Electrostatic Levitation",
+    "problem_text": "Требуется реализовать функцию: hold → particles, move → particles, move → solid, stabilise → particles, vibrate → particles. Ограничения: The process fails in a vacuum with uncharged objects or those that rapidly discharge to the environment. Very heavy objects require extremely high electric field strengths, which lead to electrical breakdown.",
+    "solution_text": "An electric field counteracts the gravitational force of an electrically charged object and keeps it suspended. Since static charge configurations cannot provide stable equilibrium as described in Earnshaw's theorem, an active control system continuously adjusts the field strength. Пример применения: Millikan oil drop experiment, gyroscope suspension in Gravity Probe B, electrostatic levitation furnace, electrostatic dust fountain on the Moon",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/electrostatic-levitation.yaml"
+  },
+  {
+    "title": "Эффект: Electrowetting",
+    "problem_text": "Требуется реализовать функцию: hold → liquid, move → liquid, orient → liquid, separate → liquid.",
+    "solution_text": "Electrowetting refers to the targeted modification of the wetting behavior of liquids by applying an electrical voltage. This usually reduces the contact angle of a droplet, causing it to spread flatter and cover a larger area. The effect enables, for example, electrically controllable liquid lenses whose focal length is adjusted by changing the shape of the liquid. Пример применения: Microfluidics, liquid lens, smartphone, endoscope, barcode scanner",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/electrowetting.yaml"
+  },
+  {
+    "title": "Эффект: Entrainment",
+    "problem_text": "Требуется реализовать функцию: change-phase → liquid, move → liquid, separate → gas. Ограничения: The effect requires a minimum gas velocity to overcome the surface tension of the liquid. With highly viscous media or extremely low flow velocities, entrainment does not occur.",
+    "solution_text": "A flowing gas phase entrains fine droplets upon contact with a liquid surface or when passing through a liquid. This occurs due to shear forces at the phase interface that agitate the liquid and detach particles from the liquid phase. The result is a two-phase mixture of gas and dispersed liquid droplets. Пример применения: Tray column, evaporator system, gas scrubber, wet scrubber, steam drum, spray nozzle carburetor",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/entrainment.yaml"
+  },
+  {
+    "title": "Эффект: Exothermic reaction",
+    "problem_text": "Требуется реализовать функцию: heat → liquid, keep-temp → liquid, produce → gas. Ограничения: The release stops as soon as the starting materials are completely consumed or the temperature reaches a level where the chemical bonds of the end products are thermally cleaved again.",
+    "solution_text": "This chemical or nuclear process releases energy to the environment because the final products have a lower energy level than the starting materials. Most often, this excess energy manifests as a spontaneous heating of the system. Often only a small activation energy is required to start the process, after which it continues independently. Пример применения: Aluminothermic welding, concrete hydration, hand warmer, nuclear fission reactor, hydrogen combustion, polyurethane foaming",
+    "methods": "effects",
+    "industry": "chemistry",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/exothermic-reaction.yaml"
+  },
+  {
+    "title": "Эффект: Freezing",
+    "problem_text": "Требуется реализовать функцию: change-phase → liquid, hold → liquid, preserve → liquid. Ограничения: The process requires that sufficient heat can be extracted from the system, and under extremely high pressure, the transition point shifts to significantly lower temperatures.",
+    "solution_text": "This physical process describes the transition of a substance from a liquid to a solid state through the extraction of thermal energy. During this phase change, the molecules usually arrange themselves into a rigid lattice structure, while the temperature of the system remains stable until solidification is complete. For most substances, this is accompanied by a decrease in volume and an increase in density. Пример применения: Food preservation by deep-freezing",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/freezing.yaml"
+  },
+  {
+    "title": "Эффект: Friction",
+    "problem_text": "Требуется реализовать функцию: hold → solid, move → solid, stop → solid. Ограничения: At extremely high temperatures, the contact surfaces melt, which alters the material properties. Extremely smooth surfaces in a vacuum lead to adhesion, which blocks movement instead of merely inhibiting it.",
+    "solution_text": "When two solid bodies or particles touch under pressure, a force acts on the contact surfaces against the direction of relative motion. This force inhibits the sliding, rolling, or static adhesion of the partners. Overcoming this resistance requires mechanical work, which is converted into heat or deformation. Пример применения: Disc brake, tire tread, friction clutch, plain bearing, V-belt, sandpaper, cable winch",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/friction.yaml"
+  },
+  {
+    "title": "Эффект: Gelation",
+    "problem_text": "Требуется реализовать функцию: change-phase → liquid, hold → liquid, join → liquid. Ограничения: Physically cross-linked gels (e.g., made from gelatin or pectin) liquefy again upon heating and release the liquid. Covalently cross-linked gels, on the other hand, are irreversible: The network no longer dissolves, but it can swell. Gelation only sets in when the cross-linking reaches a critical conversion level.",
+    "solution_text": "Liquid systems transform into an elastic, three-dimensional network through the cross-linking of macromolecules or particles. This structure immobilizes the surrounding medium, causing the viscosity to rise abruptly and creating a viscoelastic system between liquid and solid. The transition occurs at the gel point via either physical interactions or covalent chemical bonds. Пример применения: Gel electrophoresis, hair gel, toothpaste, pudding, non-drip paint, gel filling in bicycle saddles, gel pen ink, pharmaceutical gels",
+    "methods": "effects",
+    "industry": "chemistry",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/gelation.yaml"
+  },
+  {
+    "title": "Эффект: High-shear Mixing",
+    "problem_text": "Требуется реализовать функцию: disassemble → liquid, mix → liquid. Ограничения: Extremely high-viscosity pastes cause flow disruption, preventing the material from feeding into the mixing zone. High polymers or delicate cellular structures are destroyed by the mechanical stress.",
+    "solution_text": "A fast-spinning impeller creates extreme velocity differentials within the fluid in combination with a stationary stator. The resulting shear forces break down particles or droplets and distribute them throughout a continuous phase. A narrow clearance between rotor and stator maximizes the shear rate within a confined space. Пример применения: Rotor-stator homogenizer, Inline shear disperser, Wet comminution mill, Colloid mill, High-shear granulator, Inline powder inductor",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/high-shear-mixing.yaml"
+  },
+  {
+    "title": "Эффект: Hydrostatic Pressure",
+    "problem_text": "Требуется реализовать функцию: compress → liquid, detect → liquid, hold → liquid, measure → liquid. Ограничения: The linear relationship no longer holds during extreme depth changes in gases due to their compressibility, or under extreme pressures that alter the density of liquids.",
+    "solution_text": "In a static fluid, the gravitational force of the overhead mass generates a mechanical pressure that propagates uniformly in all directions. This pressure increases linearly with the depth and density of the medium and always acts perpendicular to any contacting surface. Since fluids at rest cannot transmit shear stresses, the state of stress remains purely isotropic. Пример применения: Hydraulic press, vehicle lift",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/hydrostatic-pressure.yaml"
+  },
+  {
+    "title": "Эффект: Impeller Mixing",
+    "problem_text": "Требуется реализовать функцию: mix → particles, move → gas, move → liquid. Ограничения: The process reaches its limits with extremely highly viscous or pasty media, as sufficient flow fields can no longer develop under these conditions.",
+    "solution_text": "By rotating mechanical mixing tools inside a vessel, kinetic energy is transferred to fluid media. This generates currents and turbulence that accelerate mass and heat transfer processes and homogenize phases. Пример применения: Stirred-tank reactor in the chemical industry",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/impeller-mixing.yaml"
+  },
+  {
+    "title": "Эффект: Induction heating",
+    "problem_text": "Требуется реализовать функцию: heat → liquid, heat → solid. Условия: Only electrically conductive material can be heated this way.",
+    "solution_text": "Induction heating generates eddy current losses in electrically conductive materials, which heat the material. For this purpose, induction heaters are used, which generate an alternating magnetic field with a coil through which an alternating current flows, inducing eddy currents in the material. In ferromagnetic materials below the Curie temperature, hysteresis losses occur. Пример применения: Induction cooking, targeted heating for hardening, tool-less wire drawing, active thermography, plasma generation",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/induction-heating.yaml"
+  },
+  {
+    "title": "Эффект: Joule-Thomson Effect",
+    "problem_text": "Требуется реализовать функцию: change-phase → gas, cool → gas, cool → particles, cool → solid, expand → gas. Ограничения: No temperature change occurs in ideal gases due to the absence of particle interactions. Furthermore, the cooling effect reverses into heating if the starting temperature is above the specific inversion temperature of the respective gas.",
+    "solution_text": "A real gas changes its temperature when it flows through a throttling restriction without heat exchange with the environment, undergoing a drop in pressure. This temperature change is based on intermolecular forces and the flow work of the gas during isenthalpic expansion. Depending on the initial temperature and the type of gas, the process results in either cooling or heating. Пример применения: Linde-process liquefier, snowmaking gun, dry ice production device, compressed gas deodorant spray, whipped cream dispenser",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/joule-thomson-effect.yaml"
+  },
+  {
+    "title": "Эффект: Kundtsches Staubrohr",
+    "problem_text": "Требуется реализовать функцию: move → liquid. Ограничения: Excessively heavy particles cannot be displaced by the acoustic energy, whereas overly high sound amplitudes cause uncontrolled turbulent dispersion of the powder.",
+    "solution_text": "Sound waves excite fine particles inside a closed tube into vibration. The particles accumulate at the points of minimal movement, thereby visualizing the nodes of a standing wave. Пример применения: Sound velocity meter, resonance frequency meter, acoustic demonstration apparatus, wavelength meter",
+    "methods": "effects",
+    "industry": "general",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/kundtsches-staubrohr.yaml"
+  },
+  {
+    "title": "Эффект: Magnetic Levitation (Maglev)",
+    "problem_text": "Требуется реализовать функцию: hold → solid, move → solid, rotate → solid. Ограничения: In passive systems without superconductors, low load capacities limit the application to lightweight objects. Active systems require a continuous power supply and fail instantly during power outages or sensor malfunctions.",
+    "solution_text": "Magnetic levitation counteracts gravitational force of an object using non-contact magnetic forces to suspend it in space. Since purely static magnetic fields do not allow for constant equilibrium according to Earnshaw's theorem, stability is enforced by control loops, diamagnetic materials, superconductivity, or dynamic effects such as eddy currents. This eliminates any mechanical friction between the levitating body and its surroundings. Magnetic forces counteract the force of gravity. Пример применения: Maglev train, Magnetic bearing, Induction cold crucible, Magnetic coupling for balances, Zippe-type centrifuge",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/magnetic-levitation-maglev.yaml"
+  },
+  {
+    "title": "Эффект: Magnetic Stirring",
+    "problem_text": "Требуется реализовать функцию: mix → liquid, move → liquid, move → particles, rotate → gas, rotate → liquid, rotate → particles, rotate → solid. Ограничения: The process reaches its limits with highly viscous media, as the frictional forces exceed the magnetic coupling force, causing the stirring element to decouple. Furthermore, power transmission is severely restricted by thick vessel walls or highly shielding materials.",
+    "solution_text": "A contactless mixing method where an externally generated, rotating magnetic field drives a magnetic element inside a vessel. This coupling sets the surrounding liquid in motion without any direct mechanical connection to the outside. This allows for hermetically sealed stirring without wear-prone shaft seals. Пример применения: Magnetic stirrer in the chemistry lab, reaction mixture under inert gas, sterile media preparation in pharmaceuticals",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/magnetic-stirring.yaml"
+  },
+  {
+    "title": "Эффект: Magnetohydrodynamics (MHD)",
+    "problem_text": "Требуется реализовать функцию: deform → gas, heat → gas, move → gas, move → liquid, stabilise → liquid, vibrate → liquid.",
+    "solution_text": "The magnetohydrodynamic effect describes a interaction between magnetic fields and electrically conductive fluids or plasmas. If an electric current flows through such a medium, the Lorentz force in a magnetic field can drive, decelerate, or redirect its flow. This principle is used, for example, for pumping liquid metals and in experimental marine propulsion systems that operate without mechanically moving propulsion parts. Пример применения: Magnetic confinement fusion, plasma confinement, liquid-metal cooling in nuclear reactors, electromagnetic casting",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/magnetohydrodynamics-mhd.yaml"
+  },
+  {
+    "title": "Эффект: Magnus Effect",
+    "problem_text": "Требуется реализовать функцию: move → solid, rotate → solid. Ограничения: The force effect collapses if the flow velocity is too low or if the viscosity of the medium prevents the formation of the boundary layer. At extremely high rotational speeds or rough surfaces, the flow may detach prematurely, weakening or reversing the effect.",
+    "solution_text": "A rotating round body in a passing fluid or gas experiences a force perpendicular to the direction of flow. On the side where the surface of the body moves in the direction of the flow, the flow velocity increases, while it decreases on the opposite side. The resulting pressure difference deflects the body laterally. Пример применения: Flettner rotor, Flettner double rotor, Flettner rotor wing, spin-stabilized projectile, curveball, topspin tennis ball, dimpled golf ball",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/magnus-effect.yaml"
+  },
+  {
+    "title": "Эффект: Marangoni effect",
+    "problem_text": "Требуется реализовать функцию: deform → liquid, mix → liquid, move → liquid, orient → liquid.",
+    "solution_text": "The Marangoni effect refers to a fluid flow caused by local differences in surface tension. Triggers include, for example, temperature differences or an uneven distribution of substances, whereby the liquid flows along the surface towards areas of higher surface tension. A well-known example is the tears of wine, where the evaporation of alcohol pulls liquid up the glass wall before it runs back down in droplets. Пример применения: Marangoni drying of wafers",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/marangoni-effect.yaml"
+  },
+  {
+    "title": "Эффект: Mechanical Sieving",
+    "problem_text": "Требуется реализовать функцию: orient → particles, separate → particles, vibrate → particles. Ограничения: Wet, sticky, or agglomerating material adheres to the screen media and blinds the openings. Meshes with openings under approximately 20 µm are not available, preventing the classification of finer dusts. Elongated, flat, or fibrous particles pass through or are retained depending on their orientation, which blurs the cut point. In drives with unbalanced masses, the stroke amplitude decreases as the load on the deck increases.",
+    "solution_text": "Mechanical screening separates a granular mixture based on particle size using perforated plates or wire mesh. Vibrating screen decks, a rotor, or an air stream continuously tumble the material so that grains smaller than the mesh size fall through the openings. Material that is too coarse remains on top and is discharged separately. Пример применения: Sorting gravel, sand, and crushed stone by grain size in a building materials plant, separating coarse lumps upstream of the crusher, sieving flour and sugar in food production, dewatering wet bulk solids, determining particle size distribution of samples in the laboratory.",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/mechanical-sieving.yaml"
+  },
+  {
+    "title": "Эффект: Microwave heating",
+    "problem_text": "Требуется реализовать функцию: heat → liquid, heat → solid, remove → liquid, remove → solid. Условия: Water must be present.",
+    "solution_text": "In microwave heating, a material absorbs energy from electromagnetic waves and converts it into heat. The rapidly alternating electric field induces rotational movements particularly in polar molecules such as water, whereby their interactions with neighboring molecules contribute to the heating. Since the radiation can penetrate into the material, heat is also generated below the surface, which is used for heating food as an example. Пример применения: Microwave oven, therapeutic tissue heating, industrial drying, curing of fibre-reinforced composites instead of an autoclave",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/microwave-heating.yaml"
+  },
+  {
+    "title": "Эффект: Osmosis",
+    "problem_text": "Требуется реализовать функцию: absorb → liquid, concentrate → liquid, dilute → liquid, remove → liquid, remove → solid, separate → liquid. Ограничения: The membrane must be permeable to the solvent but impermeable to the dissolved particles. Excessive concentration differences require extremely pressure-resistant membranes and equipment.",
+    "solution_text": "A solvent moves naturally through a semipermeable membrane toward the side with a higher concentration of dissolved substances. This flow occurs along a gradient of chemical potential and continues until equilibrium is reached. As a result, mechanical pressure builds up on the side with the higher concentration. Пример применения: Seawater desalination by reverse osmosis, dialyzer, osmotic power plant, food preservation by salting, molar mass determination via membrane osmometry",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/osmosis.yaml"
+  },
+  {
+    "title": "Эффект: Peristalsis",
+    "problem_text": "Требуется реализовать функцию: compress → liquid, move → liquid. Ограничения: There is no general temperature or size limit for peristalsis as a transport principle. Transport fails when the traveling constriction no longer generates sufficient propulsion or the channel does not open sufficiently afterwards.",
+    "solution_text": "Peristalsis refers to coordinated muscle movements in hollow organs that transport or mix their contents. In directional transport, successive sections of the organ wall contract, so that a traveling constriction pushes the contents forward. In this way, for example, food passes through the esophagus to the stomach, while peristaltic movements in the intestine also contribute to the mixing of the chyme. Пример применения: Peristaltic pump",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/peristalsis.yaml"
+  },
+  {
+    "title": "Эффект: Piston Compression",
+    "problem_text": "Требуется реализовать функцию: compress → gas, move → solid. Ограничения: At very high volume flow rates, the oscillating masses and valve control require uneconomically large dimensions. Contaminants in the gas damage the seals and cylinder walls.",
+    "solution_text": "Mechanically reducing a closed volume using a movable piston causes a pressure increase in the trapped gas. Valves control the medium intake during volume expansion and the discharge after compression. This process converts mechanical work into potential energy of the gas. Пример применения: Pneumatic impact wrench, tire inflator, vapor-compression refrigerator, air brake system, PET bottle blowing machine, diving air compressor",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/piston-compression.yaml"
+  },
+  {
+    "title": "Эффект: Radiative Cooling",
+    "problem_text": "Требуется реализовать функцию: cool → gas, cool → particles, cool → solid, keep-temp → solid. Ограничения: Clouds, fog, and high humidity block the atmospheric window in the 8 to 13 micrometer wavelength range and stop the heat dissipation. During the day, insufficient reflectance in the visible spectrum prevents cooling below the ambient temperature.",
+    "solution_text": "A physical body releases thermal energy to its surroundings in the form of electromagnetic radiation. If the emitted power exceeds the absorbed power, the temperature of the body decreases. This process operates without mechanical drive and, in terrestrial applications, utilizes the atmospheric transmission window to direct energy straight into cold outer space. Пример применения: Passive cooling for buildings, Infrared space telescope, Radiative cooler for satellites, Dew condenser, Ice making by sky radiation",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/radiative-cooling.yaml"
+  },
+  {
+    "title": "Эффект: Schlauchpumpe",
+    "problem_text": "Требуется реализовать функцию: move → liquid. Ограничения: The operating limits are reached at extreme system pressures exceeding 16 bar and at temperatures that destroy the elasticity and strength of the flexible tubing material.",
+    "solution_text": "This pumping principle relies on the continuous squeezing of a flexible tube by rotating rollers or sliding elements. As these pinch points move along the line, the trapped fluid is mechanically pushed forward, while the material's inherent elasticity subsequently draws in new substance. Since the pumped medium only contacts the inside of the tubing, the system remains hermetically clean and requires no internal valves. Пример применения: Dialysis machine, heart-lung machine",
+    "methods": "effects",
+    "industry": "general",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/schlauchpumpe.yaml"
+  },
+  {
+    "title": "Эффект: Sedimentation",
+    "problem_text": "Требуется реализовать функцию: concentrate → particles, concentrate → solid, dilute → particles, remove → particles, separate → particles. Ограничения: Separation fails if density differences are negligible, colloidal particles are extremely fine, or thermal convection is high. Turbulent fluid flows permanently prevent particles from settling.",
+    "solution_text": "Gravity or centrifugal forces pull suspended solids in a fluid toward the bottom or outer wall. When particle densities differ from the surrounding medium, phases separate through settling or floating. Shape, mass, and viscosity determine the rate of subsidence. Пример применения: Settling basin, vegetable oil sedimentation tank, sedimentation analysis, photosedimentation, ultracentrifuge",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/sedimentation.yaml"
+  },
+  {
+    "title": "Эффект: Suction",
+    "problem_text": "Требуется реализовать функцию: hold → solid, move → gas, move → liquid, move → particles, move → solid. Ограничения: The maximum suction lift for water is theoretically just over ten meters under atmospheric pressure. The method fails with highly viscous media or extreme temperatures that cause the liquid to boil.",
+    "solution_text": "A pressure difference between two regions generates a force that drives gases or liquids from the higher to the lower pressure. Physically, the lower pressure does not pull the medium, but the higher ambient pressure pushes it into the evacuated space. The maximum pressure difference is limited by reaching a perfect vacuum. Пример применения: Ejector pump, Vacuum suction cup, Pipette, Siphon, Drinking straw, Medical suction device, Vacuum cleaner",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/suction.yaml"
+  },
+  {
+    "title": "Эффект: Surface Tension",
+    "problem_text": "Требуется реализовать функцию: hold → liquid, separate → liquid. Ограничения: The effect loses its efficacy at extremely high temperatures near the critical point of the medium or through the intensive use of surfactants.",
+    "solution_text": "At the boundary with another medium, the particles of a liquid attract each other more strongly than they are attracted by the neighboring medium. This generates an inward force, causing the liquid to make its surface area minimal and behave like an elastic skin. Macroscopically, this is manifested in the spontaneous formation of spherical droplet shapes. Пример применения: Offset printing",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/surface-tension.yaml"
+  },
+  {
+    "title": "Эффект: Swirling Flow",
+    "problem_text": "Требуется реализовать функцию: mix → gas, mix → liquid, move → liquid, rotate → gas, rotate → liquid, rotate → particles, rotate → solid, separate → particles. Ограничения: With highly viscous media or low flow velocities, the rotational movement collapses quickly due to frictional losses.",
+    "solution_text": "A swirling flow superimposes an axial flow with a rotational movement around the longitudinal axis. The resulting centrifugal forces generate radial pressure gradients that intensify mass transfer and mixing. This leads to more stable flame guidance in combustion processes and increases heat transfer at duct walls. Пример применения: Cyclone separator, swirl burner, vortex tube, swirl impeller, vortex chamber, vortex shedding flowmeter",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/swirling-flow.yaml"
+  },
+  {
+    "title": "Эффект: Syneresis",
+    "problem_text": "Требуется реализовать функцию: deform → solid, move → liquid, separate → liquid. Ограничения: The process stops once the molecular network reaches its maximum compaction or the driving temperature and concentration gradients are balanced.",
+    "solution_text": "During this process, a liquid phase spontaneously separates from a gel or a colloidal dispersion. The contraction of the solid network or the sedimentation of the dispersed particles forces the entrapped liquid outward. This process noticeably alters the structure and volume of the remaining material system. Пример применения: Cheese curd processing, Yogurt serum separation, Alginate impression shrinkage, Scrambled egg weeping, Sauce splitting",
+    "methods": "effects",
+    "industry": "rheology",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/syneresis.yaml"
+  },
+  {
+    "title": "Эффект: Taylor-Couette Flow",
+    "problem_text": "Требуется реализовать функцию: deform → gas, mix → gas, mix → liquid, move → gas, move → liquid, move → particles, rotate → gas, rotate → liquid, rotate → particles, rotate → solid. Ограничения: The effect collapses if the viscosity of the medium is too high or if the rotational speed difference exceeds the threshold to a fully turbulent flow regime.",
+    "solution_text": "In a fluid confined between two concentric, counter-rotating cylinders, toroidal vortices form once a critical rotational speed is exceeded. Centrifugal forces push the medium near the rotating inner cylinder outward, establishing alternating, counter-rotating toroidal flow structures along the axis of rotation. Пример применения: Rotational viscometer, mechanical flocculator, dynamic membrane filter for seawater desalination, Taylor-Couette polymerization reactor",
+    "methods": "effects",
+    "industry": "rheology",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/taylor-coutte-flow.yaml"
+  },
+  {
+    "title": "Эффект: Thermal expansion of liquids",
+    "problem_text": "Требуется реализовать функцию: expand → liquid, measure → liquid.",
+    "solution_text": "As with solids, heat can also lead to the expansion of liquids. However, the effect is more comparable to the expansion of gases than that of solids. Пример применения: Liquid-in-glass thermometer",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/thermal-expansion-of-liquids.yaml"
+  },
+  {
+    "title": "Эффект: Thermosiphon (Two-Phase)",
+    "problem_text": "Требуется реализовать функцию: keep-temp → gas, move → gas, move → liquid. Ограничения: The function collapses if there is no gravity or if the system is oriented in such an unfavorable way that the condensate cannot flow back on its own.",
+    "solution_text": "This effect utilizes the flow of a fluid in a closed loop for passive heat transfer without a mechanical pump, with or without phase transition. At the hot end, the medium evaporates, rises due to its lower density, condenses at the cold end while releasing heat, and flows back under the influence of gravity. Пример применения: Two-phase CPU cooling with radiator",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/thermosiphon-two-phase.yaml"
+  },
+  {
+    "title": "Эффект: Thixotropy",
+    "problem_text": "Требуется реализовать функцию: hold → liquid, stabilise → liquid. Ограничения: The effect breaks down if the mechanical stress is too low to overcome the internal binding forces, or if irreversible structural changes occur within the material.",
+    "solution_text": "This phenomenon describes the time-dependent decrease in the viscosity of a fluid under the influence of continuous mechanical stress such as shaking or stirring. As soon as this external load ceases, the system returns to its original, viscous or solid state after a certain period of rest. This is caused by the reversible degradation of internal structures within the fluid due to the applied shear stress. Пример применения: Drilling mud in deep drilling",
+    "methods": "effects",
+    "industry": "rheology",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/thixotropy.yaml"
+  },
+  {
+    "title": "Эффект: Ultrasonic air bearings",
+    "problem_text": "Требуется реализовать функцию: hold → liquid.",
+    "solution_text": "Due to the near-field effect in the ultrasonic field, an object located close to the ultrasonic source can levitate at a distance of 50-500 µm due to the compression of the gas in the gap (similar to fluid dynamic bearings). By combining it with vacuum, it can also be gripped from above. Objects ranging from a few millimeters in size to 2.5 meter large glass panes can be transported, stored, and gripped. Пример применения: Semiconductor industry, ultra-thin glass",
+    "methods": "effects",
+    "industry": "general",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/ultraschallluftlager.yaml"
+  },
+  {
+    "title": "Эффект: Viscosity",
+    "problem_text": "Требуется реализовать функцию: hold → liquid, mix → liquid, move → liquid, stop → liquid.",
+    "solution_text": "Viscosity is the flow resistance of liquids and gases. The higher the viscosity, the thicker/more viscous the substance. It measures the resistance to irreversible deformation. Пример применения: Shock absorber, hydraulic brake, wall paint, varnish, filling line for ketchup, honey and yogurt",
+    "methods": "effects",
+    "industry": "physics",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/viscosity.yaml"
+  },
+  {
+    "title": "Эффект: Vortex Flow",
+    "problem_text": "Требуется реализовать функцию: deform → gas, mix → liquid, move → gas, rotate → gas, rotate → liquid, separate → gas, separate → liquid, separate → particles, stop → gas, vibrate → gas, vibrate → liquid. Ограничения: Highly viscous media heavily damp the rotational motion and prevent the formation of stable vortex structures. At extremely low flow velocities, the kinetic energy is insufficient to overcome inertial forces for a stable circular flow.",
+    "solution_text": "A rotational movement of fluids around an axis generates high flow velocities in the center while significantly reducing static pressure and temperature. Due to the conservation of angular momentum, stable, tube-like structures form that can transport energy and mass over long distances. Flow obstacles induce periodic shedding whose frequency is proportional to the flow velocity. Пример применения: Vortex flowmeter, cyclone separator, Ranque-Hilsch vortex tube, vortex cooler, hydrocyclone sand separator, recirculation nozzle",
+    "methods": "effects",
+    "industry": "process engineering",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/vortex-flow.yaml"
+  },
+  {
+    "title": "Эффект: Weissenberg Effect",
+    "problem_text": "Требуется реализовать функцию: move → liquid, rotate → liquid. Ограничения: The phenomenon depends on the presence of distinct elastic properties within the fluid and does not occur at all in purely Newtonian liquids like water.",
+    "solution_text": "When stirring viscoelastic, non-Newtonian fluids, the medium rises upward along the rotation axis or a spinning rod instead of being forced outward by centrifugal forces. This is caused by emerging normal stresses that act like an enveloping hoop stress, squeezing the liquid radially inward toward the rotational axis. This behavior is independent of the specific stirrer geometry and occurs even with a bottom-driven setup. Пример применения: Dough kneading machine, mixer for viscous doughs",
+    "methods": "effects",
+    "industry": "rheology",
+    "source": "https://github.com/truinorva/open-effects-catalog/blob/b242bbee6bac1c91abaea06e8525eda3ff7abd3c/effects/weissenberg-effect.yaml"
+  }
+]

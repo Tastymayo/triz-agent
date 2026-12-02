@@ -33,6 +33,7 @@ WORKDIR /app
 COPY --from=builder ${VIRTUAL_ENV} ${VIRTUAL_ENV}
 
 COPY backend/ ./backend/
+COPY data/import/ ./data/import/
 COPY run.py ./
 COPY scripts/ ./scripts/
 

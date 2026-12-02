@@ -1,0 +1,242 @@
+[
+  {
+    "term": "1. Дробление",
+    "definition": "Разделить объект на независимые части; сделать его разборным; повысить степень дробления.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "2. Вынесение",
+    "definition": "Отделить мешающую или вредную часть либо свойство объекта; выделить единственную необходимую часть.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "3. Местное качество",
+    "definition": "Перейти от однородной структуры к неоднородной; разные части объекта должны выполнять разные функции.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "4. Асимметрия",
+    "definition": "Заменить симметричную форму асимметричной; если форма уже асимметрична — усилить асимметрию.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "5. Объединение",
+    "definition": "Соединить одинаковые или подобные объекты либо операции в пространстве или во времени.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "6. Универсальность",
+    "definition": "Заставить часть или объект выполнять несколько функций, чтобы исключить другие части.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "7. Матрёшка",
+    "definition": "Поместить один объект внутрь другого; пропустить одну часть через полость другой.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "8. Антивес",
+    "definition": "Компенсировать вес объединением с объектом, обладающим подъёмной силой; использовать аэродинамические или гидродинамические силы.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "9. Предварительное антидействие",
+    "definition": "Если действие даёт одновременно полезный и вредный эффект, заранее применить антидействие для управления вредом.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "10. Предварительное действие",
+    "definition": "Выполнить требуемое изменение объекта полностью или частично заранее.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "11. Заранее подложенная подушка",
+    "definition": "Заранее подготовить средства компенсации относительно низкой надёжности объекта.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "12. Эквипотенциальность",
+    "definition": "Изменить условия работы так, чтобы исключить необходимость подъёма или опускания объекта.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "13. Наоборот",
+    "definition": "Инвертировать действие; сделать подвижные части неподвижными, а неподвижные — подвижными; перевернуть объект.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "14. Сфероидальность",
+    "definition": "Заменить линейные части криволинейными; использовать шары, ролики, спирали; заменить поступательное движение вращением.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "15. Динамичность",
+    "definition": "Сделать характеристики объекта или среды изменяемыми и оптимальными на каждом этапе; сделать части подвижными; жёсткое сделать регулируемым.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "16. Частичное или избыточное действие",
+    "definition": "Если получить 100% эффекта трудно, достичь «чуть меньше» или «чуть больше» — задача упрощается.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "17. Переход в другое измерение",
+    "definition": "Перейти от одного измерения к двум или трём; использовать многослойность, наклон, обратную сторону поверхности.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "18. Механические колебания",
+    "definition": "Заставить объект колебаться или вибрировать; повысить частоту до ультразвуковой; использовать резонанс.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "19. Периодическое действие",
+    "definition": "Заменить непрерывное действие периодическим или импульсным; изменить частоту; использовать паузы между импульсами.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "20. Непрерывность полезного действия",
+    "definition": "Выполнять работу непрерывно, все части должны работать с полной нагрузкой; устранить простои.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "21. Проскок",
+    "definition": "Проводить процесс или отдельные его этапы с высокой скоростью.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "22. Обратить вред в пользу",
+    "definition": "Использовать вредные факторы для получения полезного эффекта; усилить вред до состояния, когда он перестаёт быть вредным.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "23. Обратная связь",
+    "definition": "Ввести обратную связь; если она уже есть — изменить её.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "24. Посредник",
+    "definition": "Использовать промежуточный носитель или процесс; временно объединиться с легко удаляемым объектом.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "25. Самообслуживание",
+    "definition": "Объект должен обслуживать себя, выполняя вспомогательные полезные функции; использовать отходы, энергию и вещества.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "26. Копирование",
+    "definition": "Использовать дешёвые копии вместо недоступных, хрупких или дорогих оригиналов; заменить объект оптическим изображением.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "27. Дешёвая недолговечность",
+    "definition": "Заменить дорогой объект множеством дешёвых, пожертвовав долговечностью.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "28. Замена механической схемы",
+    "definition": "Заменить механическую систему сенсорной; использовать электрические, магнитные и электромагнитные поля.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "29. Пневматика и гидравлика",
+    "definition": "Использовать газообразные или жидкие части вместо твёрдых: надувные, гидростатические, гидрореактивные элементы.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "30. Гибкие оболочки и тонкие плёнки",
+    "definition": "Использовать гибкие оболочки и тонкие плёнки вместо объёмных структур; изолировать объект от среды.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "31. Пористость",
+    "definition": "Сделать объект пористым или добавить пористые элементы; если объект уже пористый — заполнить поры веществом.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "32. Изменение окраски",
+    "definition": "Изменить цвет объекта или среды; изменить степень прозрачности.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "33. Однородность",
+    "definition": "Сделать взаимодействующие объекты из одного материала или из материалов с близкими свойствами.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "34. Отброс и регенерация",
+    "definition": "Удалять, растворять или испарять части, выполнившие функцию; восстанавливать расходуемые части непосредственно при работе.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "35. Изменение параметров",
+    "definition": "Изменить агрегатное состояние, концентрацию или плотность, гибкость, температуру.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "36. Фазовые переходы",
+    "definition": "Использовать явления при фазовых переходах: изменение объёма, поглощение или выделение тепла.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "37. Тепловое расширение",
+    "definition": "Использовать тепловое расширение или сжатие материалов; применять материалы с разными коэффициентами расширения.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "38. Сильные окислители",
+    "definition": "Заменить обычный воздух обогащённым кислородом, затем чистым кислородом, затем озоном.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "39. Инертная атмосфера",
+    "definition": "Заменить обычную среду инертной; добавить нейтральные части или добавки.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "40. Композитные материалы",
+    "definition": "Перейти от однородного материала к композиционному.",
+    "category": "principle",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/40_principles.md@251084f171508e774507c36140af55096213ad30"
+  }
+]

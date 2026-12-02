@@ -1,0 +1,236 @@
+[
+  {
+    "term": "1. Вес движущегося объекта",
+    "definition": "Масса объекта, который движется под действием силы тяжести.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "2. Вес неподвижного объекта",
+    "definition": "Масса объекта, который не движется под действием силы тяжести.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "3. Длина движущегося объекта",
+    "definition": "Любой линейный размер движущегося объекта: длина, ширина или высота.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "4. Длина неподвижного объекта",
+    "definition": "Любой линейный размер неподвижного объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "5. Площадь движущегося объекта",
+    "definition": "Площадь поверхности движущегося объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "6. Площадь неподвижного объекта",
+    "definition": "Площадь поверхности неподвижного объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "7. Объём движущегося объекта",
+    "definition": "Занимаемый объём движущегося объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "8. Объём неподвижного объекта",
+    "definition": "Занимаемый объём неподвижного объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "9. Скорость",
+    "definition": "Скорость процесса или перемещения объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "10. Сила (интенсивность)",
+    "definition": "Сила взаимодействия между системами.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "11. Напряжение или давление",
+    "definition": "Сила, отнесённая к единице площади.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "12. Форма",
+    "definition": "Внешние очертания и геометрия объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "13. Устойчивость состава объекта",
+    "definition": "Целостность, стабильность состава и структуры системы.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "14. Прочность",
+    "definition": "Способность объекта выдерживать нагрузку без разрушения.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "15. Продолжительность действия движущегося объекта",
+    "definition": "Время полезного действия движущегося объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "16. Продолжительность действия неподвижного объекта",
+    "definition": "Время полезного действия неподвижного объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "17. Температура",
+    "definition": "Температура объекта или среды.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "18. Освещённость",
+    "definition": "Уровень освещения объекта или среды.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "19. Энергия, затрачиваемая движущимся объектом",
+    "definition": "Энергия, которую расходует движущийся объект.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "20. Энергия, затрачиваемая неподвижным объектом",
+    "definition": "Энергия, которую расходует неподвижный объект.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "21. Мощность",
+    "definition": "Скорость передачи или преобразования энергии.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "22. Потери энергии",
+    "definition": "Бесполезные потери энергии в системе.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "23. Потери вещества",
+    "definition": "Бесполезные потери вещества в системе.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "24. Потери информации",
+    "definition": "Потери данных, сигналов или сведений о состоянии системы.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "25. Потери времени",
+    "definition": "Непроизводительные затраты времени.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "26. Количество вещества",
+    "definition": "Масса или объём вещества в системе.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "27. Надёжность",
+    "definition": "Способность системы сохранять работоспособность.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "28. Точность измерения",
+    "definition": "Погрешность измерения параметров системы.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "29. Точность изготовления",
+    "definition": "Погрешность изготовления элементов системы.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "30. Вредные факторы, действующие на объект",
+    "definition": "Внешние воздействия, ухудшающие состояние объекта.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "31. Вредные факторы, создаваемые объектом",
+    "definition": "Нежелательные воздействия, которые объект оказывает на среду.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "32. Удобство изготовления",
+    "definition": "Технологичность и простота производства.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "33. Удобство эксплуатации",
+    "definition": "Простота и удобство использования системы.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "34. Удобство ремонта",
+    "definition": "Простота обслуживания и восстановления системы.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "35. Адаптируемость",
+    "definition": "Способность системы приспосабливаться к изменениям.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "36. Сложность устройства",
+    "definition": "Число элементов и связей в системе.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "37. Сложность контроля и измерения",
+    "definition": "Трудоёмкость контроля и измерения параметров.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "38. Степень автоматизации",
+    "definition": "Уровень автоматического выполнения функций.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  },
+  {
+    "term": "39. Производительность",
+    "definition": "Количество полезного результата в единицу времени.",
+    "category": "parameter",
+    "source": "https://raw.githubusercontent.com/Antropocosmist/triz-engineering-solver/251084f171508e774507c36140af55096213ad30/resources/39_parameters.md@251084f171508e774507c36140af55096213ad30"
+  }
+]
