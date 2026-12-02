@@ -17,7 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from backend.api.routes import health
+from backend.api.routes import auth, health
 from backend.core.config import get_settings
 from backend.core.exceptions import TRIZException
 from backend.db.models import Base
@@ -125,6 +125,7 @@ async def triz_exception_handler(request: Request, exc: TRIZException) -> JSONRe
 # Роутеры
 # ============================================================================
 app.include_router(health.router)
+app.include_router(auth.router)
 
 
 # ============================================================================
