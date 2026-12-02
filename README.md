@@ -157,6 +157,8 @@ Ollama/HuggingFace подключаются на Этапе 8.
 Вызов пайплайна напрямую:
 
 ```python
+import asyncio
+
 from backend.agents.supervisor import Supervisor
 
 state = {
@@ -167,6 +169,6 @@ state = {
     "recommended_methods": ["resource_analysis", "ifr"],
 }
 
-state = await Supervisor().process(state)
+state = asyncio.run(Supervisor().process(state))
 print(state["supervisor_final"], state["critic_score"])
 ```
