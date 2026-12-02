@@ -79,6 +79,13 @@ class LLMError(TRIZException):
     code = "llm_error"
 
 
+class ModelNotLoadedError(LLMError):
+    """LLM-движок выбран, но модель не инициализирована в агенте."""
+
+    status_code = 503
+    code = "model_not_loaded"
+
+
 class ConfigurationError(TRIZException):
     """Ошибка конфигурации (не задан HF_TOKEN, некорректный DATABASE_URL и т.п.)."""
 
