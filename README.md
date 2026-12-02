@@ -57,7 +57,7 @@
 - [x] Этап 4: аутентификация
 - [x] Этап 5: мультиагентная система
 - [x] Этап 6: данные
-- [ ] Этап 7: RAG
+- [x] Этап 7: RAG
 - [ ] Этап 8: LLM
 - [ ] Этап 9: API
 - [ ] Этап 10: HITL
@@ -110,7 +110,7 @@ cd infrastructure
 Copy-Item .env.example .env
 
 docker compose up -d --build
-docker compose ps                # оба сервиса должны быть healthy
+docker compose ps                # db, qdrant и app должны быть healthy
 curl http://localhost:8000/health
 ```
 
@@ -213,4 +213,63 @@ python -m poetry run python scripts/eval/prepare_eval_datasets.py
 
 CSV/JSON-файлы своих терминов и кейсов подключаются через
 `--file`/`--csv`/`--json`; русские заголовки поддерживаются.
+
+### Гибридный поиск (RAG)
+
+RAG-слой адаптирован под ТРИЗ: вместо языковых пар записи делятся на
+виды `term` (глоссарий) и `case` (разобранные задачи). Один и тот же
+`KnowledgeEntry` индексируется двумя способами:
+
+- **BM25** (`rank_bm25.BM25Okapi`) — точные лексические совпадения,
+  отдельный индекс на каждый вид, ленивая пересборка после вставки;
+- **Qdrant** — семантический поиск по эмбеддингам
+  `paraphrase-multilingual-MiniLM-L12-v2` (384 измерения), point id —
+  детерминированный `uuid5`, поэтому повторная индексация не создаёт
+  дубликатов;
+- **RRF** (`k=60`) объединяет оба списка; при недоступном Qdrant поиск
+  деградирует до BM25 с warning в логе.
+
+Компоненты: `backend/data/embeddings.py`, `backend/retrieval/bm25_index.py`,
+`backend/retrieval/vector_index.py`, `backend/retrieval/hybrid_retriever.py`,
+`backend/data/knowledge_manager.py`. Модель загружается один раз на процесс
+(класс-синглтон), веса кешируются в `~/.cache/huggingface`.
+
+```powershell
+# Qdrant поднимается вместе с остальными сервисами
+docker compose -f infrastructure/docker-compose.yml up -d qdrant
+
+# переиндексировать всю базу (2473 записи: 1162 термина + 1311 кейсов)
+python -m poetry run python scripts/import/index_knowledge.py
+
+# только добавить отсутствующие точки, не удаляя коллекцию
+python -m poetry run python scripts/import/index_knowledge.py --no-recreate
+
+# посмотреть объёмы без индексации
+python -m poetry run python scripts/import/index_knowledge.py --dry-run
+```
+
+Поиск из кода:
+
+```python
+import asyncio
+
+from backend.data.knowledge_manager import knowledge_manager
+from backend.retrieval.hybrid_retriever import hybrid_search
+
+async def main():
+    bm25 = await knowledge_manager.search_cases(
+        "улучшить прочность, но ухудшается вес", top_n=3
+    )
+    hybrid = await hybrid_search(
+        "улучшить прочность, но ухудшается вес", kind="case", top_n=3
+    )
+    print(bm25[0].title, hybrid[0].title)
+
+asyncio.run(main())
+```
+
+В Docker Qdrant доступен приложению по имени сервиса `qdrant`; с хоста
+порт `6333` проброшен только на `127.0.0.1`, чтобы скрипты индексации
+могли работать вне контейнера.
+
 
