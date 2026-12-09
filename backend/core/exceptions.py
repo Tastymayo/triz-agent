@@ -86,6 +86,13 @@ class ModelNotLoadedError(LLMError):
     code = "model_not_loaded"
 
 
+class EngineUnavailableError(LLMError):
+    """Запрошенный LLM-движок недоступен, а fallback выключен."""
+
+    status_code = 502
+    code = "engine_unavailable"
+
+
 class ConfigurationError(TRIZException):
     """Ошибка конфигурации (не задан HF_TOKEN, некорректный DATABASE_URL и т.п.)."""
 
