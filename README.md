@@ -58,7 +58,7 @@
 - [x] Этап 5: мультиагентная система
 - [x] Этап 6: данные
 - [x] Этап 7: RAG
-- [ ] Этап 8: LLM
+- [x] Этап 8: LLM
 - [ ] Этап 9: API
 - [ ] Этап 10: HITL
 - [ ] Этап 11: Celery
@@ -110,12 +110,15 @@ cd infrastructure
 Copy-Item .env.example .env
 
 docker compose up -d --build
-docker compose ps                # db, qdrant и app должны быть healthy
+docker compose ps                # db, redis, qdrant, ollama и app здоровы
 curl http://localhost:8000/health
 ```
 
-Требования: Python 3.12, Poetry 2.x, Docker Desktop с WSL2,
-Ollama с моделью `qwen2.5:7b`.
+Первый запуск скачивает модель `qwen2.5:7b` (~5 ГБ) в volume
+`triz_ollama_data`. Контейнер `ollama-init` делает это один раз и
+завершается с кодом 0; повторный запуск моделей не качает.
+
+Требования: Python 3.12, Poetry 2.x, Docker Desktop с WSL2.
 
 ### Аутентификация
 
@@ -271,5 +274,50 @@ asyncio.run(main())
 В Docker Qdrant доступен приложению по имени сервиса `qdrant`; с хоста
 порт `6333` проброшен только на `127.0.0.1`, чтобы скрипты индексации
 могли работать вне контейнера.
+
+### LLM: Ollama и HuggingFace
+
+Заглушки `_call_llm` в `Critic` и `Editor` удалены: оба агента вызывают
+реальный LLM через `Agent._call_llm` (Ollama или локальный HF).
+Заголовки одинаковы для обоих движков — `seed=42`, температура 0.0 у
+критика и 0.3 у редактора.
+
+- `backend/utils/llm_client.py` — `call_ollama_with_model` для вызовов
+  вне агентов (pipeline этапа 9): retry 3×5 с, снятие префикса
+  `ollama/`, очистка ответа через `clean_solution`.
+- `backend/data/engine_manager.py` — runtime-выбор движка: probe
+  `/api/tags` с TTL 30 с, деградация Ollama → HF при
+  `FALLBACK_TO_HF_ON_ERROR`, `EngineUnavailableError` (502), если
+  fallback выключен. `Agent._resolve_engine` остаётся статической
+  политикой этапа 5; менеджер используется слоем сервисов.
+- `backend/api/routes/health.py` — readiness проверяет 4 сервиса:
+  `database`, `redis`, `qdrant`, `ollama`. Любой сбой → 503.
+  `_ollama_name_matches` сравнивает имена точно, а не подстрокой:
+  `qwen2.5:7b` не считается доступным при наличии только
+  `qwen2.5:7b-instruct`.
+- `backend/api/main.py` — `close_ollama_clients()` в `lifespan.finally`,
+  чтобы httpx-соединения не висели после перезапуска.
+- `infrastructure/docker-compose.yml` — сервисы `redis`, `ollama`,
+  `ollama-init`; volumes `triz_redis_data`, `triz_ollama_data`;
+  `app` видит `ollama:11434` и `redis:6379` по именам сервисов.
+
+Проверка:
+
+```powershell
+# модели, скачанные ollama-init
+docker compose -f infrastructure/docker-compose.yml exec ollama ollama list
+
+# readiness: все services.*.healthy = true
+curl http://localhost:8000/health
+
+# точное сравнение имён
+python -m poetry run python -c "from backend.api.routes.health import _ollama_name_matches; print(_ollama_name_matches('qwen2.5:7b', 'qwen2.5:7b-instruct'))"
+```
+
+Если нужен HF-движок, заполните `HF_ANALYST_MODEL`/`HF_CRITIC_MODEL`/
+`HF_EDITOR_MODEL` и задайте `TRIZ_ENGINE=huggingface`. Пустые значения
+(по умолчанию) означают: `auto` использует Ollama и не грузит 7B-модель
+на CPU.
+
 
 
