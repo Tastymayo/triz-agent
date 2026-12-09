@@ -59,7 +59,7 @@
 - [x] Этап 6: данные
 - [x] Этап 7: RAG
 - [x] Этап 8: LLM
-- [ ] Этап 9: API
+- [x] Этап 9: API
 - [ ] Этап 10: HITL
 - [ ] Этап 11: Celery
 - [ ] Этап 12: Streamlit и Docker
@@ -337,9 +337,57 @@ python -m poetry run python -c "from backend.api.routes.health import _ollama_na
 ```
 
 Если нужен HF-движок, заполните `HF_ANALYST_MODEL`/`HF_CRITIC_MODEL`/
-`HF_EDITOR_MODEL` и задайте `TRIZ_ENGINE=huggingface`. Пустые значения
-(по умолчанию) означают: `auto` использует Ollama и не грузит 7B-модель
-на CPU.
+`HF_EDITOR_MODEL`/`HF_SOLVER_MODEL` и задайте `TRIZ_ENGINE=huggingface`.
+Пустые значения (по умолчанию) означают: `auto` использует Ollama и не
+грузит 7B-модель на CPU.
+
+### Решение задач: API (этап 9)
+
+Сервисный слой `backend/services/pipeline.py` объединяет подбор методов
+ТРИЗ, гибридный RAG, LLM и мультиагентную проверку. Роуты только
+валидируют запрос и собирают ответ.
+
+| метод | путь | назначение |
+|-------|------|------------|
+| POST | `/solve` | одно решение; `eval_mode`, `engine`, `strict_engine` |
+| POST | `/solve/multi` | одно решение на каждый переданный метод ТРИЗ |
+| POST | `/solve/batch` | до 50 задач с общим желаемым результатом |
+| POST | `/solve/ensemble` | несколько моделей + Critic выбирает лучшее |
+| POST/GET/DELETE | `/admin/terms*`, `/admin/cases*` | CRUD и CSV-импорт базы знаний (admin) |
+| GET/DELETE | `/admin/cache/stats`, `/admin/cache/clear` | статистика и очистка кэша (admin) |
+
+Все `/solve*` требуют JWT (`Authorization: Bearer ...`), `/admin*` —
+роль `admin`. Одновременных вызовов LLM не больше 4 (семафор).
+
+Ablation-режимы (`eval_mode`, по умолчанию `EVAL_MODE`):
+
+```
+baseline — только LLM
+methods  — LLM + рекомендованные методы ТРИЗ
+rag      — LLM + методы + похожие кейсы из RAG
+full     — всё выше + Validator/Critic/Editor
+```
+
+Кэш решений (`solution_cache`) включается только для `domain="general"`;
+ключ — движок, режим, модель, условие и желаемый результат. Повторный
+запрос возвращает `cached: true` без вызова модели. Для `/solve/multi`
+кэш отключён: ключ не содержит метода.
+
+```powershell
+$token = (Invoke-RestMethod -Method Post http://localhost:8000/auth/login `
+  -ContentType application/json `
+  -Body '{"email":"you@example.com","password":"MyPass123"}').access_token
+
+Invoke-RestMethod -Method Post http://localhost:8000/solve `
+  -Headers @{ Authorization = "Bearer $token" } `
+  -ContentType application/json `
+  -Body '{"task_text":"Снизить вибрацию насоса без роста стоимости","eval_mode":"full"}'
+```
+
+Если Critic поставил оценку ниже `CRITIC_PASS_THRESHOLD` или Validator
+нашёл дефекты, решение попадает в `uncertain_solutions` — очередь HITL
+этапа 10.
+
 
 
 
