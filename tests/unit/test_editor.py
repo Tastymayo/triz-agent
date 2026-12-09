@@ -150,6 +150,11 @@ class TestEditing:
 
 
 class TestPrompt:
+    def test_editor_uses_real_agent_call_after_stub_removal(self):
+        from backend.agents.base import Agent
+
+        assert Editor._call_llm is Agent._call_llm
+
     def test_prompt_contains_issues_and_solution(self, editor):
         prompt = editor._build_prompt(
             project_name="Proj",
@@ -174,7 +179,9 @@ class TestPrompt:
 class TestModelSelection:
     def test_ollama_prefix_stripped(self, monkeypatch):
         monkeypatch.setattr(
-            base, "get_settings", lambda: make_settings(EDITOR_MODEL="ollama/qwen2.5:7b")
+            base,
+            "get_settings",
+            lambda: make_settings(EDITOR_MODEL="ollama/qwen2.5:7b"),
         )
         assert Editor(engine="ollama").model_name == "qwen2.5:7b"
 

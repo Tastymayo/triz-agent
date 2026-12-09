@@ -6,9 +6,6 @@ Critic — LLM-as-a-Judge для ТРИЗ-решений.
 осуществимость, опора на ТРИЗ, ясность) и общую оценку 0..10.
 Ответ модели парсится сканером JSON с балансировкой скобок: reasoning
 может содержать фигурные скобки и кавычки, regex здесь ненадёжен.
-
-ВАЖНО (Этап 5): ``_call_llm`` временно переопределён заглушкой.
-Реальный вызов появится на Этапе 8.
 """
 
 import json
@@ -227,7 +224,9 @@ class Critic(Agent):
         recommended: List[str],
         domain: str,
     ) -> str:
-        logger.debug("[%s] Active tiers: %s", self.name, self._describe_active_tiers(domain))
+        logger.debug(
+            "[%s] Active tiers: %s", self.name, self._describe_active_tiers(domain)
+        )
         return _PROMPT_TEMPLATE.format(
             project_name=project_name or "(не указан)",
             task_text=task_text or "(не указана)",
@@ -343,9 +342,7 @@ class Critic(Agent):
         if all(value is None for value in result.values()):
             return self._get_fallback_evaluation("No JSON and no SCORE fields")
 
-        reasoning_match = re.search(
-            r"REASONING\s*:\s*(.+)", response, re.IGNORECASE
-        )
+        reasoning_match = re.search(r"REASONING\s*:\s*(.+)", response, re.IGNORECASE)
         result["reasoning"] = (
             reasoning_match.group(1).strip()
             if reasoning_match
@@ -376,15 +373,3 @@ class Critic(Agent):
                 elif items:
                     break
         return items
-
-    # ------------------------------------------------------------------
-    # ВРЕМЕННО (убрать на Этапе 8)
-    # ------------------------------------------------------------------
-    async def _call_llm(self, prompt: str) -> str:
-        """Заглушка Этапа 5: возвращает валидный JSON без обращения к LLM."""
-        return (
-            '{"relevance": 5.0, "feasibility": 5.0, "triz_grounding": 5.0, '
-            '"clarity": 5.0, "overall_score": 5.0, '
-            '"reasoning": "Stub LLM: real call in stage 8.", '
-            '"suggestions": [], "missing_methods": []}'
-        )

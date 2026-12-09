@@ -147,13 +147,31 @@ class TestFallback:
 
 
 class TestProcess:
-    async def test_stub_evaluation_fills_state(self, critic):
+    async def test_llm_evaluation_fills_state(self, critic, monkeypatch):
+        monkeypatch.setattr(
+            critic,
+            "_call_llm",
+            AsyncMock(
+                return_value=(
+                    '{"relevance": 5.0, "feasibility": 5.0, '
+                    '"triz_grounding": 5.0, "clarity": 5.0, '
+                    '"overall_score": 5.0, "reasoning": "ok", '
+                    '"suggestions": [], "missing_methods": []}'
+                )
+            ),
+        )
+
         state = await critic.process(make_state())
         assert state["critic_score"] == 5.0
         assert state["critic_failed"] is False
         assert state["critic_passed"] is False
         assert state["critic_suggestions"] == []
         assert state["reasoning_log"][-1]["agent"] == "Critic"
+
+    async def test_uses_real_agent_call_after_stub_removal(self):
+        from backend.agents.base import Agent
+
+        assert Critic._call_llm is Agent._call_llm
 
     async def test_timeout_marks_failed(self, critic, monkeypatch):
         monkeypatch.setattr(
@@ -230,7 +248,9 @@ class TestPrompt:
 class TestModelSelection:
     def test_ollama_prefix_stripped(self, monkeypatch):
         monkeypatch.setattr(
-            base, "get_settings", lambda: make_settings(CRITIC_MODEL="ollama/qwen2.5:7b")
+            base,
+            "get_settings",
+            lambda: make_settings(CRITIC_MODEL="ollama/qwen2.5:7b"),
         )
         assert Critic(engine="ollama").model_name == "qwen2.5:7b"
 
