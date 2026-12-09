@@ -120,6 +120,28 @@ curl http://localhost:8000/health
 
 Требования: Python 3.12, Poetry 2.x, Docker Desktop с WSL2.
 
+### Восстановление окружения на Windows
+
+Если Docker Desktop или WSL пропали после переустановки/сброса,
+в `infrastructure/` есть два скрипта (запуск из обычного PowerShell,
+подтвердить UAC):
+
+```powershell
+# 1. Включает WSL2 и VirtualMachinePlatform, затем перезагрузка
+Start-Process powershell -Verb RunAs -ArgumentList `
+  '-NoProfile','-ExecutionPolicy','Bypass','-File',`
+  'C:\Users\User\Projects\ProjectA\infrastructure\setup-wsl.ps1'
+
+# 2. После перезагрузки: wsl --update; wsl --set-default-version 2
+#    Устанавливает Docker Desktop
+Start-Process powershell -Verb RunAs -ArgumentList `
+  '-NoProfile','-ExecutionPolicy','Bypass','-File',`
+  'C:\Users\User\Projects\ProjectA\infrastructure\setup-docker.ps1'
+```
+
+Скрипты пишут журнал в `setup-wsl.log` / `setup-docker.log` рядом с собой
+(каталог `*.log` в `.gitignore`).
+
 ### Аутентификация
 
 ```bash
