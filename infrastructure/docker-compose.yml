@@ -23,6 +23,21 @@ services:
     networks:
       - triz_internal
 
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - triz_internal
+
   qdrant:
     image: qdrant/qdrant:latest
     volumes:
@@ -42,6 +57,73 @@ services:
     networks:
       - triz_internal
 
+  ollama:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      # Держим resident одну 7B-модель и даём запас под критика.
+      OLLAMA_MAX_LOADED_MODELS: 2
+      OLLAMA_NUM_PARALLEL: 2
+      # 30 минут переживают паузы между запросами без перезагрузки.
+      OLLAMA_KEEP_ALIVE: 30m
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      # Только для отладки с хоста: локальная Ollama уже может занимать 11434.
+      - "11435:11434"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 12G
+        reservations:
+          memory: 4G
+    healthcheck:
+      # curl/wget в образе может не быть, а CLI ollama есть.
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks:
+      - triz_internal
+
+  ollama-init:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b}
+      CRITIC_MODEL: ${CRITIC_MODEL:-qwen2.5:7b}
+      EDITOR_MODEL: ${EDITOR_MODEL:-qwen2.5:7b}
+    volumes:
+      - ollama_data:/root/.ollama
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    # Один элемент списка: compose не разбивает его на слова, а Docker
+    # передаёт весь скрипт одним аргументом в `sh -c`. Folded scalar
+    # склеивает строки пробелами, поэтому CRLF в YAML не ломает shell.
+    command:
+      - >-
+        echo 'Checking Ollama...' &&
+        until ollama list >/dev/null 2>&1; do echo 'Ollama is not ready yet...'; sleep 2; done &&
+        for MODEL in "$${LLM_MODEL}" "$${CRITIC_MODEL}" "$${EDITOR_MODEL}"; do
+          if [ -n "$${MODEL}" ]; then
+            echo "Checking model: $${MODEL}";
+            if ollama list | grep -q "^$${MODEL}"; then
+              echo "Model $${MODEL} already exists";
+            else
+              echo "Pulling model: $${MODEL}";
+              ollama pull "$${MODEL}";
+            fi;
+          fi;
+        done &&
+        echo 'Ollama initialization completed'
+    restart: "no"
+    networks:
+      - triz_internal
+
   app:
     build:
       context: ..
@@ -52,9 +134,12 @@ services:
       - .env
     environment:
       PYTHONUNBUFFERED: 1
-      # Внутри compose Qdrant доступен по имени сервиса.
+      # Внутри compose сервисы доступны по именам, а не по localhost.
       QDRANT_HOST: qdrant
       QDRANT_PORT: 6333
+      OLLAMA_HOST: ollama
+      OLLAMA_PORT: 11434
+      REDIS_URL: redis://redis:6379/0
     deploy:
       resources:
         limits:
@@ -63,14 +148,19 @@ services:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
       interval: 15s
       timeout: 10s
-      retries: 20
-      start_period: 180s
+      retries: 60
+      # Первый запуск ждёт, пока ollama-init скачает модель (~5 ГБ).
+      start_period: 300s
     # Даём in-flight запросам до 300 с на завершение перед SIGKILL.
     stop_grace_period: 300s
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_healthy
       qdrant:
+        condition: service_healthy
+      ollama:
         condition: service_healthy
     restart: unless-stopped
     command:
@@ -86,8 +176,12 @@ services:
 volumes:
   postgres_data:
     name: triz_postgres_data
+  redis_data:
+    name: triz_redis_data
   qdrant_storage:
     name: triz_qdrant_storage
+  ollama_data:
+    name: triz_ollama_data
 
 networks:
   triz_internal:
