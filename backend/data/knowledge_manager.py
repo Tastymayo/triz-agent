@@ -406,24 +406,31 @@ class KnowledgeManager:
         kind: Optional[str] = None,
         limit: int = 100,
         offset: int = 0,
+        industry: Optional[str] = None,
     ) -> List[KnowledgeEntry]:
         async with self._session_factory() as session:
             entries: List[KnowledgeEntry] = []
             if kind in (None, KIND_TERM):
-                result = await session.execute(
+                query = (
                     select(TrizTermDB)
                     .order_by(TrizTermDB.term)
                     .offset(offset)
                     .limit(limit)
                 )
+                if industry:
+                    query = query.where(TrizTermDB.category == industry)
+                result = await session.execute(query)
                 entries.extend(_term_row(row) for row in result.scalars().all())
             if kind in (None, KIND_CASE):
-                result = await session.execute(
+                query = (
                     select(SolutionCaseDB)
                     .order_by(SolutionCaseDB.title)
                     .offset(offset)
                     .limit(limit)
                 )
+                if industry:
+                    query = query.where(SolutionCaseDB.industry == industry)
+                result = await session.execute(query)
                 entries.extend(_case_row(row) for row in result.scalars().all())
             return entries
 
