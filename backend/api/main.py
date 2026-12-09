@@ -22,6 +22,7 @@ from backend.core.config import get_settings
 from backend.core.exceptions import TRIZException
 from backend.db.models import Base
 from backend.db.session import async_engine
+from backend.utils.http_client import close_ollama_clients
 from backend.utils.logging import setup_logging
 
 # Настраиваем логирование при импорте модуля. Это нужно для случаев,
@@ -74,7 +75,7 @@ async def lifespan(app: FastAPI):
     try:
         yield
     finally:
-        # Этап 8: сюда добавится await close_ollama_clients()
+        await close_ollama_clients()
         await async_engine.dispose()
         logger.info("=" * 60)
         logger.info("%s stopped", settings.PROJECT_NAME)
