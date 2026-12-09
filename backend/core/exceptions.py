@@ -93,6 +93,32 @@ class EngineUnavailableError(LLMError):
     code = "engine_unavailable"
 
 
+class EngineFallbackTriggeredError(LLMError):
+    """Запрошен строгий Ollama, но фактически выбран HuggingFace.
+
+    ``strict_engine=True`` означает «не подменяй движок молча»: клиент
+    получил бы результат другой модели, чем просил, поэтому запрос
+    отклоняется, а не выполняется с fallback.
+    """
+
+    status_code = 503
+    code = "engine_fallback_triggered"
+
+
+class UnknownEvalModeError(TRIZException):
+    """Неизвестный режим ablation-эксперимента."""
+
+    status_code = 400
+    code = "unknown_eval_mode"
+
+
+class ImportFormatError(TRIZException):
+    """Файл импорта не соответствует ожидаемому формату."""
+
+    status_code = 400
+    code = "import_format_error"
+
+
 class ConfigurationError(TRIZException):
     """Ошибка конфигурации (не задан HF_TOKEN, некорректный DATABASE_URL и т.п.)."""
 

@@ -83,6 +83,12 @@ class Settings(BaseSettings):
     HF_EDITOR_MODEL: Optional[str] = Field(
         default=None, validation_alias="HF_EDITOR_MODEL"
     )
+    # Модель для первичной генерации решения в пайплайне этапа 9.
+    # Пустое значение вместе с пустыми HF_*_MODEL означает, что
+    # пайплайн работает только через Ollama.
+    HF_SOLVER_MODEL: Optional[str] = Field(
+        default=None, validation_alias="HF_SOLVER_MODEL"
+    )
     HF_EMBEDDING_MODEL: str = Field(
         default="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
         validation_alias="HF_EMBEDDING_MODEL",
