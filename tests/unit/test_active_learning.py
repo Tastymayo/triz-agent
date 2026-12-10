@@ -294,6 +294,52 @@ class TestConfirm:
         assert row.corrected_solution is None
 
 
+class TestReindexHook:
+    async def test_confirm_enqueues_reindex(self, env, enqueued_reindex):
+        example_id = await _add(env)
+        enqueued_reindex.clear()
+
+        await ActiveLearningManager.confirm_correction(
+            example_id, CORRECTED, session_factory=env.factory
+        )
+
+        assert enqueued_reindex == [True]
+
+    async def test_existing_case_does_not_enqueue(self, env, enqueued_reindex):
+        from backend.core.models import KnowledgeEntry
+
+        await env.manager.add_many(
+            [
+                KnowledgeEntry(
+                    id=None,
+                    kind=KIND_CASE,
+                    title=TASK,
+                    text=f"{TASK}\nЖелаемый результат: {DESIRED}",
+                    solution=CORRECTED,
+                    industry="general",
+                )
+            ]
+        )
+        example_id = await _add(env)
+        enqueued_reindex.clear()
+
+        await ActiveLearningManager.confirm_correction(
+            example_id, CORRECTED, session_factory=env.factory
+        )
+
+        assert enqueued_reindex == []
+
+    async def test_reject_does_not_enqueue(self, env, enqueued_reindex):
+        example_id = await _add(env)
+        enqueued_reindex.clear()
+
+        await ActiveLearningManager.reject_example(
+            example_id, session_factory=env.factory
+        )
+
+        assert enqueued_reindex == []
+
+
 class TestRejectAndStats:
     async def test_reject_marks_status_without_case(self, env):
         example_id = await _add(env)

@@ -61,7 +61,7 @@
 - [x] Этап 8: LLM
 - [x] Этап 9: API
 - [x] Этап 10: HITL
-- [ ] Этап 11: Celery
+- [x] Этап 11: Celery
 - [ ] Этап 12: Streamlit и Docker
 
 ## Структура проекта
@@ -434,3 +434,49 @@ curl -X POST "http://localhost:8000/hitl/uncertain/$ID/confirm" `
 
 
 
+
+### Фоновые задачи: Celery (этап 11)
+
+`worker` и `beat` — отдельные сервисы compose. Код общий с `app`
+(один Dockerfile), отличается только командой запуска.
+
+| задача | назначение |
+|--------|------------|
+| `index_knowledge` | полная переиндексация базы знаний (BM25 + Qdrant) |
+| `batch_solve` | пакетное решение задач, до 4 параллельно |
+| `run_evaluation_async` | метрики решений: покрытие методами, token-F1, char-ngram-F1 |
+| `clear_old_cache` | удаление кэша решений старше N дней |
+| `add_terms_bulk` | пакетный импорт терминов + переиндексация |
+| `add_cases_bulk` | пакетный импорт кейсов + переиндексация |
+
+Команды:
+
+```powershell
+docker compose -f infrastructure/docker-compose.yml up -d --build app worker beat
+docker compose -f infrastructure/docker-compose.yml ps
+docker compose -f infrastructure/docker-compose.yml logs worker --tail=50
+docker compose -f infrastructure/docker-compose.yml stop worker   # проверка graceful shutdown
+docker compose -f infrastructure/docker-compose.yml start worker
+```
+
+`beat_schedule` раз в сутки ставит `clear_old_cache(days=30)` (это
+соответствует ТЗ; в эталонной методичке расписание не настроено).
+
+Связка HITL → Celery: `confirm_correction` и `save_correction` после
+успешной вставки кейса вызывают `index_knowledge.delay()`. Ошибка
+брокера логируется как warning и не отменяет уже сохранённый кейс.
+
+Постоянный event loop в `backend/worker/tasks.py` (`_get_worker_loop`)
+нужен потому, что async-движок SQLAlchemy привязан к loop'у. При
+остановке worker'а сигналы Celery закрывают сначала httpx-клиенты,
+затем loop; в логе видно `Worker event loop closed`, без
+`RuntimeError: Event loop is closed`.
+
+Отличия от эталонной методички (адаптация под ТРИЗ):
+
+- `index_translation_memory` → `index_knowledge`;
+- `batch_translate` → `batch_solve` (используется `safe_perform_solution`:
+  ошибка одной задачи не роняет всю пачку);
+- `add_glossary_bulk` → `add_terms_bulk`, `add_tm_bulk` → `add_cases_bulk`;
+- вместо BLEU/chrF++ — token-F1 и char-ngram-F1, не требующие внешних
+  моделей и устойчивые к русским перефразированиям.

@@ -122,3 +122,30 @@ class TestSaveCorrection:
         async with env.factory() as session:
             case = (await session.execute(select(SolutionCaseDB))).scalar_one()
         assert case.industry == "mechanical"
+
+    async def test_saved_correction_enqueues_reindex(self, env, enqueued_reindex):
+        enqueued_reindex.clear()
+
+        await FeedbackHandler.save_correction(
+            task_text=TASK,
+            corrected_solution=SOLUTION,
+            session_factory=env.factory,
+        )
+
+        assert enqueued_reindex == [True]
+
+    async def test_duplicate_does_not_enqueue(self, env, enqueued_reindex):
+        await FeedbackHandler.save_correction(
+            task_text=TASK,
+            corrected_solution=SOLUTION,
+            session_factory=env.factory,
+        )
+        enqueued_reindex.clear()
+
+        await FeedbackHandler.save_correction(
+            task_text=TASK,
+            corrected_solution=SOLUTION,
+            session_factory=env.factory,
+        )
+
+        assert enqueued_reindex == []
