@@ -62,7 +62,7 @@
 - [x] Этап 9: API
 - [x] Этап 10: HITL
 - [x] Этап 11: Celery
-- [ ] Этап 12: Streamlit и Docker
+- [x] Этап 12: Streamlit и Docker
 
 ## Структура проекта
 
@@ -78,9 +78,12 @@ ProjectA/
 │   ├── retrieval/      # BM25, Qdrant, гибридный поиск
 │   ├── utils/          # логирование, HTTP-клиенты, безопасность
 │   └── worker/         # Celery-задачи
+├── streamlit_app/      # UI: главная и 8 страниц
 ├── tests/              # unit и integration тесты
 ├── infrastructure/     # Docker, nginx
-├── scripts/            # служебные скрипты и импорт данных
+├── scripts/            # импорт данных и eval-скрипты
+├── eval_datasets/      # срезы для оценки качества
+├── static/             # статика для nginx
 ├── data/import/        # исходные датасеты
 ├── docs/methodology/   # методички (локально, не в git)
 └── logs/               # логи приложения
@@ -480,3 +483,71 @@ docker compose -f infrastructure/docker-compose.yml start worker
 - `add_glossary_bulk` → `add_terms_bulk`, `add_tm_bulk` → `add_cases_bulk`;
 - вместо BLEU/chrF++ — token-F1 и char-ngram-F1, не требующие внешних
   моделей и устойчивые к русским перефразированиям.
+
+### Streamlit UI и nginx (этап 12)
+
+FastAPI доступен напрямую на `:8000` и через nginx на `:80`.
+Streamlit запускается отдельным процессом на `:8501` и работает с API
+по HTTP.
+
+| Страница | Назначение | Роль |
+|----------|------------|------|
+| `app.py` | вход/регистрация, быстрый запрос | любая |
+| `1_Solve.py` | одиночное решение с деталями | user |
+| `2_Batch_Solve.py` | пакет до 50 задач | user |
+| `3_Ensemble.py` | несколько LLM, лучший вариант | user |
+| `4_Multi_Method.py` | одна задача разными методами ТРИЗ | user |
+| `5_Knowledge_Base.py` | термины и кейсы, CSV-импорт | admin |
+| `6_HITL.py` | очередь, confirm/reject, ручная правка | editor/admin |
+| `7_Evaluation.py` | token-F1, char-ngram-F1, покрытие методами | user |
+| `8_System_Health.py` | сервисы, методы, кэш | admin |
+
+```powershell
+# зависимости UI
+python -m pip install -r streamlit_app/requirements.txt
+
+# запуск (backend уже работает на :8000)
+streamlit run streamlit_app/app.py --server.port 8501
+```
+
+Если API доступен по другому адресу, создайте
+`.streamlit/secrets.toml`:
+
+```toml
+API_URL = "http://localhost:8000"
+```
+
+Nginx поднимается вместе со стеком:
+
+```powershell
+docker compose -f infrastructure/docker-compose.yml up -d --build
+docker compose -f infrastructure/docker-compose.yml ps   # 9 сервисов
+curl http://localhost/health                             # через nginx
+curl http://localhost/docs                               # Swagger
+```
+
+`nginx.conf` проксирует `/` и `/health` в `app:8000`, отдаёт `static/`
+и ставит security-заголовки. Таймауты 600 с рассчитаны на полный
+пайплайн с критиком и редактором.
+
+### Оценка качества: eval-скрипты
+
+```powershell
+# прогон режимов baseline/methods/rag/full на срезе
+python scripts/eval/run_eval.py --dataset eval_datasets/triz_10.json --no-cache
+
+# парный bootstrap (все пары или относительно baseline)
+python scripts/eval/paired_bootstrap.py --results eval_results/triz_10 --all-pairs
+
+# таблицы summary.md/.tex, by_domain.md, significance.md
+python scripts/eval/report_tables.py --results eval_results/triz_10
+```
+
+Датасеты `eval_datasets/triz_*.json` содержат `tasks`, `references`,
+`methods` и `ids`. Метрики: token-F1, char-ngram-F1 (soft-аналог chrF
+для русского), покрытие методами и доля сбоев. `--no-cache` отключает
+кэш решений, чтобы повторный прогон не возвращал старые ответы.
+
+Сквозной тест `tests/integration/test_end_to_end.py` проходит путь
+регистрация → логин → решение → кэш → сохранение правки → очередь
+HITL → подтверждение → админский список кейсов без реальной LLM.
