@@ -51,6 +51,14 @@ def _valid_methods(methods: Optional[List[str]]) -> List[str]:
     return result
 
 
+def _schedule_reindex() -> bool:
+    """Best-effort переиндексация после добавления кейса."""
+
+    from backend.worker.enqueue import enqueue_knowledge_reindex
+
+    return enqueue_knowledge_reindex()
+
+
 class FeedbackHandler:
     """Запись подтверждённых экспертом кейсов в базу знаний."""
 
@@ -110,6 +118,7 @@ class FeedbackHandler:
             raise
 
         if inserted > 0:
+            _schedule_reindex()
             logger.info(
                 "Correction saved to knowledge base (%s... -> %s...)",
                 task_text[:40],

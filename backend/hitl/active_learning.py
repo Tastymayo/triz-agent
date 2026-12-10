@@ -71,6 +71,17 @@ def _valid_methods(methods: Optional[List[str]]) -> List[str]:
     return result[:_MAX_METHODS]
 
 
+def _schedule_reindex() -> bool:
+    """Best-effort постановка переиндексации после пополнения базы.
+
+    Импорт ленивый: ``worker.tasks`` импортирует пайплайн, а тот — HITL.
+    """
+
+    from backend.worker.enqueue import enqueue_knowledge_reindex
+
+    return enqueue_knowledge_reindex()
+
+
 def _to_dict(example: UncertainSolution) -> Dict[str, Any]:
     """Плоское представление примера для JSON-ответа."""
 
@@ -283,6 +294,12 @@ class ActiveLearningManager:
                 raise
 
         await knowledge_manager.index_after_insert(inserted)
+
+        if inserted:
+            # Полная переиндексация в worker'е: web-процесс обновил свой
+            # кэш, но BM25/Qdrant в отдельном процессе должны увидеть
+            # новый кейс. Ошибка брокера не отменяет уже сохранённый кейс.
+            _schedule_reindex()
 
         logger.info(
             "Correction confirmed for example %s (case_inserted=%d)",
