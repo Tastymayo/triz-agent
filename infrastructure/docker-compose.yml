@@ -173,6 +173,84 @@ services:
     networks:
       - triz_internal
 
+  worker:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    healthcheck:
+      disable: true
+    env_file:
+      - .env
+    environment:
+      PYTHONUNBUFFERED: 1
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: 6333
+      OLLAMA_HOST: ollama
+      OLLAMA_PORT: 11434
+      REDIS_URL: redis://redis:6379/0
+    deploy:
+      resources:
+        limits:
+          memory: 10G
+    stop_grace_period: 300s
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+    command:
+      - celery
+      - -A
+      - backend.worker.celery_app
+      - worker
+      - --loglevel=info
+      - --concurrency=1
+    networks:
+      - triz_internal
+
+  beat:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    healthcheck:
+      disable: true
+    env_file:
+      - .env
+    environment:
+      PYTHONUNBUFFERED: 1
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: 6333
+      OLLAMA_HOST: ollama
+      OLLAMA_PORT: 11434
+      REDIS_URL: redis://redis:6379/0
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+    command:
+      - celery
+      - -A
+      - backend.worker.celery_app
+      - beat
+      - --loglevel=info
+    networks:
+      - triz_internal
+
 volumes:
   postgres_data:
     name: triz_postgres_data
