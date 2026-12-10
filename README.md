@@ -60,7 +60,7 @@
 - [x] Этап 7: RAG
 - [x] Этап 8: LLM
 - [x] Этап 9: API
-- [ ] Этап 10: HITL
+- [x] Этап 10: HITL
 - [ ] Этап 11: Celery
 - [ ] Этап 12: Streamlit и Docker
 
@@ -387,6 +387,49 @@ Invoke-RestMethod -Method Post http://localhost:8000/solve `
 Если Critic поставил оценку ниже `CRITIC_PASS_THRESHOLD` или Validator
 нашёл дефекты, решение попадает в `uncertain_solutions` — очередь HITL
 этапа 10.
+
+### HITL: очередь и экспертные правки (этап 10)
+
+`backend/hitl/active_learning.py` — очередь неуверенных решений,
+`backend/hitl/feedback.py` — прямое сохранение кейса. Роуты закрыты
+ролью `editor` или `admin`.
+
+| метод | путь | назначение |
+|-------|------|------------|
+| GET | `/hitl/uncertain` | очередь `pending` + статистика + пагинация |
+| GET | `/hitl/uncertain/stats` | `{pending, confirmed, rejected}` |
+| POST | `/hitl/uncertain/{id}/confirm` | исправить и добавить кейс в базу знаний |
+| POST | `/hitl/uncertain/{id}/reject` | отклонить без записи в базу |
+| POST | `/hitl/save-correction` | сразу добавить проверенный кейс |
+
+Ключевые свойства:
+
+- повторный `add_uncertain_example` для той же задачи не создаёт дубль,
+  пока пример ждёт разбора;
+- `confirm_correction` атомарен: INSERT кейса в `solution_cases` и
+  UPDATE статуса коммитятся одной транзакцией; при сбое не остаётся ни
+  кейса, ни подтверждения;
+- если такой кейс уже есть, ответ `case_inserted=false`, но пример всё
+  равно становится `confirmed`;
+- повторное подтверждение или подтверждение после отклонения → 404
+  `uncertain_example_not_found`;
+- подтверждённый кейс сразу индексируется (Qdrant + BM25) и участвует
+  в RAG следующих запросов.
+
+Роль `editor` API не создаёт — её выставляют вручную:
+
+```powershell
+docker compose -f infrastructure/docker-compose.yml exec -T db `
+  psql -U triz_user -d triz_db -c "UPDATE users SET role='editor' WHERE email='editor@example.com';"
+```
+
+Пример подтверждения:
+
+```powershell
+curl -X POST "http://localhost:8000/hitl/uncertain/$ID/confirm" `
+  -H "Authorization: Bearer $EDITOR_TOKEN" -H "Content-Type: application/json" `
+  -d '{"corrected_solution":"Добавили динамический гаситель колебаний."}'
+```
 
 
 
