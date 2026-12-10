@@ -254,6 +254,78 @@ class TestEngineResolution:
         assert result["engine_used"] == "huggingface"
 
 
+class TestActiveLearningLink:
+    async def test_low_critic_score_queues_example(self, patched, monkeypatch):
+        queued = {}
+
+        class LowScoreSupervisor:
+            def __init__(self, *args, **kwargs):
+                pass
+
+            async def process(self, state):
+                updated = dict(state)
+                updated["proposed_solution"] = state["proposed_solution"]
+                updated["validation_passed"] = True
+                updated["critic_score"] = 5.0
+                updated["supervisor_iterations"] = 1
+                updated["reasoning_log"] = []
+                return updated
+
+        class FakeActiveLearning:
+            async def add_uncertain_example(self, **kwargs):
+                queued.update(kwargs)
+                return "example-id"
+
+        monkeypatch.setattr(pipeline, "Supervisor", LowScoreSupervisor)
+        monkeypatch.setattr(pipeline, "active_learning_manager", FakeActiveLearning())
+
+        await pipeline.perform_solution(
+            TASK, DESIRED, eval_mode="full", project_name="p1"
+        )
+
+        assert queued["critic_score"] == 5.0
+        assert queued["task_text"] == TASK
+        assert queued["project_name"] == "p1"
+
+    async def test_high_score_is_not_queued(self, patched, monkeypatch):
+        queued = []
+
+        class FakeActiveLearning:
+            async def add_uncertain_example(self, **kwargs):
+                queued.append(kwargs)
+
+        monkeypatch.setattr(pipeline, "active_learning_manager", FakeActiveLearning())
+
+        await pipeline.perform_solution(TASK, DESIRED, eval_mode="full")
+
+        assert queued == []
+
+    async def test_queue_failure_does_not_break_solution(self, patched, monkeypatch):
+        class FailingActiveLearning:
+            async def add_uncertain_example(self, **kwargs):
+                raise RuntimeError("queue down")
+
+        class LowScoreSupervisor:
+            def __init__(self, *args, **kwargs):
+                pass
+
+            async def process(self, state):
+                updated = dict(state)
+                updated["validation_passed"] = False
+                updated["critic_score"] = 4.0
+                updated["supervisor_iterations"] = 1
+                updated["reasoning_log"] = []
+                return updated
+
+        monkeypatch.setattr(pipeline, "Supervisor", LowScoreSupervisor)
+        monkeypatch.setattr(
+            pipeline, "active_learning_manager", FailingActiveLearning()
+        )
+
+        result = await pipeline.perform_solution(TASK, eval_mode="full")
+        assert result["solution"]
+
+
 class TestSelectBestVariant:
     def test_picks_max_score(self):
         variants = [
