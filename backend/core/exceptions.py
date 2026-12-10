@@ -119,6 +119,13 @@ class ImportFormatError(TRIZException):
     code = "import_format_error"
 
 
+class UncertainExampleNotFoundError(TRIZException):
+    """В очереди HITL нет ожидающего примера с таким id."""
+
+    status_code = 404
+    code = "uncertain_example_not_found"
+
+
 class ConfigurationError(TRIZException):
     """Ошибка конфигурации (не задан HF_TOKEN, некорректный DATABASE_URL и т.п.)."""
 

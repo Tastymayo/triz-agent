@@ -263,19 +263,32 @@ class KnowledgeManager:
             grouped.setdefault(entry.kind, []).append(_entry_values(entry, entry_id))
 
         inserted_ids: Set[str] = set()
+        dialect_name = session.get_bind().dialect.name
         for kind, values in grouped.items():
             table = _KIND_TABLE[kind]
             for chunk in _chunks(values, self._batch_size):
-                stmt = self._build_insert_do_nothing_stmt(table, list(chunk))
+                stmt = self._build_insert_do_nothing_stmt(
+                    table, list(chunk), dialect_name
+                )
                 result = await session.execute(stmt)
                 inserted_ids.update(result.scalars().all())
 
         return [entry for entry_id, entry in unique.items() if entry_id in inserted_ids]
 
     @staticmethod
-    def _build_insert_do_nothing_stmt(table, values: List[Dict[str, Any]]):
-        url = get_settings().ASYNC_DATABASE_URL
-        if url.startswith("postgresql"):
+    def _build_insert_do_nothing_stmt(
+        table,
+        values: List[Dict[str, Any]],
+        dialect_name: Optional[str] = None,
+    ):
+        # Диалект берём у сессии, а не у настроек: в тестах сессия может
+        # смотреть на SQLite, пока ``DATABASE_URL`` указывает на Postgres.
+        dialect = dialect_name or (
+            "postgresql"
+            if get_settings().ASYNC_DATABASE_URL.startswith("postgresql")
+            else "sqlite"
+        )
+        if dialect == "postgresql":
             from sqlalchemy.dialects.postgresql import insert as pg_insert
 
             return (
@@ -284,7 +297,7 @@ class KnowledgeManager:
                 .on_conflict_do_nothing(index_elements=[table.id])
                 .returning(table.id)
             )
-        if url.startswith("sqlite"):
+        if dialect == "sqlite":
             from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
             return (
@@ -294,7 +307,7 @@ class KnowledgeManager:
                 .returning(table.id)
             )
         raise RuntimeError(
-            f"Unsupported database URL for knowledge insert: {url!r}. "
+            f"Unsupported database dialect for knowledge insert: {dialect!r}. "
             "Only postgresql and sqlite are supported."
         )
 

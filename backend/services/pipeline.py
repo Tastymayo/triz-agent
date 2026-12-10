@@ -458,15 +458,24 @@ async def perform_solution(
             and critic_score is not None
             and (critic_score < CRITIC_PASS_THRESHOLD or not validation_passed)
         ):
-            await active_learning_manager.add_uncertain_example(
-                task_text=task_text,
-                desired_result=desired_result,
-                proposed_solution=final_solution,
-                project_name=project_name,
-                recommended_methods=methods,
-                critic_score=critic_score,
-                validation_passed=validation_passed,
-            )
+            # Очередь HITL — вспомогательный механизм: сбой записи не
+            # должен лишать пользователя уже полученного решения.
+            try:
+                await active_learning_manager.add_uncertain_example(
+                    task_text=task_text,
+                    desired_result=desired_result,
+                    proposed_solution=final_solution,
+                    project_name=project_name,
+                    recommended_methods=methods,
+                    critic_score=critic_score,
+                    validation_passed=validation_passed,
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.error(
+                    "Failed to queue uncertain solution: %s",
+                    exc,
+                    exc_info=True,
+                )
     else:
         validator = Validator(engine=engine_used)
         validated = await validator.process(
