@@ -69,6 +69,7 @@ def api_request(method: str, endpoint: str, **kwargs: Any) -> Optional[Dict[str,
                 return {}
 
         response.raise_for_status()
+        st.session_state["last_api_error"] = None
         return response.json() if response.content else {}
 
     except requests.exceptions.RequestException as exc:
