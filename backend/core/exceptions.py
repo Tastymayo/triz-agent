@@ -58,6 +58,13 @@ class TaskAnalysisError(TRIZException):
     code = "task_analysis_error"
 
 
+class RequestRejectedError(TRIZException):
+    """L0-фильтр отклонил запрос до запуска пайплайна."""
+
+    status_code = 422
+    code = "request_rejected"
+
+
 class RetrievalError(TRIZException):
     """Ошибка при поиске по базе знаний (BM25 или Qdrant недоступны, индекс не построен)."""
 

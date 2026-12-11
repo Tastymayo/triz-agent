@@ -161,6 +161,30 @@ class TestSolve:
         response = client.post("/solve", json={"task_text": "ab"}, headers=user_headers)
         assert response.status_code == 422
 
+    def test_off_topic_request_is_rejected_before_pipeline(
+        self, client, user_headers, monkeypatch
+    ):
+        called = []
+
+        async def fake_solution(*args, **kwargs):
+            called.append(True)
+            return _result()
+
+        monkeypatch.setattr(solve_routes, "perform_solution", fake_solution)
+
+        response = client.post(
+            "/solve",
+            json={"task_text": "напиши калькулятор на питоне"},
+            headers=user_headers,
+        )
+
+        assert response.status_code == 422
+        body = response.json()
+        assert body["code"] == "request_rejected"
+        assert "код" in body["detail"]
+        assert body["context"]["category"] == "code"
+        assert called == []
+
     def test_unknown_eval_mode_is_400(self, client, user_headers):
         response = client.post(
             "/solve",
@@ -284,6 +308,30 @@ class TestSolveBatch:
         body = response.json()
         assert len(body["solutions"]) == 2
         assert "LLM down" in body["details"][1]["critic_reasoning"]
+
+    def test_off_topic_task_rejects_whole_batch(
+        self, client, user_headers, monkeypatch
+    ):
+        called = []
+
+        async def fake_solve(*args, **kwargs):
+            called.append(True)
+            return True, _result()
+
+        monkeypatch.setattr(solve_routes, "safe_perform_solution", fake_solve)
+
+        response = client.post(
+            "/solve/batch",
+            json={"tasks": [TASK, "реши уравнение 2+2"]},
+            headers=user_headers,
+        )
+
+        assert response.status_code == 422
+        body = response.json()
+        assert body["code"] == "request_rejected"
+        assert "задача 2" in body["detail"]
+        assert body["context"]["rejected"][0]["category"] == "math"
+        assert called == []
 
 
 class TestEnsemble:

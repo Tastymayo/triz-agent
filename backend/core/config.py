@@ -33,6 +33,11 @@ class Settings(BaseSettings):
     ACTIVE_LEARNING_ENABLED: bool = Field(
         default=True, validation_alias="ACTIVE_LEARNING_ENABLED"
     )
+    # L0-фильтр запросов до вызова LLM/RAG. Выключается для отладки
+    # и для сравнения с исходным поведением пайплайна.
+    REQUEST_FILTER_ENABLED: bool = Field(
+        default=True, validation_alias="REQUEST_FILTER_ENABLED"
+    )
 
     # ========================================================================
     # TRIZ engine
@@ -60,9 +65,7 @@ class Settings(BaseSettings):
     ORCHESTRATOR_MODEL: Optional[str] = Field(
         default=None, validation_alias="ORCHESTRATOR_MODEL"
     )
-    ANALYST_MODEL: Optional[str] = Field(
-        default=None, validation_alias="ANALYST_MODEL"
-    )
+    ANALYST_MODEL: Optional[str] = Field(default=None, validation_alias="ANALYST_MODEL")
     CRITIC_MODEL: Optional[str] = Field(default=None, validation_alias="CRITIC_MODEL")
     EDITOR_MODEL: Optional[str] = Field(default=None, validation_alias="EDITOR_MODEL")
     ENSEMBLE_MODELS: str = Field(
@@ -165,7 +168,9 @@ class Settings(BaseSettings):
         """
         if not self.ENSEMBLE_MODELS:
             return []
-        return [item.strip() for item in self.ENSEMBLE_MODELS.split(",") if item.strip()]
+        return [
+            item.strip() for item in self.ENSEMBLE_MODELS.split(",") if item.strip()
+        ]
 
     # ========================================================================
     # Validators
@@ -177,7 +182,9 @@ class Settings(BaseSettings):
         """Проверяет, что TRIZ_ENGINE — одно из допустимых значений."""
         allowed = {"auto", "ollama", "huggingface"}
         if v not in allowed:
-            raise ValueError(f"TRIZ_ENGINE должен быть одним из {allowed}, получено: {v!r}")
+            raise ValueError(
+                f"TRIZ_ENGINE должен быть одним из {allowed}, получено: {v!r}"
+            )
         return v
 
     @field_validator("EVAL_MODE")
@@ -186,7 +193,9 @@ class Settings(BaseSettings):
         """Проверяет, что EVAL_MODE — одно из допустимых значений."""
         allowed = {"baseline", "methods", "rag", "full"}
         if v not in allowed:
-            raise ValueError(f"EVAL_MODE должен быть одним из {allowed}, получено: {v!r}")
+            raise ValueError(
+                f"EVAL_MODE должен быть одним из {allowed}, получено: {v!r}"
+            )
         return v
 
     # ========================================================================

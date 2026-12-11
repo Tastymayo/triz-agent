@@ -17,7 +17,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from backend.agents.critic import Critic
 from backend.api.deps import get_current_user
 from backend.core.config import get_settings
-from backend.core.exceptions import TRIZException
+from backend.core.exceptions import RequestRejectedError, TRIZException
 from backend.core.models import (
     EnsembleRequest,
     EnsembleResponse,
@@ -42,6 +42,7 @@ from backend.services.pipeline import (
     safe_perform_solution,
     select_best_variant,
 )
+from backend.services.request_filter import assess_request
 from backend.utils.llm_processing import clean_solution
 
 logger = logging.getLogger(__name__)
@@ -82,6 +83,58 @@ def _refs(entries: List[Any]) -> List[Dict[str, Any]]:
     return [entry_to_ref(entry) for entry in entries]
 
 
+def _ensure_task_allowed(task_text: str, desired_result: str = "") -> None:
+    """Отклонить заведомо неподходящий запрос до запуска пайплайна."""
+
+    if not settings.REQUEST_FILTER_ENABLED:
+        return
+
+    assessment = assess_request(task_text, desired_result)
+    if assessment.accepted:
+        return
+
+    raise RequestRejectedError(
+        "Запрос отклонён без запуска пайплайна: "
+        f"{assessment.reason}. {assessment.suggestion}",
+        context=assessment.to_context(),
+    )
+
+
+def _ensure_batch_allowed(tasks: List[str], desired_result: str = "") -> None:
+    """Проверить все задачи пакета и объяснить, какие не подходят."""
+
+    if not settings.REQUEST_FILTER_ENABLED:
+        return
+
+    rejected = []
+    for index, task_text in enumerate(tasks, start=1):
+        assessment = assess_request(task_text, desired_result)
+        if not assessment.accepted:
+            rejected.append((index, task_text, assessment))
+
+    if not rejected:
+        return
+
+    shown = rejected[:3]
+    parts = [f"задача {index} — {assessment.reason}" for index, _, assessment in shown]
+    if len(rejected) > len(shown):
+        parts.append(f"и ещё {len(rejected) - len(shown)}")
+
+    raise RequestRejectedError(
+        "Пакет не запущен: " + "; ".join(parts) + ". " + shown[0][2].suggestion,
+        context={
+            "rejected": [
+                {
+                    "index": index,
+                    "task_text": task_text[:200],
+                    **assessment.to_context(),
+                }
+                for index, task_text, assessment in rejected
+            ],
+        },
+    )
+
+
 def _build_details(result: Dict[str, Any]) -> SolveDetails:
     return SolveDetails(
         recommended_methods=result.get("recommended_methods") or [],
@@ -118,6 +171,7 @@ async def solve(
     current_user: User = Depends(get_current_user),
 ):
     try:
+        _ensure_task_allowed(request.task_text, request.desired_result)
         result = await perform_solution(
             request.task_text,
             request.desired_result,
@@ -153,6 +207,7 @@ async def solve_multi(
     """Решает одну задачу несколькими методами ТРИЗ параллельно."""
 
     try:
+        _ensure_task_allowed(request.task_text, request.desired_result)
         tasks = [
             _bounded_solve(
                 request.task_text,
@@ -200,6 +255,7 @@ async def solve_batch(
     """Решает пачку задач с общим желаемым результатом."""
 
     try:
+        _ensure_batch_allowed(request.tasks, request.desired_result)
         tasks = [
             _bounded_solve(
                 task_text,
@@ -252,6 +308,7 @@ async def solve_ensemble(
         raise HTTPException(status_code=400, detail="No models specified")
 
     try:
+        _ensure_task_allowed(request.task_text, request.desired_result)
         mode = settings.EVAL_MODE
         terms, cases, methods = await collect_retrieval_context(
             request.task_text,
