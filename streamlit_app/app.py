@@ -1,18 +1,17 @@
 # streamlit_app/app.py
-"""Главная страница ТРИЗ-Агента: вход, dashboard и быстрый запрос."""
+"""Точка входа Streamlit: вход в аккаунт и русское боковое меню.
+
+Содержимое главной страницы вынесено в ``views/home.py``. Здесь остаются
+только конфигурация, аутентификация и сборка навигации через
+``st.navigation``.
+"""
 
 from __future__ import annotations
 
 import streamlit as st
 
-from utils.api_client import (
-    login,
-    logout,
-    register,
-    solve,
-)
-from utils.methods import DOMAINS, ENGINES, EVAL_MODES
-from utils.render import render_solution
+from utils.api_client import login, logout, register
+from utils.navigation import HOME_PAGE, USER_SECTION, build_navigation
 
 st.set_page_config(
     page_title="ТРИЗ-Агент",
@@ -82,86 +81,18 @@ with st.sidebar:
                 elif register(reg_email, reg_username, reg_password, reg_full_name):
                     st.rerun()
 
-st.title("ТРИЗ-Агент")
-st.caption(
-    "Поиск изобретательских решений: гибридный RAG по базе ТРИЗ, "
-    "мультиагентная проверка и HITL."
-)
+user = st.session_state.get("user")
+role = (user or {}).get("role", "user")
 
-if not st.session_state.get("user"):
-    st.info("Войдите или создайте аккаунт в боковой панели.")
-    st.stop()
+if user:
+    navigation = build_navigation(role)
+else:
+    # Без входа доступна только главная с формой логина в сайдбаре.
+    navigation = {
+        USER_SECTION: [
+            st.Page(HOME_PAGE, title="Главная", icon="🏠", default=True),
+        ]
+    }
 
-role = st.session_state.user.get("role", "user")
-is_editor = role in ("admin", "editor")
-is_admin = role == "admin"
-
-st.subheader("Быстрый запрос")
-with st.form("quick_solve"):
-    task_text = st.text_area(
-        "Условие задачи",
-        placeholder="Например: снизить вибрацию насоса без роста стоимости",
-        height=100,
-    )
-    desired_result = st.text_input("Желаемый результат", placeholder="необязательно")
-    col1, col2, col3 = st.columns(3)
-    with col1:
-        engine = st.selectbox("Движок", ENGINES, index=0)
-    with col2:
-        eval_mode = st.selectbox("Режим", EVAL_MODES, index=len(EVAL_MODES) - 1)
-    with col3:
-        domain = st.selectbox("Домен", DOMAINS, index=0)
-    project_name = st.text_input("Проект", placeholder="необязательно")
-    quick_submitted = st.form_submit_button(
-        "Найти решение", type="primary", use_container_width=True
-    )
-
-if quick_submitted:
-    if len(task_text.strip()) < 3:
-        st.warning("Условие задачи должно содержать хотя бы 3 символа.")
-    else:
-        with st.spinner("Агенты работают… Это может занять до нескольких минут."):
-            result = solve(
-                task_text,
-                desired_result=desired_result,
-                engine=engine,
-                eval_mode=eval_mode,
-                domain=domain,
-                project_name=project_name,
-            )
-        if result:
-            st.session_state.quick_result = result
-            st.session_state.quick_key = (
-                f"{task_text}|{desired_result}|{engine}|{eval_mode}|{domain}"
-            )
-
-if st.session_state.get("quick_result"):
-    current_key = f"{task_text}|{desired_result}|{engine}|{eval_mode}|{domain}"
-    if st.session_state.get("quick_key") == current_key:
-        render_solution(st.session_state.quick_result)
-
-st.divider()
-st.subheader("Разделы")
-
-pages = [
-    ("pages/1_Solve.py", "🧩 Решение задачи", "Полный пайплайн с деталями"),
-    ("pages/2_Batch_Solve.py", "📦 Пакет задач", "До 50 задач за раз"),
-    ("pages/3_Ensemble.py", "🎛️ Ансамбль моделей", "Несколько LLM, лучший вариант"),
-    (
-        "pages/4_Multi_Method.py",
-        "🧠 Несколько методов",
-        "Одна задача разными методами ТРИЗ",
-    ),
-    ("pages/7_Evaluation.py", "📊 Оценка", "Метрики решений"),
-    ("pages/8_System_Health.py", "❤️ Состояние системы", "Сервисы и кэш"),
-]
-if is_admin:
-    pages.append(("pages/5_Knowledge_Base.py", "📚 База знаний", "Термины и кейсы"))
-if is_editor:
-    pages.append(("pages/6_HITL.py", "👤 HITL", "Очередь экспертной проверки"))
-
-columns = st.columns(2)
-for index, (path, label, caption) in enumerate(pages):
-    with columns[index % 2]:
-        st.page_link(path, label=label)
-        st.caption(caption)
+page = st.navigation(navigation, expanded=True)
+page.run()

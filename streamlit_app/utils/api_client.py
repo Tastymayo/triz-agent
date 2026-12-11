@@ -18,7 +18,7 @@ try:
 except Exception:  # secrets.toml может отсутствовать
     API_URL = "http://localhost:8000"
 
-_EPHEMERAL_SUFFIXES = ("_result", "_data", "_key")
+_EPHEMERAL_SUFFIXES = ("_result", "_data", "_key", "_pending", "_inflight")
 
 
 def get_headers() -> Dict[str, str]:
@@ -74,7 +74,9 @@ def api_request(method: str, endpoint: str, **kwargs: Any) -> Optional[Dict[str,
     except requests.exceptions.RequestException as exc:
         status = exc.response.status_code if exc.response is not None else "??"
         detail = _extract_detail(exc.response) if exc.response is not None else ""
-        st.error(f"API Error ({status}): {detail or exc}")
+        message = f"API Error ({status}): {detail or exc}"
+        st.session_state["last_api_error"] = message
+        st.error(message)
         if exc.response is not None and exc.response.status_code == 401:
             _clear_session_state()
         return None
@@ -83,6 +85,7 @@ def api_request(method: str, endpoint: str, **kwargs: Any) -> Optional[Dict[str,
 def _clear_session_state() -> None:
     st.session_state.access_token = None
     st.session_state.user = None
+    st.session_state["last_api_error"] = None
     for key in list(st.session_state.keys()):
         if isinstance(key, str) and key.endswith(_EPHEMERAL_SUFFIXES):
             del st.session_state[key]

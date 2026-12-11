@@ -12,7 +12,7 @@ def require_login() -> dict:
     user = current_user()
     if not user:
         st.error("🔒 Войдите, чтобы открыть эту страницу.")
-        st.page_link("app.py", label="→ На главную", icon="🚀")
+        st.caption("Форма входа — в боковой панели слева.")
         st.stop()
     return user
 
@@ -22,6 +22,8 @@ def require_role(*allowed_roles: str) -> dict:
     role = user.get("role", "user")
     if role not in allowed_roles:
         st.error("🔒 Нужна роль: " + ", ".join(allowed_roles) + ".")
-        st.page_link("app.py", label="→ На главную", icon="🚀")
+        st.caption(
+            "Обратитесь к администратору или войдите под другой учётной записью."
+        )
         st.stop()
     return user
