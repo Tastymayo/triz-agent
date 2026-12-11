@@ -76,11 +76,92 @@ def test_app_requires_login():
 
 
 def test_app_admin_dashboard():
-    _run("app.py", role="admin")
+    at = _run("app.py", role="admin")
+    labels = [link.label for link in at.page_link]
+    assert "🧩 Решение задачи" in labels
+    assert "📚 База знаний" in labels
+    assert "❤️ Состояние системы" in labels
+
+
+def test_app_user_has_no_admin_cards():
+    at = _run("app.py", role="user")
+    labels = [link.label for link in at.page_link]
+    assert "🧩 Решение задачи" in labels
+    assert all("База знаний" not in label for label in labels)
+    assert all("HITL" not in label for label in labels)
+    assert all("Состояние системы" not in label for label in labels)
 
 
 def test_solve_page():
     _run("pages/1_Solve.py")
+
+
+def test_solve_page_submit_keeps_form_and_shows_result(monkeypatch):
+    import utils.api_client as api
+
+    calls = []
+
+    def fake_solve(**kwargs):
+        calls.append(kwargs)
+        return {"solution": "готово", "critic_score": 0.9, "eval_mode": "full"}
+
+    monkeypatch.setattr(api, "solve", fake_solve)
+
+    at = AppTest.from_file(str(APP_DIR / "pages/1_Solve.py"), default_timeout=30)
+    at.session_state["access_token"] = "test-token"
+    at.session_state["user"] = {
+        "email": "user@example.com",
+        "username": "tester",
+        "role": "admin",
+    }
+    at.run()
+    at.text_area[0].input("снизить вибрацию насоса")
+    at.button[0].click()
+    at.run()
+
+    assert not at.exception, at.exception
+    assert len(calls) == 1
+    assert at.text_area[0].value == "снизить вибрацию насоса"
+    assert at.session_state["single_solve_inflight"] is False
+    assert any("готово" in element.value for element in at.success)
+
+
+def test_solve_page_runs_pending_request(monkeypatch):
+    import utils.api_client as api
+
+    calls = []
+
+    def fake_solve(**kwargs):
+        calls.append(kwargs)
+        return {"solution": "готово", "critic_score": 0.9, "eval_mode": "full"}
+
+    monkeypatch.setattr(api, "solve", fake_solve)
+
+    at = AppTest.from_file(str(APP_DIR / "pages/1_Solve.py"), default_timeout=30)
+    at.session_state["access_token"] = "test-token"
+    at.session_state["user"] = {
+        "email": "user@example.com",
+        "username": "tester",
+        "role": "admin",
+    }
+    at.session_state["single_solve_inflight"] = True
+    at.session_state["single_solve_pending"] = {
+        "task_text": "снизить вибрацию насоса",
+        "desired_result": "",
+        "engine": "auto",
+        "eval_mode": "full",
+        "domain": "general",
+        "project_name": "",
+        "strict_engine": False,
+    }
+    at.run()
+
+    assert not at.exception, at.exception
+    assert len(calls) == 1
+    assert calls[0]["task_text"] == "снизить вибрацию насоса"
+    assert at.session_state["single_solve_inflight"] is False
+    assert "single_solve_pending" not in at.session_state
+    assert any("готово" in element.value for element in at.success)
 
 
 def test_batch_page():

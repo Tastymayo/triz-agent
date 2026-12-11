@@ -8,6 +8,13 @@ import streamlit as st
 from utils.api_client import solve_batch
 from utils.auth_guard import require_login
 from utils.helpers import format_score, short
+from utils.inflight import (
+    begin_request,
+    finish_request,
+    is_inflight,
+    render_api_error,
+    take_pending,
+)
 from utils.methods import DOMAINS, ENGINES, EVAL_MODES
 from utils.render import render_details
 
@@ -17,25 +24,43 @@ require_login()
 st.title("📦 Пакет задач")
 st.caption("По одной задаче на строку, максимум 50.")
 
+request_key = "batch_solve"
+inflight = is_inflight(request_key)
+
 with st.form("batch_solve"):
     raw = st.text_area(
         "Задачи",
         height=200,
         placeholder="Снизить вибрацию насоса\nУменьшить массу кронштейна\n...",
+        key="batch_tasks_raw",
     )
     desired_result = st.text_input(
-        "Желаемый результат (общий)", placeholder="необязательно"
+        "Желаемый результат (общий)",
+        placeholder="необязательно",
+        key="batch_desired_result",
     )
     col1, col2, col3 = st.columns(3)
     with col1:
-        engine = st.selectbox("Движок", ENGINES, index=0)
+        engine = st.selectbox("Движок", ENGINES, index=0, key="batch_engine")
     with col2:
-        eval_mode = st.selectbox("Режим", EVAL_MODES, index=len(EVAL_MODES) - 1)
+        eval_mode = st.selectbox(
+            "Режим",
+            EVAL_MODES,
+            index=len(EVAL_MODES) - 1,
+            key="batch_eval_mode",
+        )
     with col3:
-        domain = st.selectbox("Домен", DOMAINS, index=0)
-    project_name = st.text_input("Проект", placeholder="необязательно")
+        domain = st.selectbox("Домен", DOMAINS, index=0, key="batch_domain")
+    project_name = st.text_input(
+        "Проект",
+        placeholder="необязательно",
+        key="batch_project_name",
+    )
     submitted = st.form_submit_button(
-        "Решить пакет", type="primary", use_container_width=True
+        "Решить пакет",
+        type="primary",
+        use_container_width=True,
+        disabled=inflight,
     )
 
 if submitted:
@@ -45,18 +70,32 @@ if submitted:
     elif len(tasks) > 50:
         st.error("Слишком много задач: максимум 50.")
     else:
-        with st.spinner(f"Решаем {len(tasks)} задач…"):
-            result = solve_batch(
-                tasks,
-                desired_result=desired_result,
-                engine=engine,
-                eval_mode=eval_mode,
-                domain=domain,
-                project_name=project_name,
-            )
-        if result:
-            st.session_state.batch_result = result
-            st.session_state.batch_tasks = tasks
+        begin_request(
+            request_key,
+            {
+                "tasks": tasks,
+                "desired_result": desired_result,
+                "engine": engine,
+                "eval_mode": eval_mode,
+                "domain": domain,
+                "project_name": project_name,
+            },
+        )
+
+pending = take_pending(request_key)
+if inflight:
+    if pending is None:
+        finish_request(request_key)
+        st.rerun()
+    with st.spinner(f"Решаем {len(pending['tasks'])} задач…"):
+        result = solve_batch(**pending)
+    finish_request(request_key)
+    if result:
+        st.session_state.batch_result = result
+        st.session_state.batch_tasks = pending["tasks"]
+    st.rerun()
+
+render_api_error()
 
 if st.session_state.get("batch_result"):
     result = st.session_state.batch_result
