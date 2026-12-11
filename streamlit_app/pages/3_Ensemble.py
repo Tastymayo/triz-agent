@@ -17,10 +17,10 @@ from utils.inflight import (
 )
 from utils.methods import DOMAINS
 
-st.set_page_config(page_title="Ансамбль · ТРИЗ-Агент", page_icon="🎛️", layout="wide")
+st.set_page_config(page_title="Ансамбль · ТРИЗ-Агент", layout="wide")
 require_login()
 
-st.title("🎛️ Ансамбль моделей")
+st.title("Ансамбль моделей")
 st.caption("Каждая модель даёт свой вариант; выбирается лучший по оценке критика.")
 
 request_key = "ensemble_solve"

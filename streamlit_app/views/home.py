@@ -17,7 +17,7 @@ from utils.methods import DOMAINS, ENGINES, EVAL_MODES
 from utils.navigation import page_cards
 from utils.render import render_solution
 
-st.title("🧩 ТРИЗ-Агент")
+st.title("ТРИЗ-Агент")
 st.caption(
     "Поиск изобретательских решений: гибридный RAG по базе ТРИЗ, "
     "мультиагентная проверка и HITL."
@@ -119,7 +119,7 @@ for index, spec in enumerate(cards):
     with columns[index % 2]:
         st.page_link(
             spec.path,
-            label=f"{spec.icon} {spec.title}",
+            label=spec.title,
             help=spec.caption or None,
         )
         if spec.caption:

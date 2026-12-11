@@ -18,10 +18,10 @@ from utils.inflight import (
 from utils.methods import DOMAINS, ENGINES, EVAL_MODES
 from utils.render import render_details
 
-st.set_page_config(page_title="Пакет задач · ТРИЗ-Агент", page_icon="📦", layout="wide")
+st.set_page_config(page_title="Пакет задач · ТРИЗ-Агент", layout="wide")
 require_login()
 
-st.title("📦 Пакет задач")
+st.title("Пакет задач")
 st.caption("По одной задаче на строку, максимум 50.")
 
 request_key = "batch_solve"

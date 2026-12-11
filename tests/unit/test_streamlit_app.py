@@ -6,6 +6,7 @@
 """
 
 import sys
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -78,15 +79,16 @@ def test_app_requires_login():
 def test_app_admin_dashboard():
     at = _run("app.py", role="admin")
     labels = [link.label for link in at.page_link]
-    assert "🧩 Решение задачи" in labels
-    assert "📚 База знаний" in labels
-    assert "❤️ Состояние системы" in labels
+    assert "Решение задачи" in labels
+    assert "База знаний" in labels
+    assert "Состояние системы" in labels
+    assert not any(unicodedata.category(ch) == "So" for label in labels for ch in label)
 
 
 def test_app_user_has_no_admin_cards():
     at = _run("app.py", role="user")
     labels = [link.label for link in at.page_link]
-    assert "🧩 Решение задачи" in labels
+    assert "Решение задачи" in labels
     assert all("База знаний" not in label for label in labels)
     assert all("HITL" not in label for label in labels)
     assert all("Состояние системы" not in label for label in labels)

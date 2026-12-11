@@ -18,11 +18,10 @@ HOME_PAGE = "views/home.py"
 
 @dataclass(frozen=True)
 class PageSpec:
-    """Описание одной страницы: путь, подпись, иконка и допустимые роли."""
+    """Описание одной страницы: путь, подпись и допустимые роли."""
 
     path: str
     title: str
-    icon: str
     caption: str = ""
     roles: Optional[Sequence[str]] = field(default=None)
 
@@ -35,47 +34,41 @@ ADMIN_SECTION = "Разработчик / администратор"
 
 SECTION_PAGES: Dict[str, List[PageSpec]] = {
     USER_SECTION: [
-        PageSpec(HOME_PAGE, "Главная", "🏠", "Быстрый запрос и обзор"),
+        PageSpec(HOME_PAGE, "Главная", "Быстрый запрос и обзор"),
         PageSpec(
             "pages/1_Solve.py",
             "Решение задачи",
-            "🧩",
             "Полный пайплайн с деталями",
         ),
-        PageSpec("pages/2_Batch_Solve.py", "Пакет задач", "📦", "До 50 задач за раз"),
+        PageSpec("pages/2_Batch_Solve.py", "Пакет задач", "До 50 задач за раз"),
         PageSpec(
             "pages/3_Ensemble.py",
             "Ансамбль моделей",
-            "🎛️",
             "Несколько LLM, лучший вариант",
         ),
         PageSpec(
             "pages/4_Multi_Method.py",
             "Несколько методов",
-            "🧠",
             "Одна задача разными методами ТРИЗ",
         ),
-        PageSpec("pages/7_Evaluation.py", "Оценка решений", "📊", "Метрики решений"),
+        PageSpec("pages/7_Evaluation.py", "Оценка решений", "Метрики решений"),
     ],
     ADMIN_SECTION: [
         PageSpec(
             "pages/5_Knowledge_Base.py",
             "База знаний",
-            "📚",
             "Термины и кейсы",
             roles=("admin",),
         ),
         PageSpec(
             "pages/6_HITL.py",
             "HITL",
-            "👤",
             "Очередь экспертной проверки",
             roles=("admin", "editor"),
         ),
         PageSpec(
             "pages/8_System_Health.py",
             "Состояние системы",
-            "❤️",
             "Сервисы и кэш",
             roles=("admin",),
         ),
@@ -103,7 +96,6 @@ def build_navigation(role: str) -> Dict[str, List[st.Page]]:
             st.Page(
                 spec.path,
                 title=spec.title,
-                icon=spec.icon,
                 default=spec.path == HOME_PAGE,
             )
             for spec in specs

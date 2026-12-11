@@ -10,10 +10,10 @@ import streamlit as st
 from utils.api_client import run_evaluation
 from utils.auth_guard import require_login
 
-st.set_page_config(page_title="Оценка · ТРИЗ-Агент", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Оценка · ТРИЗ-Агент", layout="wide")
 require_login()
 
-st.title("📊 Оценка решений")
+st.title("Оценка решений")
 st.caption(
     "Token-F1 и char-ngram-F1 считаются, только если заданы эталоны. "
     "Покрытие методами — всегда."

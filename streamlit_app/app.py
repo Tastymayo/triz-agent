@@ -15,7 +15,6 @@ from utils.navigation import HOME_PAGE, USER_SECTION, build_navigation
 
 st.set_page_config(
     page_title="ТРИЗ-Агент",
-    page_icon="🧩",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -42,7 +41,7 @@ def _validate_password(password: str) -> str | None:
 
 
 with st.sidebar:
-    st.title("🧩 ТРИЗ-Агент")
+    st.title("ТРИЗ-Агент")
     user = st.session_state.get("user")
 
     if user:
@@ -90,7 +89,7 @@ else:
     # Без входа доступна только главная с формой логина в сайдбаре.
     navigation = {
         USER_SECTION: [
-            st.Page(HOME_PAGE, title="Главная", icon="🏠", default=True),
+            st.Page(HOME_PAGE, title="Главная", default=True),
         ]
     }
 

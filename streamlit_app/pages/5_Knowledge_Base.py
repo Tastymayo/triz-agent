@@ -19,10 +19,10 @@ from utils.auth_guard import require_role
 from utils.helpers import entry_id, short
 from utils.methods import TRIZ_METHODS
 
-st.set_page_config(page_title="База знаний · ТРИЗ-Агент", page_icon="📚", layout="wide")
+st.set_page_config(page_title="База знаний · ТРИЗ-Агент", layout="wide")
 require_role("admin")
 
-st.title("📚 База знаний")
+st.title("База знаний")
 st.caption("Термины и кейсы. Изменения сразу индексируются в BM25 и Qdrant.")
 
 tab_terms, tab_cases = st.tabs(["Термины", "Кейсы"])
@@ -73,7 +73,7 @@ with tab_terms:
             "Лимит", min_value=1, max_value=1000, value=50, key="term_limit"
         )
     with col3:
-        refresh_terms = st.button("🔄 Обновить", use_container_width=True)
+        refresh_terms = st.button("Обновить", use_container_width=True)
 
     if st.session_state.terms_data is None or refresh_terms:
         st.session_state.terms_data = list_terms(
@@ -173,7 +173,7 @@ with tab_cases:
         )
     with col3:
         refresh_cases = st.button(
-            "🔄 Обновить", use_container_width=True, key="refresh_cases"
+            "Обновить", use_container_width=True, key="refresh_cases"
         )
 
     if st.session_state.cases_data is None or refresh_cases:

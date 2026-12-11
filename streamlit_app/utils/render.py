@@ -32,7 +32,7 @@ def render_knowledge_refs(title: str, refs: list[dict]) -> None:
 def render_reasoning(log: list[dict] | None) -> None:
     if not log:
         return
-    with st.expander(f"🧠 Рассуждения агентов ({len(log)} шагов)"):
+    with st.expander(f"Рассуждения агентов ({len(log)} шагов)"):
         for step in log:
             st.markdown(f"**{step.get('agent', step.get('step', 'step'))}**")
             for key, value in step.items():
@@ -60,8 +60,8 @@ def render_details(details: dict) -> None:
         st.write("**Замечания критика:**")
         for suggestion in details["critic_suggestions"]:
             st.write(f"- {suggestion}")
-    render_knowledge_refs("📚 Использованные термины", details.get("terms_used") or [])
-    render_knowledge_refs("🧩 Использованные кейсы", details.get("cases_used") or [])
+    render_knowledge_refs("Использованные термины", details.get("terms_used") or [])
+    render_knowledge_refs("Использованные кейсы", details.get("cases_used") or [])
     render_reasoning(details.get("reasoning_log"))
 
 
@@ -75,5 +75,5 @@ def render_solution(result: dict) -> None:
         f"cached: {result.get('cached')}",
     ]
     st.caption(" · ".join(meta))
-    with st.expander("📋 Детали решения"):
+    with st.expander("Детали решения"):
         render_details(result)

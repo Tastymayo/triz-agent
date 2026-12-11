@@ -9,12 +9,10 @@ from utils.api_client import clear_cache, get_cache_stats, get_health
 from utils.auth_guard import require_role
 from utils.methods import EVAL_MODES, TRIZ_METHODS
 
-st.set_page_config(
-    page_title="Состояние системы · ТРИЗ-Агент", page_icon="❤️", layout="wide"
-)
+st.set_page_config(page_title="Состояние системы · ТРИЗ-Агент", layout="wide")
 require_role("admin")
 
-st.title("❤️ Состояние системы")
+st.title("Состояние системы")
 
 health = get_health() or {}
 status = health.get("status", "unknown")

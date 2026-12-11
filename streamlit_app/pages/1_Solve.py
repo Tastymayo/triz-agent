@@ -17,12 +17,10 @@ from utils.inflight import (
 from utils.methods import DOMAINS, ENGINES, EVAL_MODES
 from utils.render import render_solution
 
-st.set_page_config(
-    page_title="Решение задачи · ТРИЗ-Агент", page_icon="🧩", layout="wide"
-)
+st.set_page_config(page_title="Решение задачи · ТРИЗ-Агент", layout="wide")
 require_login()
 
-st.title("🧩 Решение задачи")
+st.title("Решение задачи")
 st.caption(
     "Полный пайплайн: подбор методов ТРИЗ, гибридный поиск по базе, "
     "критик и редактор."

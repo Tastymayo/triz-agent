@@ -16,10 +16,10 @@ from utils.auth_guard import require_role
 from utils.helpers import format_score
 from utils.methods import TRIZ_METHODS
 
-st.set_page_config(page_title="HITL · ТРИЗ-Агент", page_icon="👤", layout="wide")
+st.set_page_config(page_title="HITL · ТРИЗ-Агент", layout="wide")
 require_role("admin", "editor")
 
-st.title("👤 Human-in-the-Loop")
+st.title("Human-in-the-Loop")
 st.caption(
     "Очередь решений с низкой оценкой критика. Подтверждённые кейсы попадают в базу."
 )
@@ -31,7 +31,7 @@ col2.metric("Подтверждено", stats.get("confirmed", 0))
 col3.metric("Отклонено", stats.get("rejected", 0))
 
 st.divider()
-with st.expander("✍️ Сохранить корректировку напрямую"):
+with st.expander("Сохранить корректировку напрямую"):
     with st.form("manual_correction"):
         task_text = st.text_area("Условие задачи", height=90)
         desired_result = st.text_input(
@@ -67,7 +67,7 @@ with col1:
 with col2:
     limit = st.number_input("Лимит", min_value=1, max_value=100, value=10)
 with col3:
-    refresh = st.button("🔄 Обновить очередь", use_container_width=True)
+    refresh = st.button("Обновить очередь", use_container_width=True)
 
 if refresh or "uncertain_data" not in st.session_state:
     st.session_state.uncertain_data = get_uncertain(
@@ -109,7 +109,7 @@ for example in examples:
         confirm_col, reject_col = st.columns(2)
         with confirm_col:
             if st.button(
-                "✅ Подтвердить", key=f"confirm_{example_id}", use_container_width=True
+                "Подтвердить", key=f"confirm_{example_id}", use_container_width=True
             ):
                 if len(corrected.strip()) < 5:
                     st.warning("Решение слишком короткое.")
@@ -125,7 +125,7 @@ for example in examples:
                         st.rerun()
         with reject_col:
             if st.button(
-                "❌ Отклонить", key=f"reject_{example_id}", use_container_width=True
+                "Отклонить", key=f"reject_{example_id}", use_container_width=True
             ):
                 result = reject_uncertain(example_id)
                 if result:

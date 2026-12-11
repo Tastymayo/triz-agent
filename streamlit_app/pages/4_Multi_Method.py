@@ -18,12 +18,10 @@ from utils.inflight import (
 from utils.methods import DOMAINS, ENGINES, TRIZ_METHODS
 from utils.render import render_details
 
-st.set_page_config(
-    page_title="Несколько методов · ТРИЗ-Агент", page_icon="🧠", layout="wide"
-)
+st.set_page_config(page_title="Несколько методов · ТРИЗ-Агент", layout="wide")
 require_login()
 
-st.title("🧠 Несколько методов")
+st.title("Несколько методов")
 st.caption("Одна задача решается выбранными методами ТРИЗ; результаты сравнимы.")
 
 request_key = "multi_solve"
