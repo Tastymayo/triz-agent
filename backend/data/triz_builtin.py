@@ -22,12 +22,18 @@ GLOSSARY_SETS: Dict[str, str] = {
     "parameters_39": "glossary/parameters_39.json",
     "standards_67": "glossary/standards_67.json",
     "effects": "glossary/effects.json",
+    "physics_mechanics_ru": "glossary/physics_mechanics_ru.json",
+    "physics_thermal_optics_ru": "glossary/physics_thermal_optics_ru.json",
+    "physics_electro_materials_ru": "glossary/physics_electro_materials_ru.json",
+    "physics_laws_ru": "glossary/physics_laws_ru.json",
+    "triz_methods_extra": "glossary/triz_methods_extra.json",
 }
 
 CASE_SETS: Dict[str, str] = {
     "contradiction_matrix": "cases/contradiction_matrix.json",
     "standards_67": "cases/standards_67.json",
     "effects_reviewed": "cases/effects_reviewed.json",
+    "physics_ru": "cases/physics_ru.json",
 }
 
 DatasetName = Union[str, Sequence[str]]

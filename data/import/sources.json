@@ -24,14 +24,23 @@
     "russian-editorial-maps": {
       "path": "data/import/i18n/",
       "license": "собственная редакция проекта"
+    },
+    "russian-physics-base": {
+      "path": "data/import/glossary/physics_*_ru.json",
+      "license": "собственная редакция по открытым учебникам физики и ТРИЗ",
+      "cases_builder": "scripts/import/build_physics_cases.py"
     }
   },
   "counts": {
-    "glossary_entries": 1162,
-    "cases": 1311,
+    "glossary_entries": 1360,
+    "cases": 1490,
     "matrix_cells": 1190,
     "standards": 67,
     "effects_total": 949,
-    "effects_reviewed_cases": 54
+    "effects_reviewed_cases": 54,
+    "physics_effects_ru": 130,
+    "physics_laws_ru": 49,
+    "triz_methods_extra": 19,
+    "physics_cases_ru": 179
   }
 }

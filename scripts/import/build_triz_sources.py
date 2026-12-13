@@ -218,6 +218,16 @@ def _load_i18n(name: str) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _count_json_rows(path: Path) -> int:
+    """Число записей в статическом наборе (0, если файла ещё нет)."""
+    if not path.exists():
+        return 0
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload, dict):
+        payload = payload.get("entries") or payload.get("items") or []
+    return len(payload) if isinstance(payload, list) else 0
+
+
 # ---------------------------------------------------------------------------
 # Dataset builders
 # ---------------------------------------------------------------------------
@@ -494,9 +504,35 @@ def main() -> int:
     _write_json(CASES_DIR / "standards_67.json", standard_cases)
     _write_json(CASES_DIR / "effects_reviewed.json", effect_cases)
 
+    extra_glossary = {
+        "physics_mechanics_ru": GLOSSARY_DIR / "physics_mechanics_ru.json",
+        "physics_thermal_optics_ru": GLOSSARY_DIR / "physics_thermal_optics_ru.json",
+        "physics_electro_materials_ru": GLOSSARY_DIR
+        / "physics_electro_materials_ru.json",
+        "physics_laws_ru": GLOSSARY_DIR / "physics_laws_ru.json",
+        "triz_methods_extra": GLOSSARY_DIR / "triz_methods_extra.json",
+    }
+    extra_cases = {"physics_ru": CASES_DIR / "physics_ru.json"}
+    extra_glossary_counts = {
+        name: _count_json_rows(path) for name, path in extra_glossary.items()
+    }
+    extra_cases_counts = {
+        name: _count_json_rows(path) for name, path in extra_cases.items()
+    }
+    glossary_total = len(glossary) + sum(extra_glossary_counts.values())
+    cases_total = (
+        len(matrix_cases)
+        + len(standard_cases)
+        + len(effect_cases)
+        + sum(extra_cases_counts.values())
+    )
+
     sources = {
         "format_version": 1,
-        "generated_by": "scripts/import/build_triz_sources.py",
+        "generated_by": (
+            "scripts/import/build_triz_sources.py + "
+            "scripts/import/build_physics_cases.py"
+        ),
         "sources": {
             "triz-engineering-solver": {
                 "repository": f"https://github.com/{TRIZ_REPO}",
@@ -519,26 +555,45 @@ def main() -> int:
                 "path": "data/import/i18n/",
                 "license": "собственная редакция проекта",
             },
+            "russian-physics-base": {
+                "path": "data/import/glossary/physics_*_ru.json",
+                "license": "собственная редакция по открытым учебникам физики и ТРИЗ",
+                "cases_builder": "scripts/import/build_physics_cases.py",
+            },
         },
         "counts": {
-            "glossary_entries": len(glossary),
-            "cases": len(matrix_cases) + len(standard_cases) + len(effect_cases),
+            "glossary_entries": glossary_total,
+            "cases": cases_total,
             "matrix_cells": len(matrix_cases),
             "standards": len(standard_cases),
             "effects_total": len(effects),
             "effects_reviewed_cases": len(effect_cases),
+            "physics_effects_ru": sum(
+                extra_glossary_counts[name]
+                for name in (
+                    "physics_mechanics_ru",
+                    "physics_thermal_optics_ru",
+                    "physics_electro_materials_ru",
+                )
+            ),
+            "physics_laws_ru": extra_glossary_counts["physics_laws_ru"],
+            "triz_methods_extra": extra_glossary_counts["triz_methods_extra"],
+            "physics_cases_ru": extra_cases_counts["physics_ru"],
         },
     }
     _write_json(DATA_DIR / "sources.json", sources)
 
     print(
         "Wrote glossary={glossary}, cases={cases} "
-        "(matrix={matrix}, standards={standards}, effects={effects})".format(
-            glossary=len(glossary),
-            cases=len(matrix_cases) + len(standard_cases) + len(effect_cases),
+        "(matrix={matrix}, standards={standards}, effects={effects}, "
+        "physics_glossary={physics_glossary}, physics_cases={physics_cases})".format(
+            glossary=glossary_total,
+            cases=cases_total,
             matrix=len(matrix_cases),
             standards=len(standard_cases),
             effects=len(effect_cases),
+            physics_glossary=sum(extra_glossary_counts.values()),
+            physics_cases=sum(extra_cases_counts.values()),
         )
     )
     return 0
