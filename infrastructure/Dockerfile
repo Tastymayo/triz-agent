@@ -32,6 +32,19 @@ WORKDIR /app
 
 COPY --from=builder ${VIRTUAL_ENV} ${VIRTUAL_ENV}
 
+# Кэш эмбеддингов вшивается в образ: RAG-режимы не должны ходить
+# в HuggingFace при каждом запуске контейнера. После загрузки модели
+# включаем offline-режим, чтобы рантайм вообще не обращался в сеть.
+ENV HF_HOME=/app/.cache/huggingface \
+    SENTENCE_TRANSFORMERS_HOME=/app/.cache/sentence_transformers \
+    TORCH_HOME=/app/.cache/torch
+
+RUN python -c "from sentence_transformers import SentenceTransformer; \
+SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')"
+
+ENV HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
+
 COPY backend/ ./backend/
 COPY data/import/ ./data/import/
 COPY run.py ./

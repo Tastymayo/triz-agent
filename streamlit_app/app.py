@@ -1,9 +1,10 @@
 # streamlit_app/app.py
-"""Точка входа Streamlit: вход в аккаунт и русское боковое меню.
+"""Точка входа Streamlit: оформление, вход в аккаунт и боковое меню.
 
 Содержимое главной страницы вынесено в ``views/home.py``. Здесь остаются
-только конфигурация, аутентификация и сборка навигации через
-``st.navigation``.
+только конфигурация, аутентификация и сборка навигации: страницы
+регистрируются в скрытом ``st.navigation``, а меню рисуется вручную —
+так бренд и история стоят выше списка, а блок администратора свёрнут.
 """
 
 from __future__ import annotations
@@ -11,19 +12,29 @@ from __future__ import annotations
 import streamlit as st
 
 from utils.api_client import login, logout, register
-from utils.navigation import HOME_PAGE, USER_SECTION, build_navigation
+from utils.history import render_history
+from utils.navigation import (
+    HOME_PAGE,
+    USER_SECTION,
+    build_navigation,
+    render_admin_nav,
+    render_user_nav,
+)
+from utils.theme import apply_theme
 
 st.set_page_config(
     page_title="ТРИЗ-Агент",
     layout="wide",
     initial_sidebar_state="expanded",
 )
+apply_theme()
 
 for key, default in (
     ("access_token", None),
     ("user", None),
     ("quick_result", None),
     ("quick_key", None),
+    ("history", []),
 ):
     st.session_state.setdefault(key, default)
 
@@ -40,45 +51,15 @@ def _validate_password(password: str) -> str | None:
     return None
 
 
-with st.sidebar:
-    st.title("ТРИЗ-Агент")
-    user = st.session_state.get("user")
-
-    if user:
-        st.write(f"**{user.get('username', user.get('email'))}**")
-        st.caption(f"роль: {user.get('role', 'user')}")
-        if st.button("Выйти", use_container_width=True):
-            logout()
-            st.rerun()
-    else:
-        login_tab, register_tab = st.tabs(["Вход", "Регистрация"])
-
-        with login_tab:
-            with st.form("login_form"):
-                email = st.text_input("Email")
-                password = st.text_input("Пароль", type="password")
-                submitted = st.form_submit_button("Войти", use_container_width=True)
-            if submitted:
-                if login(email, password):
-                    st.rerun()
-
-        with register_tab:
-            with st.form("register_form"):
-                reg_email = st.text_input("Email", key="reg_email")
-                reg_username = st.text_input("Логин", key="reg_username")
-                reg_full_name = st.text_input("Имя", key="reg_full_name")
-                reg_password = st.text_input(
-                    "Пароль", type="password", key="reg_password"
-                )
-                reg_submitted = st.form_submit_button(
-                    "Создать аккаунт", use_container_width=True
-                )
-            if reg_submitted:
-                error = _validate_password(reg_password)
-                if error:
-                    st.error(error)
-                elif register(reg_email, reg_username, reg_password, reg_full_name):
-                    st.rerun()
+BRAND_HTML = (
+    '<div class="triz-brand">'
+    '<div class="triz-brand-mark">Т</div>'
+    "<div>"
+    '<div class="triz-brand-name">ТРИЗ-Агент</div>'
+    '<div class="triz-brand-sub">поиск изобретательских решений</div>'
+    "</div>"
+    "</div>"
+)
 
 user = st.session_state.get("user")
 role = (user or {}).get("role", "user")
@@ -89,9 +70,82 @@ else:
     # Без входа доступна только главная с формой логина в сайдбаре.
     navigation = {
         USER_SECTION: [
-            st.Page(HOME_PAGE, title="Главная", default=True),
+            st.Page(HOME_PAGE, title="Главная", icon=":material/home:", default=True)
         ]
     }
 
-page = st.navigation(navigation, expanded=True)
+# Скрытая навигация: регистрирует страницы и выбирает текущую по URL.
+page = st.navigation(navigation, position="hidden")
+
+with st.sidebar:
+    st.markdown(BRAND_HTML, unsafe_allow_html=True)
+
+    if user:
+        render_user_nav(role)
+        render_history()
+        render_admin_nav(role)
+    else:
+        with st.expander("Вход и регистрация", expanded=True):
+            login_tab, register_tab = st.tabs(["Вход", "Регистрация"])
+
+            with login_tab:
+                with st.form("login_form"):
+                    email = st.text_input("Email")
+                    password = st.text_input("Пароль", type="password")
+                    submitted = st.form_submit_button(
+                        "Войти",
+                        type="primary",
+                        width="stretch",
+                    )
+                if submitted:
+                    if login(email, password):
+                        st.rerun()
+
+            with register_tab:
+                with st.form("register_form"):
+                    reg_email = st.text_input("Email", key="reg_email")
+                    reg_username = st.text_input("Логин", key="reg_username")
+                    reg_full_name = st.text_input("Имя", key="reg_full_name")
+                    reg_password = st.text_input(
+                        "Пароль", type="password", key="reg_password"
+                    )
+                    reg_submitted = st.form_submit_button(
+                        "Создать аккаунт",
+                        type="primary",
+                        width="stretch",
+                    )
+                if reg_submitted:
+                    error = _validate_password(reg_password)
+                    if error:
+                        st.error(error)
+                    elif register(reg_email, reg_username, reg_password, reg_full_name):
+                        st.rerun()
+
+# Профиль и выход — в правом верхнем углу, чтобы не занимать боковое меню.
+if user:
+    display_name = user.get("username") or user.get("email") or "пользователь"
+    role_label = {
+        "admin": "администратор",
+        "editor": "редактор",
+        "user": "пользователь",
+    }.get(role, role)
+
+    # Внешний контейнер прижимает «таблетку» профиля к правому краю.
+    with st.container(
+        key="user-bar",
+        horizontal=True,
+        horizontal_alignment="right",
+        width="stretch",
+    ):
+        with st.container(
+            key="user-corner",
+            horizontal=True,
+            vertical_alignment="center",
+            width="content",
+        ):
+            st.caption(f"{display_name} · {role_label}")
+            if st.button("Выйти", key="logout_top_right", type="tertiary"):
+                logout()
+                st.rerun()
+
 page.run()

@@ -67,7 +67,7 @@ with col1:
 with col2:
     limit = st.number_input("Лимит", min_value=1, max_value=100, value=10)
 with col3:
-    refresh = st.button("Обновить очередь", use_container_width=True)
+    refresh = st.button("Обновить очередь", width="stretch")
 
 if refresh or "uncertain_data" not in st.session_state:
     st.session_state.uncertain_data = get_uncertain(
@@ -109,7 +109,7 @@ for example in examples:
         confirm_col, reject_col = st.columns(2)
         with confirm_col:
             if st.button(
-                "Подтвердить", key=f"confirm_{example_id}", use_container_width=True
+                "Подтвердить", key=f"confirm_{example_id}", width="stretch"
             ):
                 if len(corrected.strip()) < 5:
                     st.warning("Решение слишком короткое.")
@@ -125,7 +125,7 @@ for example in examples:
                         st.rerun()
         with reject_col:
             if st.button(
-                "Отклонить", key=f"reject_{example_id}", use_container_width=True
+                "Отклонить", key=f"reject_{example_id}", width="stretch"
             ):
                 result = reject_uncertain(example_id)
                 if result:

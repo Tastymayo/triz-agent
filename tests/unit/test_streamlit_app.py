@@ -125,7 +125,13 @@ def test_solve_page_submit_keeps_form_and_shows_result(monkeypatch):
     assert len(calls) == 1
     assert at.text_area[0].value == "снизить вибрацию насоса"
     assert at.session_state["single_solve_inflight"] is False
-    assert any("готово" in element.value for element in at.success)
+    assert any("готово" in element.value for element in at.markdown)
+    assert [tab.label for tab in at.tabs] == [
+        "Решение",
+        "Источники",
+        "Проверка агентов",
+        "Оценка",
+    ]
 
 
 def test_solve_page_runs_pending_request(monkeypatch):
@@ -163,7 +169,13 @@ def test_solve_page_runs_pending_request(monkeypatch):
     assert calls[0]["task_text"] == "снизить вибрацию насоса"
     assert at.session_state["single_solve_inflight"] is False
     assert "single_solve_pending" not in at.session_state
-    assert any("готово" in element.value for element in at.success)
+    assert any("готово" in element.value for element in at.markdown)
+    assert [tab.label for tab in at.tabs] == [
+        "Решение",
+        "Источники",
+        "Проверка агентов",
+        "Оценка",
+    ]
 
 
 def test_batch_page():

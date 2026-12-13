@@ -44,7 +44,7 @@ st.subheader("Методы ТРИЗ")
 known = health.get("known_methods") or list(TRIZ_METHODS.keys())
 st.dataframe(
     [{"Ключ": key, "Название": TRIZ_METHODS.get(key, key)} for key in known],
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
 

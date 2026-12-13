@@ -91,37 +91,102 @@ ProjectA/
 
 ## Установка и запуск
 
+### Ручной запуск из PowerShell
+
+Требования: Windows 10/11, Docker Desktop с WSL2, Python 3.12.
+
 ```powershell
-# зависимости
+# 1. Перейти в каталог проекта
+cd C:\Users\User\Projects\ProjectA
+
+# 2. Поднять backend-стек: Postgres, Redis, Qdrant, Ollama, API, nginx
+docker compose -f infrastructure\docker-compose.yml up -d
+
+# 3. Дождаться готовности API (все сервисы должны быть healthy)
+Invoke-WebRequest -UseBasicParsing http://localhost:8000/health
+
+# 4. Запустить интерфейс Streamlit на :8501
+& ".venv\Scripts\python.exe" -m streamlit run streamlit_app\app.py `
+  --server.port 8501
+```
+
+Откройте <http://localhost:8501> и войдите или зарегистрируйтесь. Первый
+`up -d` собирает образы и скачивает `qwen2.5:7b` (~5 ГБ) в volume
+`triz_ollama_data`; повторные запуски модели не качают.
+
+Остановка:
+
+```powershell
+# Ctrl+C в окне Streamlit, затем
+docker compose -f infrastructure\docker-compose.yml stop
+```
+
+Логи и проверки:
+
+```powershell
+docker compose -f infrastructure\docker-compose.yml ps
+docker compose -f infrastructure\docker-compose.yml logs app --tail=50
+Invoke-WebRequest -UseBasicParsing http://localhost:8501/_stcore/health
+```
+
+Если зависимости ещё не установлены:
+
+```powershell
 python -m poetry install
-
-# копирование настроек
 Copy-Item .env.example .env
-
-# запуск сервера (http://localhost:8000/docs)
-python -m poetry run python run.py
-
-# тесты
-python -m poetry run pytest tests/ -v
 ```
 
-Запуск с PostgreSQL в Docker:
+### Быстрый запуск: два клика (необязательно)
+
+Двойной клик по `start.cmd` в корне проекта делает то же самое
+автоматически:
+
+1. проверяет Docker Engine и при необходимости сам открывает Docker Desktop
+   (ждёт до 4 минут);
+2. поднимает контейнеры `docker compose up -d`;
+3. ждёт `/health` API (до 5 минут);
+4. запускает Streamlit в фоне на `:8501`;
+5. открывает браузер на <http://localhost:8501>.
+
+Повторный запуск безопасен: уже работающие сервисы не перезапускаются,
+скрипт только дожидается готовности и открывает интерфейс. Остановка —
+двойной клик по `stop.cmd` (Streamlit + контейнеры; `stop.cmd
+-StopDockerDesktop` дополнительно закрывает Docker Desktop).
+
+Флаги для отладки (передаются в `scripts/start.ps1`):
 
 ```powershell
-cd infrastructure
-# один раз: скопировать шаблон и задать пароль
-Copy-Item .env.example .env
-
-docker compose up -d --build
-docker compose ps                # db, redis, qdrant, ollama и app здоровы
-curl http://localhost:8000/health
+.\start.cmd -Build        # пересобрать образы перед запуском
+.\start.cmd -NoBrowser    # не открывать браузер
 ```
 
-Первый запуск скачивает модель `qwen2.5:7b` (~5 ГБ) в volume
-`triz_ollama_data`. Контейнер `ollama-init` делает это один раз и
-завершается с кодом 0; повторный запуск моделей не качает.
+Логи Streamlit: `.run\streamlit.out.log` и `.run\streamlit.err.log`
+(каталог в `.gitignore`).
 
-Требования: Python 3.12, Poetry 2.x, Docker Desktop с WSL2.
+### Работа без интернета
+
+После первого успешного запуска интернет для работы не нужен.
+
+- LLM работает в локальном контейнере Ollama (`qwen2.5:7b`,
+  `llama3.1:8b`), модели лежат в volume `triz_ollama_data`.
+- Модель эмбеддингов `paraphrase-multilingual-MiniLM-L12-v2` вшита в образ
+  на этапе сборки; в рантайме включены `HF_HUB_OFFLINE=1` и
+  `TRANSFORMERS_OFFLINE=1`, поэтому приложение не обращается к
+  huggingface.co. Проверено прогоном в контейнере с `--network none`:
+  эмбеддинги загружаются из кэша и считаются.
+- Postgres, Redis, Qdrant, nginx и UI работают на localhost.
+
+Что всё-таки требует сети:
+
+- первая сборка образов (`docker compose build`, `start.cmd -Build`) —
+  нужны PyPI и загрузка модели эмбеддингов;
+- первый запуск — скачивание образов и моделей Ollama (~5 ГБ);
+- заполненные `HF_*_MODEL` (движок HuggingFace вместо Ollama) — такие
+  модели не предзагружены и скачиваются при первом обращении. В текущем
+  `.env` они пустые, движок — Ollama;
+- служебные скрипты подготовки данных (`scripts/eval/prepare_eval_datasets.py`
+  и импорт терминов/кейсов из внешних источников).
+
 
 ### Восстановление окружения на Windows
 
@@ -492,8 +557,8 @@ Streamlit запускается отдельным процессом на `:85
 
 | Страница | Назначение | Роль |
 |----------|------------|------|
-| `app.py` | точка входа: вход/регистрация и меню `st.navigation` | любая |
-| `views/home.py` | главная: быстрый запрос и ссылки на разделы | user |
+| `app.py` | точка входа: вход/регистрация, меню и профиль | любая |
+| `views/home.py` | главная: условие задачи, параметры, результат и инструменты | user |
 | `1_Solve.py` | одиночное решение с деталями | user |
 | `2_Batch_Solve.py` | пакет до 50 задач | user |
 | `3_Ensemble.py` | несколько LLM, лучший вариант | user |
@@ -503,12 +568,22 @@ Streamlit запускается отдельным процессом на `:85
 | `7_Evaluation.py` | token-F1, char-ngram-F1, покрытие методами | user |
 | `8_System_Health.py` | сервисы, методы, кэш | admin |
 
-Боковое меню полностью на русском и разделено на две группы:
-«Пользователь» (главная, решение, пакет, ансамбль, методы, оценка) и
-«Разработчик / администратор» (база знаний, HITL, состояние системы).
-Пункты админской группы видны только ролям `editor`/`admin`. Пока идёт
-запрос к API, кнопка решения заблокирована, а введённые значения
-сохраняются.
+Оформление — тёмная тёплая тема «Frappé»: цвета заданы в
+`.streamlit/config.toml` (базовые токены) и `streamlit_app/utils/theme.py`
+(карточки, кнопки, вкладки, меню, профиль). Иконки меню — Material
+Symbols, без эмодзи.
+
+Главная страница построена вокруг одного большого поля «Условие задачи»;
+кнопка «Найти решение» — сразу под ним, а «Желаемый результат», движок,
+режим, домен и проект спрятаны в раскрывающийся блок «Параметры».
+Результат показывается вкладками «Решение», «Источники», «Проверка
+агентов», «Оценка». Последние запросы сохраняются в истории в боковой
+панели: клик по записи возвращает задачу и её результат.
+
+Боковое меню разделено на группы «Работа» и «Администрирование»;
+админская группа свёрнута и видна только ролям `editor`/`admin`.
+Профиль и кнопка «Выйти» — в правом верхнем углу. Пока идёт запрос к API,
+кнопка решения заблокирована, а введённые значения сохраняются.
 
 Перед запуском пайплайна работает дешёвый L0-фильтр запросов
 (`REQUEST_FILTER_ENABLED`, по умолчанию `true`). Он отклоняет код,
@@ -517,12 +592,18 @@ Streamlit запускается отдельным процессом на `:85
 переформулировать задачу. Отказ возвращается как HTTP 422 с кодом
 `request_rejected` и не тратит вызовы LLM/RAG.
 
+Ручной запуск интерфейса (backend уже работает на `:8000`):
+
 ```powershell
 # зависимости UI
-python -m pip install -r streamlit_app/requirements.txt
+& ".venv\Scripts\python.exe" -m pip install -r streamlit_app/requirements.txt
 
-# запуск (backend уже работает на :8000)
-streamlit run streamlit_app/app.py --server.port 8501
+# запуск на :8501
+& ".venv\Scripts\python.exe" -m streamlit run streamlit_app/app.py `
+  --server.port 8501
+
+# проверка, что сервер поднялся
+Invoke-WebRequest -UseBasicParsing http://localhost:8501/_stcore/health
 ```
 
 Если API доступен по другому адресу, создайте

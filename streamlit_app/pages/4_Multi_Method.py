@@ -24,20 +24,15 @@ require_login()
 st.title("Несколько методов")
 st.caption("Одна задача решается выбранными методами ТРИЗ; результаты сравнимы.")
 
-request_key = "multi_solve"
-inflight = is_inflight(request_key)
+req_key = "multi_solve"
+inflight = is_inflight(req_key)
 
 with st.form("multi_solve"):
     task_text = st.text_area(
         "Условие задачи",
-        height=140,
-        placeholder="Опишите задачу",
+        height=170,
+        placeholder="Опишите задачу: что улучшить и какие есть ограничения",
         key="multi_task_text",
-    )
-    desired_result = st.text_input(
-        "Желаемый результат",
-        placeholder="необязательно",
-        key="multi_desired_result",
     )
     methods = st.multiselect(
         "Методы ТРИЗ",
@@ -46,22 +41,32 @@ with st.form("multi_solve"):
         default=["contradiction_matrix", "ifr"],
         key="multi_methods",
     )
-    col1, col2 = st.columns(2)
-    with col1:
-        engine = st.selectbox("Движок", ENGINES, index=0, key="multi_engine")
-    with col2:
-        domain = st.selectbox("Домен", DOMAINS, index=0, key="multi_domain")
-    project_name = st.text_input(
-        "Проект",
-        placeholder="необязательно",
-        key="multi_project_name",
-    )
     submitted = st.form_submit_button(
         "Решить методами",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         disabled=inflight,
     )
+
+    with st.expander("Параметры", icon=":material/tune:"):
+        left, right = st.columns(2)
+        with left:
+            desired_result = st.text_input(
+                "Желаемый результат",
+                placeholder="необязательно",
+                key="multi_desired_result",
+            )
+        with right:
+            project_name = st.text_input(
+                "Проект",
+                placeholder="необязательно",
+                key="multi_project_name",
+            )
+        col1, col2 = st.columns(2)
+        with col1:
+            engine = st.selectbox("Движок", ENGINES, key="multi_engine")
+        with col2:
+            domain = st.selectbox("Домен", DOMAINS, key="multi_domain")
 
 if submitted:
     if len(task_text.strip()) < 3:
@@ -70,7 +75,7 @@ if submitted:
         st.warning("Выберите хотя бы один метод.")
     else:
         begin_request(
-            request_key,
+            req_key,
             {
                 "task_text": task_text,
                 "methods": methods,
@@ -81,14 +86,14 @@ if submitted:
             },
         )
 
-pending = take_pending(request_key)
+pending = take_pending(req_key)
 if inflight:
     if pending is None:
-        finish_request(request_key)
+        finish_request(req_key)
         st.rerun()
     with st.spinner(f"Решаем {len(pending['methods'])} методами…"):
         result = solve_multi(**pending)
-    finish_request(request_key)
+    finish_request(req_key)
     if result:
         st.session_state.multi_result = result
     st.rerun()

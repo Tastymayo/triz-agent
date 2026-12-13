@@ -29,6 +29,7 @@ ENV/
 logs/*
 *.log
 !logs/.gitkeep
+.run/
 
 # Local data (датасеты в data/import — коммитим)
 data/*

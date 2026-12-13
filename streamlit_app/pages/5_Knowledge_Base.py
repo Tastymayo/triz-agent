@@ -73,7 +73,7 @@ with tab_terms:
             "Лимит", min_value=1, max_value=1000, value=50, key="term_limit"
         )
     with col3:
-        refresh_terms = st.button("Обновить", use_container_width=True)
+        refresh_terms = st.button("Обновить", width="stretch")
 
     if st.session_state.terms_data is None or refresh_terms:
         st.session_state.terms_data = list_terms(
@@ -94,7 +94,7 @@ with tab_terms:
                 }
                 for entry in entries
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         labels = {
@@ -173,7 +173,7 @@ with tab_cases:
         )
     with col3:
         refresh_cases = st.button(
-            "Обновить", use_container_width=True, key="refresh_cases"
+            "Обновить", width="stretch", key="refresh_cases"
         )
 
     if st.session_state.cases_data is None or refresh_cases:
@@ -197,7 +197,7 @@ with tab_cases:
                 }
                 for entry in entries
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         labels = {

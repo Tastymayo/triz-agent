@@ -23,8 +23,8 @@ require_login()
 st.title("Ансамбль моделей")
 st.caption("Каждая модель даёт свой вариант; выбирается лучший по оценке критика.")
 
-request_key = "ensemble_solve"
-inflight = is_inflight(request_key)
+req_key = "ensemble_solve"
+inflight = is_inflight(req_key)
 
 health = get_health() or {}
 available_models = health.get("ensemble_models") or []
@@ -35,14 +35,9 @@ default_models = available_models[:2]
 with st.form("ensemble_solve"):
     task_text = st.text_area(
         "Условие задачи",
-        height=140,
-        placeholder="Опишите задачу",
+        height=170,
+        placeholder="Опишите задачу: что улучшить и какие есть ограничения",
         key="ensemble_task_text",
-    )
-    desired_result = st.text_input(
-        "Желаемый результат",
-        placeholder="необязательно",
-        key="ensemble_desired_result",
     )
     models = st.multiselect(
         "Модели",
@@ -56,18 +51,28 @@ with st.form("ensemble_solve"):
         placeholder="qwen2.5:7b, llama3.1:8b",
         key="ensemble_manual_models",
     )
-    domain = st.selectbox("Домен", DOMAINS, index=0, key="ensemble_domain")
-    project_name = st.text_input(
-        "Проект",
-        placeholder="необязательно",
-        key="ensemble_project_name",
-    )
     submitted = st.form_submit_button(
         "Запустить ансамбль",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         disabled=inflight,
     )
+
+    with st.expander("Параметры", icon=":material/tune:"):
+        left, right = st.columns(2)
+        with left:
+            desired_result = st.text_input(
+                "Желаемый результат",
+                placeholder="необязательно",
+                key="ensemble_desired_result",
+            )
+        with right:
+            project_name = st.text_input(
+                "Проект",
+                placeholder="необязательно",
+                key="ensemble_project_name",
+            )
+        domain = st.selectbox("Домен", DOMAINS, key="ensemble_domain")
 
 if submitted:
     selected = list(models)
@@ -82,7 +87,7 @@ if submitted:
         st.warning("Выберите хотя бы одну модель.")
     else:
         begin_request(
-            request_key,
+            req_key,
             {
                 "task_text": task_text,
                 "models": selected,
@@ -92,14 +97,14 @@ if submitted:
             },
         )
 
-pending = take_pending(request_key)
+pending = take_pending(req_key)
 if inflight:
     if pending is None:
-        finish_request(request_key)
+        finish_request(req_key)
         st.rerun()
     with st.spinner("Модели решают задачу…"):
         result = solve_ensemble(**pending)
-    finish_request(request_key)
+    finish_request(req_key)
     if result:
         st.session_state.ensemble_result = result
     st.rerun()
