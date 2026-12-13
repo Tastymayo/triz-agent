@@ -170,7 +170,7 @@ a { color: @@ACCENT@@; }
 [data-baseweb="input"],
 [data-baseweb="textarea"],
 [data-baseweb="select"] > div {
-    background-color: @@CARD@@ !important;
+    background-color: @@INPUT@@ !important;
     border-color: @@BORDER@@ !important;
     color: @@TEXT@@ !important;
     border-radius: 10px !important;
@@ -332,7 +332,7 @@ div[class*="st-key-card-"] {
     border: 1px solid @@BORDER@@;
     border-radius: 14px;
     padding: 14px 16px;
-    min-height: 104px;
+    min-height: 132px;
     transition: border-color .15s ease, transform .15s ease;
 }
 div[class*="st-key-card-"] [data-testid="stPageLink"],
