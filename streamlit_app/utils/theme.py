@@ -54,12 +54,43 @@ html, body, [class*="css"] {
     background: transparent;
     height: 0;
 }
-[data-testid="stToolbar"],
 [data-testid="stDecoration"],
 [data-testid="stStatusWidget"],
 #MainMenu, footer {
     display: none !important;
 }
+
+/* В минимальном режиме в тулбаре живёт только кнопка «развернуть
+   сайдбар», поэтому сам тулбар скрывать нельзя. Прячем лишь возможные
+   действия Streamlit Cloud. */
+[data-testid="stAppDeployButton"],
+[data-testid="stToolbarActions"],
+[data-testid="stMainMenu"] {
+    display: none !important;
+}
+
+/* Верхняя панель схлопнута по высоте, но кнопка «развернуть сайдбар»
+   живёт именно в ней. Закрепляем её поверх контента, иначе после
+   сворачивания боковой панели вернуть её нечем. */
+[data-testid="stExpandSidebarButton"] {
+    display: flex !important;
+    visibility: visible !important;
+    position: fixed !important;
+    top: 0.7rem;
+    left: 0.9rem;
+    z-index: 1000000;
+    background-color: @@CARD@@;
+    border: 1px solid @@BORDER@@;
+    border-radius: 10px;
+    padding: 6px;
+    color: @@TEXT@@;
+}
+[data-testid="stExpandSidebarButton"] svg { color: @@TEXT@@; }
+[data-testid="stExpandSidebarButton"]:hover {
+    border-color: @@ACCENT@@;
+    color: @@ACCENT@@;
+}
+[data-testid="stExpandSidebarButton"]:hover svg { color: @@ACCENT@@; }
 
 .block-container {
     padding-top: 2.4rem;
