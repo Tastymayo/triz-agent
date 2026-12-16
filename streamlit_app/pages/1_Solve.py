@@ -16,7 +16,13 @@ from utils.inflight import (
     render_progress,
     take_pending,
 )
-from utils.methods import DOMAINS, ENGINES, EVAL_MODES
+from utils.methods import (
+    DOMAINS,
+    ENGINES,
+    EVAL_MODES,
+    LANGUAGES,
+    TARGET_LANGUAGES,
+)
 from utils.render import render_result_tabs
 from utils.translation_ui import render_result_translation
 
@@ -40,9 +46,12 @@ for state_key, state_default in (
     ("single_eval_mode", EVAL_MODES[-1]),
     ("single_domain", DOMAINS[0]),
     ("single_strict_engine", False),
+    ("ui_source_language", "auto"),
+    ("ui_target_language", "ru"),
 ):
     st.session_state.setdefault(state_key, state_default)
 
+translate_clicked = False
 with st.form("single_solve"):
     task_text = st.text_area(
         "Условие задачи",
@@ -92,6 +101,39 @@ with st.form("single_solve"):
             "Строгий движок (без отката на HuggingFace)",
             key="single_strict_engine",
         )
+
+        st.divider()
+        st.caption("Язык перевода результата")
+        lang_left, lang_right = st.columns(2)
+        with lang_left:
+            st.selectbox(
+                "Исходный язык",
+                list(LANGUAGES.keys()),
+                key="ui_source_language",
+                format_func=lambda code: LANGUAGES.get(code, code),
+            )
+        with lang_right:
+            st.selectbox(
+                "Целевой язык",
+                list(TARGET_LANGUAGES.keys()),
+                key="ui_target_language",
+                format_func=lambda code: TARGET_LANGUAGES.get(code, code),
+            )
+        translate_clicked = st.form_submit_button(
+            "Перевести",
+            icon=":material/translate:",
+            width="stretch",
+        )
+
+if st.session_state.pop("translate_form_message", None):
+    st.warning("Сначала получите решение, затем нажмите «Перевести».")
+
+if translate_clicked and not submitted:
+    if st.session_state.get("single_result"):
+        st.session_state["result_translate_requested"] = True
+        st.rerun()
+    st.session_state["translate_form_message"] = True
+    st.rerun()
 
 if submitted:
     if len(task_text.strip()) < 3:

@@ -257,8 +257,9 @@ def render_result_translation(
 
     Вызывается после получения результата на страницах решения. Настройки
     перевода (языки, режим, модель/ансамбль, TM и глоссарий) живут здесь,
-    а не в боковой панели. Кнопку «Перевести» в боковой панели обслуживает
-    флаг ``sidebar_translate_requested``.
+    а язык по умолчанию берётся из раскрывающейся панели «Параметры»
+    запроса. Кнопку «Перевести» в параметрах запроса обслуживает флаг
+    ``result_translate_requested``.
     """
 
     cleaned = [str(text).strip() for text in texts if text and str(text).strip()]
@@ -305,18 +306,18 @@ def render_result_translation(
             st.session_state[model_key] = models[0]
         chosen_models = [st.session_state.get(model_key)] if models else []
 
-    sidebar_trigger = bool(st.session_state.pop("sidebar_translate_requested", False))
+    form_trigger = bool(st.session_state.pop("result_translate_requested", False))
     inflight = is_inflight(req_key)
     submitted = False
 
     with st.expander(
         "Параметры перевода",
-        expanded=sidebar_trigger,
+        expanded=form_trigger,
         icon=":material/translate:",
     ):
         st.caption(
             "Перевести результат запроса при необходимости. "
-            "Язык по умолчанию берётся из боковой панели."
+            "Язык по умолчанию берётся из параметров запроса."
         )
         with st.form(f"{prefix}_form"):
             left, right = st.columns(2)
@@ -382,7 +383,7 @@ def render_result_translation(
                 disabled=inflight,
             )
 
-        if sidebar_trigger:
+        if form_trigger:
             submitted = True
 
         if submitted:

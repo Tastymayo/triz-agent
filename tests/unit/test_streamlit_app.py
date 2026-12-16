@@ -379,18 +379,26 @@ def test_translation_memory_page_user():
     _run("pages/12_Translation_Memory.py", role="user")
 
 
-def test_app_sidebar_has_language_selector():
+def test_translation_language_is_in_request_parameters():
     at = _run("app.py", role="user")
-    keys = {widget.key for widget in at.selectbox}
-    assert "ui_source_language" in keys
-    assert "ui_target_language" in keys
+    sidebar_keys = {widget.key for widget in at.sidebar.selectbox}
+    assert "ui_source_language" not in sidebar_keys
+    assert "ui_target_language" not in sidebar_keys
+
+    main_keys = {widget.key for widget in at.selectbox}
+    assert "ui_source_language" in main_keys
+    assert "ui_target_language" in main_keys
+
+    sidebar_labels = [button.label for button in at.sidebar.button]
+    assert "Перевести" not in sidebar_labels
     labels = [button.label for button in at.button]
     assert "Перевести" in labels
-    assert "Перевод" not in labels
-    assert "Пакетный перевод" not in labels
-    assert "Ансамбль переводов" not in labels
-    assert "Память переводов" not in labels
-    assert "TM" in labels
+    assert "Перевод" not in sidebar_labels
+    assert "Пакетный перевод" not in sidebar_labels
+    assert "Ансамбль переводов" not in sidebar_labels
+    assert "Память переводов" not in sidebar_labels
+    assert "TM" in sidebar_labels
+    assert "Язык перевода" not in labels
 
 
 def test_translation_page_submit_shows_result(monkeypatch):
@@ -498,18 +506,18 @@ def test_solve_result_translation_panel(monkeypatch):
     assert [tab.label for tab in at.tabs][-3:] == ["Перевод", "Параметры", "Качество"]
 
 
-def test_sidebar_translate_without_result_shows_hint():
-    at = _run("app.py", role="user")
+def test_parameters_translate_without_result_shows_hint():
+    at = _run("pages/1_Solve.py", role="user")
     translate_button = next(
         button for button in at.button if button.label == "Перевести"
     )
     translate_button.click()
     at.run()
     assert not at.exception, at.exception
-    assert any("Сначала получите решение" in caption.value for caption in at.caption)
+    assert any("Сначала получите решение" in warning.value for warning in at.warning)
 
 
-def test_sidebar_translate_existing_home_result(monkeypatch):
+def test_parameters_translate_existing_home_result(monkeypatch):
     import utils.api_client as api
 
     calls = []
