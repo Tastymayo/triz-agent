@@ -13,6 +13,7 @@ import streamlit as st
 
 from utils.api_client import login, logout, register
 from utils.history import ensure_loaded, render_history
+from utils.methods import LANGUAGES, TARGET_LANGUAGES
 from utils.navigation import (
     HOME_PAGE,
     USER_SECTION,
@@ -34,6 +35,8 @@ for key, default in (
     ("user", None),
     ("quick_result", None),
     ("quick_key", None),
+    ("ui_source_language", "auto"),
+    ("ui_target_language", "ru"),
 ):
     st.session_state.setdefault(key, default)
 
@@ -80,6 +83,20 @@ with st.sidebar:
     st.markdown(BRAND_HTML, unsafe_allow_html=True)
 
     if user:
+        with st.expander("Язык перевода", expanded=False, icon=":material/translate:"):
+            st.selectbox(
+                "Исходный язык",
+                list(LANGUAGES.keys()),
+                key="ui_source_language",
+                format_func=lambda code: LANGUAGES.get(code, code),
+            )
+            st.selectbox(
+                "Целевой язык",
+                list(TARGET_LANGUAGES.keys()),
+                key="ui_target_language",
+                format_func=lambda code: TARGET_LANGUAGES.get(code, code),
+            )
+            st.caption("Язык по умолчанию для страниц перевода.")
         render_user_nav(role)
         ensure_loaded(user)
         render_history()

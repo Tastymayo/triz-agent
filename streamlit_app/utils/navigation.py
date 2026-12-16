@@ -81,6 +81,34 @@ SECTION_PAGES: Dict[str, List[PageSpec]] = {
             icon=":material/insights:",
             url_path="evaluation",
         ),
+        PageSpec(
+            "pages/9_Translation.py",
+            "Перевод",
+            "Текст с выбором языка, режима и модели",
+            icon=":material/translate:",
+            url_path="translate",
+        ),
+        PageSpec(
+            "pages/10_Batch_Translation.py",
+            "Пакетный перевод",
+            "До 50 текстов за раз",
+            icon=":material/text_snippet:",
+            url_path="translate-batch",
+        ),
+        PageSpec(
+            "pages/11_Ensemble_Translation.py",
+            "Ансамбль переводов",
+            "Несколько моделей одновременно",
+            icon=":material/compare_arrows:",
+            url_path="translate-ensemble",
+        ),
+        PageSpec(
+            "pages/12_Translation_Memory.py",
+            "Память переводов",
+            "TM, глоссарий, HITL и метрики",
+            icon=":material/bookmarks:",
+            url_path="translate-memory",
+        ),
     ],
     ADMIN_SECTION: [
         PageSpec(

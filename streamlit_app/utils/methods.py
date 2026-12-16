@@ -27,3 +27,35 @@ TRIZ_METHODS = {
 EVAL_MODES = ["baseline", "methods", "rag", "full"]
 ENGINES = ["auto", "ollama", "huggingface"]
 DOMAINS = ["general", "mechanical", "electrical", "chemical", "software", "process"]
+
+# Перевод: коды и режимы совпадают с backend/core/languages.py.
+LANGUAGES = {
+    "auto": "Определить автоматически",
+    "ru": "Русский",
+    "en": "Английский",
+    "de": "Немецкий",
+    "fr": "Французский",
+    "es": "Испанский",
+    "it": "Итальянский",
+    "pt": "Португальский",
+    "zh": "Китайский",
+    "ja": "Японский",
+    "ko": "Корейский",
+    "ar": "Арабский",
+    "tr": "Турецкий",
+    "uk": "Украинский",
+    "kk": "Казахский",
+    "pl": "Польский",
+    "nl": "Нидерландский",
+    "hi": "Хинди",
+}
+TARGET_LANGUAGES = {code: name for code, name in LANGUAGES.items() if code != "auto"}
+TRANSLATION_MODES = {
+    "basic": "Базовый — только LLM",
+    "glossary": "С глоссарием",
+    "hybrid": "Гибридный — глоссарий и TM",
+    "full": "Полный — TM, глоссарий и повторные попытки",
+}
+DEFAULT_SOURCE_LANGUAGE = "auto"
+DEFAULT_TARGET_LANGUAGE = "ru"
+DEFAULT_TRANSLATION_MODELS = ["qwen2.5:7b", "llama3.1:8b"]

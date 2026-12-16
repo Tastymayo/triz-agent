@@ -69,6 +69,61 @@ def patched_api(monkeypatch):
     monkeypatch.setattr(api, "list_cases", lambda **kwargs: {"entries": [], "total": 0})
     monkeypatch.setattr(api, "get_history", lambda **kwargs: {"entries": []})
     monkeypatch.setattr(api, "clear_history", lambda: {"deleted": 0})
+    monkeypatch.setattr(
+        api,
+        "get_translation_options",
+        lambda: {
+            "languages": {
+                "auto": "Определить автоматически",
+                "ru": "Русский",
+                "en": "Английский",
+            },
+            "target_languages": {"ru": "Русский", "en": "Английский"},
+            "modes": [
+                {"code": "basic", "label": "Базовый"},
+                {"code": "glossary", "label": "С глоссарием"},
+                {"code": "hybrid", "label": "Гибридный"},
+                {"code": "full", "label": "Полный"},
+            ],
+            "models": ["qwen2.5:7b", "llama3.1:8b"],
+            "default_source": "auto",
+            "default_target": "ru",
+        },
+    )
+    monkeypatch.setattr(
+        api, "get_translation_history", lambda **kwargs: {"entries": []}
+    )
+    monkeypatch.setattr(api, "clear_translation_history", lambda: {"deleted": 0})
+    monkeypatch.setattr(
+        api, "list_translation_memory", lambda **kwargs: {"entries": [], "total": 0}
+    )
+    monkeypatch.setattr(
+        api, "list_translation_glossary", lambda **kwargs: {"entries": [], "total": 0}
+    )
+    monkeypatch.setattr(
+        api,
+        "get_translation_hitl",
+        lambda **kwargs: {"examples": [], "total": 0},
+    )
+    monkeypatch.setattr(
+        api,
+        "get_translation_hitl_stats",
+        lambda: {"pending": 0, "confirmed": 0, "rejected": 0},
+    )
+    monkeypatch.setattr(
+        api,
+        "get_translation_metrics",
+        lambda: {
+            "total_translations": 0,
+            "tm_hits": 0,
+            "hitl_required": 0,
+            "avg_quality": None,
+            "tm_entries": 0,
+            "glossary_entries": 0,
+            "hitl": {"pending": 0, "confirmed": 0, "rejected": 0},
+            "pairs": [],
+        },
+    )
 
 
 def test_app_requires_login():
@@ -302,3 +357,79 @@ def test_evaluation_page():
 
 def test_system_health_page():
     _run("pages/8_System_Health.py", role="admin")
+
+
+def test_translation_page():
+    _run("pages/9_Translation.py")
+
+
+def test_batch_translation_page():
+    _run("pages/10_Batch_Translation.py")
+
+
+def test_ensemble_translation_page():
+    _run("pages/11_Ensemble_Translation.py")
+
+
+def test_translation_memory_page_editor():
+    _run("pages/12_Translation_Memory.py", role="editor")
+
+
+def test_translation_memory_page_user():
+    _run("pages/12_Translation_Memory.py", role="user")
+
+
+def test_app_sidebar_has_language_selector():
+    at = _run("app.py", role="user")
+    keys = {widget.key for widget in at.selectbox}
+    assert "ui_source_language" in keys
+    assert "ui_target_language" in keys
+
+
+def test_translation_page_submit_shows_result(monkeypatch):
+    import utils.api_client as api
+
+    calls = []
+
+    def fake_translate(**kwargs):
+        calls.append(kwargs)
+        return {
+            "source_text": kwargs["text"],
+            "translated_text": "Насос сильно вибрирует.",
+            "source_lang": "auto",
+            "detected_source_lang": "en",
+            "target_lang": "ru",
+            "mode": "hybrid",
+            "model_used": "qwen2.5:7b",
+            "attempts": 1,
+            "quality_score": 1.0,
+            "passed": True,
+            "reasons": [],
+            "tm_hit": False,
+            "glossary_terms_used": ["pump"],
+            "hitl_required": False,
+            "hitl_id": None,
+            "variants": [],
+        }
+
+    monkeypatch.setattr(api, "translate", fake_translate)
+
+    at = AppTest.from_file(str(APP_DIR / "pages/9_Translation.py"), default_timeout=30)
+    at.session_state["access_token"] = "test-token"
+    at.session_state["user"] = {
+        "email": "user@example.com",
+        "username": "tester",
+        "role": "user",
+    }
+    at.run()
+    at.text_area[0].input("The pump vibrates strongly.")
+    at.button[0].click()
+    at.run()
+
+    assert not at.exception, at.exception
+    assert len(calls) == 1
+    assert calls[0]["text"] == "The pump vibrates strongly."
+    assert at.text_area[0].value == "The pump vibrates strongly."
+    assert at.session_state["translate_single_inflight"] is False
+    assert any("Насос сильно вибрирует." in item.value for item in at.markdown)
+    assert [tab.label for tab in at.tabs] == ["Перевод", "Параметры", "Качество"]

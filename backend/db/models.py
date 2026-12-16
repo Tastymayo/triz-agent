@@ -257,3 +257,172 @@ class QueryHistory(Base):
     )
 
     __table_args__ = (Index("ix_query_history_user_created", "user_id", "created_at"),)
+
+
+# ---------------------------------------------------------------------------
+# Перевод: память переводов, глоссарий, история и очередь HITL
+# ---------------------------------------------------------------------------
+
+
+class TranslationMemoryDB(Base):
+    """Память переводов (TM): проверенная пара «исходник → перевод».
+
+    Ключ — языковая пара и sha256 нормализованного исходного текста.
+    Это даёт точное попадание без ложных срабатываний на похожих
+    предложениях и позволяет повторно использовать перевод мгновенно.
+    """
+
+    __tablename__ = "translation_memory"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    source_lang = Column(String, nullable=False)
+    target_lang = Column(String, nullable=False)
+    source_hash = Column(String, nullable=False)
+    source_text = Column(Text, nullable=False)
+    target_text = Column(Text, nullable=False)
+    quality = Column(Float, nullable=False, default=1.0)
+    hits = Column(Integer, nullable=False, default=0)
+    created_by = Column(
+        String,
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    created_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+    )
+    updated_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "source_lang",
+            "target_lang",
+            "source_hash",
+            name="unique_tm_pair_hash",
+        ),
+        Index("ix_tm_pair_created", "source_lang", "target_lang", "created_at"),
+    )
+
+
+class TranslationGlossaryDB(Base):
+    """Термин глоссария для конкретной языковой пары."""
+
+    __tablename__ = "translation_glossary"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    source_lang = Column(String, nullable=False)
+    target_lang = Column(String, nullable=False)
+    source_term = Column(String, nullable=False)
+    target_term = Column(String, nullable=False)
+    note = Column(Text, nullable=True)
+    created_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "source_lang",
+            "target_lang",
+            "source_term",
+            name="unique_glossary_pair_term",
+        ),
+        Index("ix_glossary_pair", "source_lang", "target_lang"),
+    )
+
+
+class TranslationUncertainDB(Base):
+    """Перевод, не прошедший автопроверку и ожидающий решения человека.
+
+    Эксперт может исправить перевод, выбрать один из вариантов ансамбля
+    или отклонить запись. Подтверждённый перевод попадает в TM.
+    """
+
+    __tablename__ = "translation_uncertain"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(
+        String,
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    source_hash = Column(String, nullable=False)
+    source_text = Column(Text, nullable=False)
+    source_lang = Column(String, nullable=False)
+    target_lang = Column(String, nullable=False)
+    mode = Column(String, nullable=False, default="full")
+    model_used = Column(String, nullable=False, default="unknown")
+    proposed_translation = Column(Text, nullable=False)
+    # JSON-список вариантов ансамбля: model, translation, score, reasons.
+    variants_json = Column(Text, nullable=False, default="[]")
+    attempts = Column(Integer, nullable=False, default=1)
+    quality_score = Column(Float, nullable=True)
+    reasons_json = Column(Text, nullable=False, default="[]")
+    status = Column(String, nullable=False, default="pending")
+    corrected_translation = Column(Text, nullable=True)
+    created_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+    )
+    resolved_at = Column(DateTime(timezone=True), nullable=True)
+
+    __table_args__ = (
+        Index(
+            "ix_translation_uncertain_status_created",
+            "status",
+            "created_at",
+        ),
+        Index(
+            "ix_translation_uncertain_pair_status",
+            "source_lang",
+            "target_lang",
+            "status",
+        ),
+    )
+
+
+class TranslationHistoryDB(Base):
+    """История переводов пользователя (изолирована по ``user_id``)."""
+
+    __tablename__ = "translation_history"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(
+        String,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    source_text = Column(Text, nullable=False)
+    source_lang = Column(String, nullable=False)
+    target_lang = Column(String, nullable=False)
+    mode = Column(String, nullable=False, default="hybrid")
+    model_used = Column(String, nullable=False, default="unknown")
+    translated_text = Column(Text, nullable=False, default="")
+    quality_score = Column(Float, nullable=True)
+    tm_hit = Column(Boolean, nullable=False, default=False)
+    hitl_required = Column(Boolean, nullable=False, default=False)
+    result_json = Column(Text, nullable=False, default="{}")
+    created_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+    )
+
+    __table_args__ = (
+        Index(
+            "ix_translation_history_user_created",
+            "user_id",
+            "created_at",
+        ),
+    )

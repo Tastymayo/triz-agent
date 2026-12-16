@@ -17,7 +17,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from backend.api.routes import admin, auth, eval, health, hitl, history, solve
+from backend.api.routes import (
+    admin,
+    auth,
+    eval,
+    health,
+    hitl,
+    history,
+    solve,
+    translate,
+)
 from backend.core.config import get_settings
 from backend.core.exceptions import TRIZException
 from backend.db.models import Base
@@ -129,6 +138,7 @@ app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(history.router)
 app.include_router(solve.router)
+app.include_router(translate.router)
 app.include_router(admin.router)
 app.include_router(hitl.router)
 app.include_router(eval.router)

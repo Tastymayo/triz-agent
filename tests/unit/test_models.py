@@ -51,6 +51,10 @@ class TestTablesCreated:
             "solution_cache",
             "users",
             "query_history",
+            "translation_memory",
+            "translation_glossary",
+            "translation_uncertain",
+            "translation_history",
         }
         assert set(Base.metadata.tables.keys()) == expected
 
