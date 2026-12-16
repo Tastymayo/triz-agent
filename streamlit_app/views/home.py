@@ -18,6 +18,7 @@ from utils.inflight import (
 from utils.methods import DOMAINS, ENGINES, EVAL_MODES
 from utils.navigation import page_cards
 from utils.render import render_result_tabs
+from utils.translation_ui import render_result_translation
 
 st.title("ТРИЗ-Агент")
 st.caption(
@@ -139,6 +140,10 @@ if st.session_state.get("quick_result"):
     )
     if st.session_state.get("quick_key") == current_key:
         render_result_tabs(st.session_state.quick_result)
+        render_result_translation(
+            [st.session_state.quick_result.get("solution") or ""],
+            "home_result_translate",
+        )
 
 st.divider()
 st.subheader("Инструменты")

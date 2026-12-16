@@ -18,6 +18,7 @@ from utils.inflight import (
 )
 from utils.methods import DOMAINS, ENGINES, EVAL_MODES
 from utils.render import render_result_tabs
+from utils.translation_ui import render_result_translation
 
 st.set_page_config(page_title="Решение задачи · ТРИЗ-Агент", layout="wide")
 require_login()
@@ -130,3 +131,7 @@ render_api_error()
 
 if st.session_state.get("single_result"):
     render_result_tabs(st.session_state.single_result)
+    render_result_translation(
+        [st.session_state.single_result.get("solution") or ""],
+        "solve_result_translate",
+    )

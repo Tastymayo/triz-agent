@@ -384,6 +384,13 @@ def test_app_sidebar_has_language_selector():
     keys = {widget.key for widget in at.selectbox}
     assert "ui_source_language" in keys
     assert "ui_target_language" in keys
+    labels = [button.label for button in at.button]
+    assert "Перевести" in labels
+    assert "Перевод" not in labels
+    assert "Пакетный перевод" not in labels
+    assert "Ансамбль переводов" not in labels
+    assert "Память переводов" not in labels
+    assert "TM" in labels
 
 
 def test_translation_page_submit_shows_result(monkeypatch):
@@ -433,3 +440,126 @@ def test_translation_page_submit_shows_result(monkeypatch):
     assert at.session_state["translate_single_inflight"] is False
     assert any("Насос сильно вибрирует." in item.value for item in at.markdown)
     assert [tab.label for tab in at.tabs] == ["Перевод", "Параметры", "Качество"]
+
+
+def test_solve_result_translation_panel(monkeypatch):
+    import utils.api_client as api
+
+    calls = []
+
+    def fake_translate(**kwargs):
+        calls.append(kwargs)
+        return {
+            "source_text": kwargs["text"],
+            "translated_text": "Pump vibration reduced.",
+            "source_lang": "ru",
+            "detected_source_lang": "ru",
+            "target_lang": "en",
+            "mode": "hybrid",
+            "model_used": "qwen2.5:7b",
+            "attempts": 1,
+            "quality_score": 1.0,
+            "passed": True,
+            "reasons": [],
+            "tm_hit": False,
+            "glossary_terms_used": [],
+            "hitl_required": False,
+            "hitl_id": None,
+            "variants": [],
+        }
+
+    monkeypatch.setattr(api, "translate", fake_translate)
+
+    at = AppTest.from_file(str(APP_DIR / "pages/1_Solve.py"), default_timeout=30)
+    at.session_state["access_token"] = "test-token"
+    at.session_state["user"] = {
+        "email": "user@example.com",
+        "username": "tester",
+        "role": "user",
+    }
+    at.session_state["single_result"] = {"solution": "Снизили вибрацию насоса."}
+    at.session_state["ui_source_language"] = "ru"
+    at.session_state["ui_target_language"] = "en"
+    at.run()
+    assert not at.exception, at.exception
+
+    translate_button = next(
+        button for button in at.button if button.label == "Перевести"
+    )
+    translate_button.click()
+    at.run()
+
+    assert not at.exception, at.exception
+    assert len(calls) == 1
+    assert calls[0]["text"] == "Снизили вибрацию насоса."
+    assert calls[0]["source_lang"] == "ru"
+    assert calls[0]["target_lang"] == "en"
+    assert any("Pump vibration reduced." in item.value for item in at.markdown)
+    assert [tab.label for tab in at.tabs][-3:] == ["Перевод", "Параметры", "Качество"]
+
+
+def test_sidebar_translate_without_result_shows_hint():
+    at = _run("app.py", role="user")
+    translate_button = next(
+        button for button in at.button if button.label == "Перевести"
+    )
+    translate_button.click()
+    at.run()
+    assert not at.exception, at.exception
+    assert any("Сначала получите решение" in caption.value for caption in at.caption)
+
+
+def test_sidebar_translate_existing_home_result(monkeypatch):
+    import utils.api_client as api
+
+    calls = []
+
+    def fake_translate(**kwargs):
+        calls.append(kwargs)
+        return {
+            "source_text": kwargs["text"],
+            "translated_text": "Pump vibration reduced.",
+            "source_lang": "ru",
+            "detected_source_lang": "ru",
+            "target_lang": "en",
+            "mode": "hybrid",
+            "model_used": "qwen2.5:7b",
+            "attempts": 1,
+            "quality_score": 1.0,
+            "passed": True,
+            "reasons": [],
+            "tm_hit": False,
+            "glossary_terms_used": [],
+            "hitl_required": False,
+            "hitl_id": None,
+            "variants": [],
+        }
+
+    monkeypatch.setattr(api, "translate", fake_translate)
+
+    at = AppTest.from_file(str(APP_DIR / "app.py"), default_timeout=30)
+    at.session_state["access_token"] = "test-token"
+    at.session_state["user"] = {
+        "email": "user@example.com",
+        "username": "tester",
+        "role": "user",
+    }
+    at.session_state["quick_result"] = {"solution": "Снизили вибрацию насоса."}
+    at.session_state["quick_key"] = "||auto|full|general"
+    at.session_state["ui_source_language"] = "ru"
+    at.session_state["ui_target_language"] = "en"
+    at.run()
+    assert not at.exception, at.exception
+
+    translate_button = next(
+        button for button in at.button if button.label == "Перевести"
+    )
+    translate_button.click()
+    at.run()
+
+    assert not at.exception, at.exception
+    assert len(calls) == 1
+    assert calls[0]["text"] == "Снизили вибрацию насоса."
+    assert calls[0]["source_lang"] == "ru"
+    assert calls[0]["target_lang"] == "en"
+    assert any("Pump vibration reduced." in item.value for item in at.markdown)

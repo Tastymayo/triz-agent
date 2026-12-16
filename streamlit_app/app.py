@@ -18,6 +18,7 @@ from utils.navigation import (
     HOME_PAGE,
     USER_SECTION,
     build_navigation,
+    current_slug,
     render_admin_nav,
     render_user_nav,
 )
@@ -96,7 +97,38 @@ with st.sidebar:
                 key="ui_target_language",
                 format_func=lambda code: TARGET_LANGUAGES.get(code, code),
             )
-            st.caption("Язык по умолчанию для страниц перевода.")
+            target = {
+                "": ("quick_result", "home_result_translate"),
+                "solve": ("single_result", "solve_result_translate"),
+                "batch": ("batch_result", "batch_result_translate"),
+                "ensemble": ("ensemble_result", "ensemble_result_translate"),
+            }.get(current_slug())
+            result_key, translate_prefix = target or (None, None)
+            translate_inflight = bool(
+                translate_prefix
+                and st.session_state.get(f"{translate_prefix}_translate_inflight")
+            )
+            translate_clicked = st.button(
+                "Перевести",
+                key="sidebar_translate",
+                icon=":material/translate:",
+                type="primary",
+                width="stretch",
+                disabled=translate_inflight,
+            )
+            message = st.session_state.pop("sidebar_translate_message", None)
+            if message:
+                st.caption(message)
+            if translate_clicked:
+                if result_key and st.session_state.get(result_key):
+                    st.session_state["sidebar_translate_requested"] = True
+                    st.rerun()
+                else:
+                    st.session_state["sidebar_translate_message"] = (
+                        "Сначала получите решение, затем нажмите «Перевести»."
+                    )
+                    st.rerun()
+            st.caption("Язык результата переводится по кнопке «Перевести».")
         render_user_nav(role)
         ensure_loaded(user)
         render_history()

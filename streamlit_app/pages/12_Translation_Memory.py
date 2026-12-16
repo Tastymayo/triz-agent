@@ -25,13 +25,13 @@ from utils.helpers import format_score, short
 from utils.methods import TARGET_LANGUAGES
 from utils.translation_ui import language_label, pair_label
 
-st.set_page_config(page_title="Память переводов · ТРИЗ-Агент", layout="wide")
+st.set_page_config(page_title="TM · ТРИЗ-Агент", layout="wide")
 user = require_login()
 role = user.get("role", "user")
 can_edit_hitl = role in ("admin", "editor")
 can_edit_glossary = can_edit_hitl
 
-st.title("Память переводов")
+st.title("TM")
 st.caption("TM, глоссарий, очередь HITL, история переводов и необязательные метрики.")
 
 _ALL = "all"
@@ -71,14 +71,14 @@ def _pair_selectors(prefix: str) -> tuple[str, str]:
 
 
 tab_tm, tab_glossary, tab_hitl, tab_history, tab_metrics = st.tabs(
-    ["Память переводов", "Глоссарий", "HITL", "История", "Метрики"]
+    ["TM", "Глоссарий", "HITL", "История", "Метрики"]
 )
 
 # ---------------------------------------------------------------------------
 # TM
 # ---------------------------------------------------------------------------
 with tab_tm:
-    st.subheader("Память переводов (TM)")
+    st.subheader("TM")
     st.caption(
         "Точные совпадения исходного текста возвращаются мгновенно. "
         "Успешные переводы и подтверждённые HITL-исправления сохраняются автоматически."
@@ -125,7 +125,7 @@ with tab_tm:
                     st.rerun()
 
     if not entries:
-        st.info("Память переводов пуста.")
+        st.info("TM пуста.")
     for entry in entries:
         entry_id = entry.get("id", "")
         with st.expander(

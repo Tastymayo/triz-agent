@@ -18,6 +18,7 @@ from utils.inflight import (
 )
 from utils.methods import DOMAINS, ENGINES, EVAL_MODES
 from utils.render import render_details
+from utils.translation_ui import render_result_translation
 
 st.set_page_config(page_title="Пакет задач · ТРИЗ-Агент", layout="wide")
 require_login()
@@ -146,3 +147,9 @@ if st.session_state.get("batch_result"):
                 if detail:
                     with st.expander("Детали"):
                         render_details(detail)
+
+        render_result_translation(
+            [text or "" for text in solutions],
+            "batch_result_translate",
+            allow_ensemble=False,
+        )

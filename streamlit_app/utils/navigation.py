@@ -82,30 +82,9 @@ SECTION_PAGES: Dict[str, List[PageSpec]] = {
             url_path="evaluation",
         ),
         PageSpec(
-            "pages/9_Translation.py",
-            "Перевод",
-            "Текст с выбором языка, режима и модели",
-            icon=":material/translate:",
-            url_path="translate",
-        ),
-        PageSpec(
-            "pages/10_Batch_Translation.py",
-            "Пакетный перевод",
-            "До 50 текстов за раз",
-            icon=":material/text_snippet:",
-            url_path="translate-batch",
-        ),
-        PageSpec(
-            "pages/11_Ensemble_Translation.py",
-            "Ансамбль переводов",
-            "Несколько моделей одновременно",
-            icon=":material/compare_arrows:",
-            url_path="translate-ensemble",
-        ),
-        PageSpec(
             "pages/12_Translation_Memory.py",
-            "Память переводов",
-            "TM, глоссарий, HITL и метрики",
+            "TM",
+            "Память переводов, глоссарий, HITL и метрики",
             icon=":material/bookmarks:",
             url_path="translate-memory",
         ),
@@ -139,6 +118,32 @@ SECTION_PAGES: Dict[str, List[PageSpec]] = {
 }
 
 
+# Страницы перевода остаются доступными по прямым ссылкам, но в боковом
+# меню и на главной не показываются: перевод встроен в панель параметров
+# после получения результата запроса.
+HIDDEN_SECTION = "_hidden"
+HIDDEN_PAGES: List[PageSpec] = [
+    PageSpec(
+        "pages/9_Translation.py",
+        "Перевод",
+        icon=":material/translate:",
+        url_path="translate",
+    ),
+    PageSpec(
+        "pages/10_Batch_Translation.py",
+        "Пакетный перевод",
+        icon=":material/text_snippet:",
+        url_path="translate-batch",
+    ),
+    PageSpec(
+        "pages/11_Ensemble_Translation.py",
+        "Ансамбль переводов",
+        icon=":material/compare_arrows:",
+        url_path="translate-ensemble",
+    ),
+]
+
+
 def visible_pages(role: str) -> Dict[str, List[PageSpec]]:
     """Разделы и страницы, доступные указанной роли."""
 
@@ -164,6 +169,17 @@ def build_navigation(role: str) -> Dict[str, List[st.Page]]:
                 default=spec.path == HOME_PAGE,
             )
             for spec in specs
+        ]
+    hidden = [spec for spec in HIDDEN_PAGES if spec.allowed_for(role)]
+    if hidden:
+        navigation[HIDDEN_SECTION] = [
+            st.Page(
+                spec.path,
+                title=spec.title,
+                icon=spec.icon or None,
+                url_path=spec.url_path or None,
+            )
+            for spec in hidden
         ]
     return navigation
 

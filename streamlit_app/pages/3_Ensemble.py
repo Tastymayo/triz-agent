@@ -17,6 +17,7 @@ from utils.inflight import (
     take_pending,
 )
 from utils.methods import DOMAINS
+from utils.translation_ui import render_result_translation
 
 st.set_page_config(page_title="Ансамбль · ТРИЗ-Агент", layout="wide")
 require_login()
@@ -133,3 +134,8 @@ if st.session_state.get("ensemble_result"):
                 st.write(variant.get("solution") or "—")
                 if variant.get("critic_reasoning"):
                     st.caption(variant["critic_reasoning"])
+
+    render_result_translation(
+        [result.get("best_solution") or ""],
+        "ensemble_result_translate",
+    )
