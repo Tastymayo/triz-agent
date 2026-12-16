@@ -13,6 +13,7 @@ from utils.inflight import (
     finish_request,
     is_inflight,
     render_api_error,
+    render_progress,
     take_pending,
 )
 from utils.methods import DOMAINS
@@ -102,8 +103,11 @@ if inflight:
     if pending is None:
         finish_request(req_key)
         st.rerun()
-    with st.spinner("Модели решают задачу…"):
-        result = solve_ensemble(**pending)
+    render_progress(
+        "Модели решают задачу…",
+        "Каждая модель предлагает свой вариант, затем критик оценивает их.",
+    )
+    result = solve_ensemble(**pending)
     finish_request(req_key)
     if result:
         st.session_state.ensemble_result = result

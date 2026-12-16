@@ -38,6 +38,11 @@ class TestSettingsDefaults:
         s = make_settings()
         assert s.EVAL_MODE in {"baseline", "methods", "rag", "full"}
 
+    def test_ollama_limits_have_safe_defaults(self):
+        s = make_settings()
+        assert s.OLLAMA_NUM_CTX >= 4096
+        assert s.OLLAMA_NUM_PREDICT >= 1024
+
 
 class TestAsyncDatabaseUrl:
     """Проверка конвертации DATABASE_URL в async-формат."""

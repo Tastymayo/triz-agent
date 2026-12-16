@@ -254,11 +254,7 @@ class Critic(Agent):
 
     @staticmethod
     def _format_methods(recommended: List[str]) -> str:
-        parts = []
-        for method in recommended:
-            title = TRIZ_METHODS.get(method)
-            parts.append(f"{method} ({title})" if title else method)
-        return ", ".join(parts)
+        return ", ".join(TRIZ_METHODS.get(method, method) for method in recommended)
 
     # ------------------------------------------------------------------
     # Парсинг ответа

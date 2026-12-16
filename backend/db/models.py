@@ -11,12 +11,14 @@
 """
 
 import uuid
+from datetime import datetime, timezone
 
 from sqlalchemy import (
     Boolean,
     Column,
     DateTime,
     Float,
+    ForeignKey,
     Index,
     Integer,
     String,
@@ -74,9 +76,7 @@ class SolutionCaseDB(Base):
         server_default=func.now(),
     )
 
-    __table_args__ = (
-        Index("ix_cases_industry", "industry"),
-    )
+    __table_args__ = (Index("ix_cases_industry", "industry"),)
 
 
 class UncertainSolution(Base):
@@ -223,3 +223,37 @@ class User(Base):
 
     def __repr__(self):
         return f"<User {self.email} ({self.role})>"
+
+
+class QueryHistory(Base):
+    """Сохранённый запрос пользователя вместе с полным ответом.
+
+    История хранится на сервере, поэтому переживает перезагрузку
+    страницы и одинаково доступна с любого браузера. Записи разных
+    пользователей изолированы по ``user_id``.
+    """
+
+    __tablename__ = "query_history"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(
+        String,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    task_text = Column(Text, nullable=False)
+    desired_result = Column(Text, nullable=False, default="")
+    engine = Column(String, nullable=False, default="auto")
+    eval_mode = Column(String, nullable=False, default="full")
+    domain = Column(String, nullable=False, default="general")
+    project_name = Column(String, nullable=False, default="")
+    # Полный JSON-ответ /solve: решение, источники, оценки агентов.
+    result_json = Column(Text, nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
+    )
+
+    __table_args__ = (Index("ix_query_history_user_created", "user_id", "created_at"),)

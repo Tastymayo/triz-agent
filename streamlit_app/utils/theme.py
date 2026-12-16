@@ -472,6 +472,55 @@ div[class*="st-key-nav-"] button p { font-size: 0.9rem; }
 .triz-ref-text { color: #D9CCC1; font-size: 0.9rem; }
 .triz-ref-meta { color: @@MUTED@@; font-size: 0.78rem; margin-top: 6px; }
 
+/* ---------------------------------------------------------------- прогресс */
+.triz-progress {
+    background-color: @@CARD@@;
+    border: 1px solid @@BORDER@@;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 0.2rem 0 0.9rem;
+}
+.triz-progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+.triz-progress-label {
+    color: @@TEXT@@;
+    font-weight: 600;
+    font-size: 0.94rem;
+}
+.triz-progress-hint {
+    color: @@MUTED@@;
+    font-size: 0.8rem;
+}
+.triz-progress-track {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background-color: @@INPUT@@;
+    overflow: hidden;
+}
+.triz-progress-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 38%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, @@ACCENT@@, #F8D8BC);
+    animation: triz-progress-slide 1.4s ease-in-out infinite;
+}
+@keyframes triz-progress-slide {
+    0% { left: -42%; }
+    100% { left: 104%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .triz-progress-bar { animation: none; left: 31%; }
+}
+
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background-color: @@INPUT@@; border-radius: 999px; }
 ::-webkit-scrollbar-track { background-color: transparent; }

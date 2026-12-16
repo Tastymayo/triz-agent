@@ -71,3 +71,19 @@ class TestCleanSolution:
 
     def test_whitespace_only(self):
         assert clean_solution("   ") == ""
+
+    def test_raw_method_ids_are_humanized(self):
+        cleaned = clean_solution(
+            "Применение методов:\n"
+            "1. ifr — Идеальный конечный результат (ИКР): без искр.\n"
+            "2. principles_40: приём 4."
+        )
+        assert "ifr" not in cleaned
+        assert "principles_40" not in cleaned
+        assert "Идеальный конечный результат (ИКР): без искр" in cleaned
+        assert "40 приёмов устранения технических противоречий: приём 4" in cleaned
+
+    def test_method_id_inside_word_is_not_touched(self):
+        assert clean_solution("Идентификатор iframe и слово gift.") == (
+            "Идентификатор iframe и слово gift."
+        )

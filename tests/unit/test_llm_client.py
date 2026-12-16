@@ -103,6 +103,15 @@ class TestPayload:
         _, payload = client.calls[0]
         assert "seed" not in payload["options"]
 
+    async def test_explicit_context_and_prediction_limits(self, monkeypatch, no_sleep):
+        client = use_client(monkeypatch, [{"response": "ok"}])
+
+        await llm_client.call_ollama_with_model("prompt", "qwen2.5:7b")
+
+        _, payload = client.calls[0]
+        assert payload["options"]["num_ctx"] == 8192
+        assert payload["options"]["num_predict"] == 2048
+
 
 class TestRetry:
     async def test_timeout_then_success(self, monkeypatch, no_sleep):

@@ -16,10 +16,11 @@ from backend.core.config import get_settings
 from backend.core.exceptions import ModelNotLoadedError
 from backend.utils.async_utils import retry
 from backend.utils.http_client import get_ollama_client
+from backend.utils.ollama_options import DEFAULT_SEED, build_ollama_options
 
 logger = logging.getLogger(__name__)
 
-_DEFAULT_SEED = 42
+_DEFAULT_SEED = DEFAULT_SEED
 
 
 class BaseAgent(ABC):
@@ -125,10 +126,10 @@ class Agent(BaseAgent):
             "model": self.model_name,
             "prompt": prompt,
             "stream": False,
-            "options": {
-                "temperature": self.temperature,
-                "seed": _DEFAULT_SEED,
-            },
+            "options": build_ollama_options(
+                temperature=self.temperature,
+                seed=_DEFAULT_SEED,
+            ),
         }
         client = get_ollama_client()
         response = await client.post(self.settings.ollama_url, json=payload)

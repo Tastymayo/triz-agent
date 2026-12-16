@@ -401,6 +401,100 @@ class TestEnsemble:
         assert response.status_code == 502
 
 
+class TestHistory:
+    def test_solve_saves_request_and_answer_for_current_user(
+        self, client, user_headers, monkeypatch
+    ):
+        async def fake_solution(*args, **kwargs):
+            return _result(
+                solution="Сохранённый ответ про вибрацию",
+                validation_passed=True,
+                terms_used=[],
+                cases_used=[],
+            )
+
+        monkeypatch.setattr(solve_routes, "perform_solution", fake_solution)
+
+        solve_response = client.post(
+            "/solve",
+            json={
+                "task_text": TASK,
+                "desired_result": DESIRED,
+                "engine": "auto",
+                "eval_mode": "full",
+                "domain": "general",
+            },
+            headers=user_headers,
+        )
+        assert solve_response.status_code == 200
+
+        history = client.get("/history", headers=user_headers)
+        assert history.status_code == 200
+        entries = history.json()["entries"]
+        assert len(entries) == 1
+        entry = entries[0]
+        assert entry["task_text"] == TASK
+        assert entry["desired_result"] == DESIRED
+        assert entry["result"]["solution"] == "Сохранённый ответ про вибрацию"
+        assert entry["result"]["recommended_methods"] == ["ifr"]
+        assert entry["created_at"]
+
+    def test_history_is_isolated_between_users(
+        self, client, user_headers, admin_headers, monkeypatch
+    ):
+        async def fake_solution(*args, **kwargs):
+            return _result(solution="Ответ пользователя")
+
+        monkeypatch.setattr(solve_routes, "perform_solution", fake_solution)
+
+        client.post("/solve", json={"task_text": TASK}, headers=user_headers)
+
+        user_entries = client.get("/history", headers=user_headers).json()["entries"]
+        admin_entries = client.get("/history", headers=admin_headers).json()["entries"]
+        assert len(user_entries) == 1
+        assert admin_entries == []
+
+    def test_repeated_request_updates_entry_instead_of_duplicating(
+        self, client, user_headers, monkeypatch
+    ):
+        counter = {"value": 0}
+
+        async def fake_solution(*args, **kwargs):
+            counter["value"] += 1
+            return _result(solution=f"Ответ {counter['value']}")
+
+        monkeypatch.setattr(solve_routes, "perform_solution", fake_solution)
+
+        for _ in range(2):
+            response = client.post(
+                "/solve", json={"task_text": TASK}, headers=user_headers
+            )
+            assert response.status_code == 200
+
+        entries = client.get("/history", headers=user_headers).json()["entries"]
+        assert len(entries) == 1
+        assert entries[0]["result"]["solution"] == "Ответ 2"
+
+    def test_clear_history_only_removes_current_user_entries(
+        self, client, user_headers, admin_headers, monkeypatch
+    ):
+        async def fake_solution(*args, **kwargs):
+            return _result(solution="Ответ")
+
+        monkeypatch.setattr(solve_routes, "perform_solution", fake_solution)
+
+        client.post("/solve", json={"task_text": TASK}, headers=user_headers)
+        cleared = client.delete("/history", headers=user_headers)
+        assert cleared.status_code == 200
+        assert cleared.json()["deleted"] == 1
+        assert client.get("/history", headers=user_headers).json()["entries"] == []
+        assert client.get("/history", headers=admin_headers).json()["entries"] == []
+
+    def test_history_requires_token(self, client):
+        assert client.get("/history").status_code == 401
+        assert client.delete("/history").status_code == 401
+
+
 class TestAdmin:
     def test_user_cannot_list_terms(self, client, user_headers):
         response = client.get("/admin/terms/list", headers=user_headers)

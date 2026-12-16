@@ -46,7 +46,7 @@ from backend.hitl.active_learning import active_learning_manager
 from backend.retrieval.hybrid_retriever import hybrid_search
 from backend.services.method_selector import recommend_methods
 from backend.utils.llm_client import call_ollama_with_model
-from backend.utils.llm_processing import clean_solution
+from backend.utils.llm_processing import clean_solution, humanize_method_ids
 
 logger = logging.getLogger(__name__)
 
@@ -104,16 +104,30 @@ def _mode_config(mode: str) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 # Промпт
 # ---------------------------------------------------------------------------
+# Ограничиваем длину каждой записи RAG-контекста: промпт должен
+# помещаться в окно модели вместе с ответом, иначе генерация обрывается.
+_MAX_TERM_CHARS = 600
+_MAX_CASE_PROBLEM_CHARS = 500
+_MAX_CASE_SOLUTION_CHARS = 700
+
+
+def _clip(text: str, limit: int) -> str:
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip() + "…"
+
+
 def _format_methods(methods: Sequence[str]) -> str:
-    lines = []
-    for method in methods:
-        title = TRIZ_METHODS.get(method, method)
-        lines.append(f"- {method} — {title}")
-    return "\n".join(lines)
+    # Только человекочитаемые названия: машинные id модель часто
+    # копирует в ответ как обычный текст (``ifr``, ``principles_40``).
+    return "\n".join(f"- {TRIZ_METHODS.get(method, method)}" for method in methods)
 
 
 def _format_terms(terms: Sequence[KnowledgeEntry]) -> str:
-    return "\n".join(f"- {entry.title}: {entry.text}" for entry in terms)
+    return "\n".join(
+        f"- {entry.title}: {_clip(entry.text, _MAX_TERM_CHARS)}" for entry in terms
+    )
 
 
 def _format_cases(cases: Sequence[KnowledgeEntry]) -> str:
@@ -121,9 +135,17 @@ def _format_cases(cases: Sequence[KnowledgeEntry]) -> str:
     for entry in cases:
         score = getattr(entry, "score", None)
         score_suffix = f" (релевантность: {score:.2f})" if score is not None else ""
-        block = f"Задача: {entry.text}\nРешение: {entry.solution}"
+        block = (
+            f"Задача: {_clip(entry.text, _MAX_CASE_PROBLEM_CHARS)}\n"
+            f"Решение: {_clip(entry.solution, _MAX_CASE_SOLUTION_CHARS)}"
+        )
         if entry.methods:
-            block += f"\nМетоды: {entry.methods}"
+            method_titles = [
+                TRIZ_METHODS.get(item.strip(), item.strip())
+                for item in str(entry.methods).split(",")
+                if item.strip()
+            ]
+            block += "\nМетоды: " + ", ".join(method_titles)
         blocks.append(block + score_suffix)
     return "\n\n".join(blocks)
 
@@ -161,8 +183,9 @@ def build_solution_prompt(
     prompt += (
         "\nТребования к ответу:\n"
         "- сформулируй техническое противоречие и идеальный конечный результат;\n"
-        "- опиши, как именно применены рекомендованные методы;\n"
-        "- решение должно быть конкретным и проверяемым;\n"
+        "- опиши, как именно применены рекомендованные методы, называя их по-русски;\n"
+        "- не выводи служебные латинские идентификаторы методов;\n"
+        "- решение должно быть конкретным, проверяемым и завершённым;\n"
         "- не добавляй факты, которых нет в условии;\n"
         "- верни только текст решения, без JSON, заголовков и пояснений.\n"
         "\nРешение:"
@@ -402,7 +425,9 @@ async def perform_solution(
                 model=cached.model_used,
                 eval_mode=mode,
             )
-            result["solution"] = cached.solution
+            # Старые записи кэша могли сохранить машинные id методов —
+            # приводим их к человекочитаемому виду и на выдаче.
+            result["solution"] = humanize_method_ids(cached.solution)
             result["recommended_methods"] = cached.recommended_methods
             result["critic_reasoning"] = "Cached solution"
             result["cached"] = True

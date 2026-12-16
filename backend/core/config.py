@@ -60,6 +60,11 @@ class Settings(BaseSettings):
     # ========================================================================
     OLLAMA_HOST: str = Field(default="localhost", validation_alias="OLLAMA_HOST")
     OLLAMA_PORT: int = Field(default=11434, validation_alias="OLLAMA_PORT")
+    # Явное окно контекста и лимит генерации. Без num_ctx Ollama берёт
+    # небольшое окно по умолчанию, и длинный RAG-промпт (методы + термины +
+    # кейсы) обрезает ответ на середине списка методов.
+    OLLAMA_NUM_CTX: int = Field(default=8192, validation_alias="OLLAMA_NUM_CTX")
+    OLLAMA_NUM_PREDICT: int = Field(default=2048, validation_alias="OLLAMA_NUM_PREDICT")
 
     LLM_MODEL: str = Field(default="qwen2.5:7b", validation_alias="LLM_MODEL")
     ORCHESTRATOR_MODEL: Optional[str] = Field(

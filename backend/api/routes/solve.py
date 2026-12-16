@@ -13,6 +13,7 @@ from typing import Any, Dict, List
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.agents.critic import Critic
 from backend.api.deps import get_current_user
@@ -31,7 +32,9 @@ from backend.core.models import (
     SolveResponse,
 )
 from backend.data.cache import cache_manager
+from backend.data.query_history import save_solve_history
 from backend.db.models import User
+from backend.db.session import get_async_session
 from backend.services.pipeline import (
     CACHEABLE_DOMAIN,
     build_solution_prompt,
@@ -169,6 +172,7 @@ async def _bounded_generate(*args: Any, **kwargs: Any):
 async def solve(
     request: SolveRequest,
     current_user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_async_session),
 ):
     try:
         _ensure_task_allowed(request.task_text, request.desired_result)
@@ -181,7 +185,7 @@ async def solve(
             project_name=request.project_name,
             strict_engine=request.strict_engine,
         )
-        return SolveResponse(
+        response = SolveResponse(
             task_text=request.task_text,
             desired_result=request.desired_result,
             solution=result["solution"],
@@ -191,6 +195,26 @@ async def solve(
             cached=result["cached"],
             **_build_details(result).model_dump(),
         )
+        try:
+            await save_solve_history(
+                session,
+                user_id=current_user.id,
+                task_text=request.task_text,
+                desired_result=request.desired_result,
+                engine=request.engine or "auto",
+                eval_mode=request.eval_mode or result["eval_mode"],
+                domain=request.domain or "general",
+                project_name=request.project_name,
+                result=response.model_dump(mode="json"),
+            )
+        except Exception as exc:  # noqa: BLE001 - история не должна ронять ответ
+            logger.warning(
+                "Failed to save solve history for user=%s: %s",
+                current_user.email,
+                exc,
+            )
+            await session.rollback()
+        return response
     except TRIZException:
         raise
     except HTTPException:

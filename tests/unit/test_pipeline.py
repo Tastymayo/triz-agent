@@ -133,12 +133,45 @@ class TestPrompt:
         )
         assert TASK in prompt
         assert DESIRED in prompt
-        assert "ifr" in prompt
-        assert "Идеальный конечный результат" in prompt
+        assert "Идеальный конечный результат (ИКР)" in prompt
+        assert "40 приёмов устранения технических противоречий" in prompt
+        assert "ifr" not in prompt
+        assert "principles_40" not in prompt
         assert "Насос вибрировал на резонансе" in prompt
         assert "Изменили собственную частоту" in prompt
         assert "mechanical" in prompt
         assert "ИКР" in prompt
+
+    def test_method_ids_are_humanized_everywhere(self):
+        prompt = pipeline.build_solution_prompt(
+            TASK,
+            methods=["ifr", "principles_40"],
+            cases=[CASE],
+        )
+        for raw_id in ("ifr", "principles_40", "resource_analysis", "su_field"):
+            assert raw_id not in prompt
+
+    def test_long_rag_entries_are_clipped(self):
+        long_term = KnowledgeEntry(
+            id="t2",
+            kind=KIND_TERM,
+            title="Длинный термин",
+            text="а" * 2000,
+        )
+        long_case = KnowledgeEntry(
+            id="c2",
+            kind=KIND_CASE,
+            title="Длинный кейс",
+            text="б" * 2000,
+            solution="в" * 2000,
+        )
+        prompt = pipeline.build_solution_prompt(
+            TASK,
+            terms=[long_term],
+            cases=[long_case],
+        )
+        assert len(prompt) < 4000
+        assert "…" in prompt
 
     def test_minimal_prompt_has_no_optional_sections(self):
         prompt = pipeline.build_solution_prompt(TASK)
@@ -212,6 +245,22 @@ class TestCacheFlow:
         assert result["cached"] is True
         assert result["solution"] == "Готовое решение из кэша"
         assert patched["calls"]["generate"] == []
+
+    async def test_cache_hit_humanizes_legacy_method_ids(self, patched):
+        from backend.data.cache import CacheHit
+
+        patched["cache"].hit = CacheHit(
+            solution="1. ifr: без искр.\n2. principles_40: приём 4.",
+            engine_used="ollama",
+            model_used="qwen2.5:7b",
+            recommended_methods=["ifr", "principles_40"],
+        )
+
+        result = await pipeline.perform_solution(TASK, DESIRED, eval_mode="full")
+
+        assert "ifr" not in result["solution"]
+        assert "principles_40" not in result["solution"]
+        assert "Идеальный конечный результат (ИКР): без искр." in result["solution"]
 
     async def test_cache_miss_saves_solution(self, patched):
         await pipeline.perform_solution(TASK, DESIRED, eval_mode="full")

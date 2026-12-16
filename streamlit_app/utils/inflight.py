@@ -13,6 +13,7 @@
 
 from __future__ import annotations
 
+from html import escape
 from typing import Any, Dict, Optional
 
 import streamlit as st
@@ -56,3 +57,27 @@ def render_api_error() -> None:
     message = st.session_state.pop("last_api_error", None)
     if message:
         st.error(message)
+
+
+def render_progress(label: str, hint: str = "") -> None:
+    """Полоса прогресса, пока API решает задачу.
+
+    Анимация целиком на CSS, поэтому полоса продолжает двигаться, пока
+    Python-скрипт заблокирован ожиданием ответа ``/solve``.
+    """
+
+    hint_html = (
+        f'<span class="triz-progress-hint">{escape(hint)}</span>' if hint else ""
+    )
+    st.markdown(
+        '<div class="triz-progress" role="status" aria-live="polite">'
+        '<div class="triz-progress-head">'
+        f'<span class="triz-progress-label">{escape(label)}</span>'
+        f"{hint_html}"
+        "</div>"
+        '<div class="triz-progress-track">'
+        '<div class="triz-progress-bar"></div>'
+        "</div>"
+        "</div>",
+        unsafe_allow_html=True,
+    )

@@ -67,6 +67,8 @@ def patched_api(monkeypatch):
     )
     monkeypatch.setattr(api, "list_terms", lambda **kwargs: {"entries": [], "total": 0})
     monkeypatch.setattr(api, "list_cases", lambda **kwargs: {"entries": [], "total": 0})
+    monkeypatch.setattr(api, "get_history", lambda **kwargs: {"entries": []})
+    monkeypatch.setattr(api, "clear_history", lambda: {"deleted": 0})
 
 
 def test_app_requires_login():
@@ -132,6 +134,9 @@ def test_solve_page_submit_keeps_form_and_shows_result(monkeypatch):
         "Проверка агентов",
         "Оценка",
     ]
+    saved = at.session_state["history::user@example.com"]
+    assert saved[0]["task_text"] == "снизить вибрацию насоса"
+    assert saved[0]["result"]["solution"] == "готово"
 
 
 def test_solve_page_runs_pending_request(monkeypatch):
@@ -176,6 +181,99 @@ def test_solve_page_runs_pending_request(monkeypatch):
         "Проверка агентов",
         "Оценка",
     ]
+
+
+def test_history_is_scoped_to_current_user(monkeypatch):
+    import utils.api_client as api
+
+    entry = {
+        "id": "h1",
+        "task_text": "Задача A",
+        "desired_result": "",
+        "engine": "auto",
+        "eval_mode": "full",
+        "domain": "general",
+        "project_name": "",
+        "result": {"solution": "Ответ A"},
+        "created_at": "2026-12-16T12:00:00+00:00",
+    }
+    monkeypatch.setattr(api, "get_history", lambda **kwargs: {"entries": [entry]})
+
+    at = AppTest.from_file(str(APP_DIR / "app.py"), default_timeout=30)
+    at.session_state["access_token"] = "token-a"
+    at.session_state["user"] = {
+        "user_id": "u1",
+        "email": "a@example.com",
+        "username": "a",
+        "role": "user",
+    }
+    at.run()
+    assert not at.exception, at.exception
+    assert any("Задача A" in button.label for button in at.button)
+
+    monkeypatch.setattr(api, "get_history", lambda **kwargs: {"entries": []})
+    at.session_state["access_token"] = "token-b"
+    at.session_state["user"] = {
+        "user_id": "u2",
+        "email": "b@example.com",
+        "username": "b",
+        "role": "user",
+    }
+    at.run()
+    assert not at.exception, at.exception
+    assert all("Задача A" not in button.label for button in at.button)
+
+
+def test_history_entry_shows_saved_answer(monkeypatch):
+    from utils.history import request_key
+    from utils.methods import DOMAINS, ENGINES, EVAL_MODES
+
+    payload = {
+        "task_text": "Задача A",
+        "desired_result": "",
+        "engine": ENGINES[0],
+        "eval_mode": EVAL_MODES[-1],
+        "domain": DOMAINS[0],
+    }
+    at = AppTest.from_file(str(APP_DIR / "app.py"), default_timeout=30)
+    at.session_state["access_token"] = "token-a"
+    at.session_state["user"] = {
+        "user_id": "u1",
+        "email": "a@example.com",
+        "username": "a",
+        "role": "user",
+    }
+    at.session_state["home_task_text"] = payload["task_text"]
+    at.session_state["home_desired_result"] = ""
+    at.session_state["home_project_name"] = ""
+    at.session_state["home_engine"] = payload["engine"]
+    at.session_state["home_eval_mode"] = payload["eval_mode"]
+    at.session_state["home_domain"] = payload["domain"]
+    at.session_state["quick_result"] = {"solution": "Сохранённый ответ A"}
+    at.session_state["quick_key"] = request_key(payload)
+    at.run()
+
+    assert not at.exception, at.exception
+    assert any("Сохранённый ответ A" in item.value for item in at.markdown)
+
+
+def test_progress_indicator_html_is_rendered():
+    at = AppTest.from_string(
+        "from utils.inflight import render_progress\n"
+        "render_progress('Агенты работают…', 'подсказка')",
+        default_timeout=30,
+    )
+    at.run()
+    assert not at.exception, at.exception
+    assert any("triz-progress" in item.value for item in at.markdown)
+
+
+def test_theme_has_animated_progress_bar():
+    from utils.theme import _build_css
+
+    css = _build_css()
+    assert ".triz-progress-track" in css
+    assert "@keyframes triz-progress-slide" in css
 
 
 def test_batch_page():

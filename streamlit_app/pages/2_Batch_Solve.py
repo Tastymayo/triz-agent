@@ -13,6 +13,7 @@ from utils.inflight import (
     finish_request,
     is_inflight,
     render_api_error,
+    render_progress,
     take_pending,
 )
 from utils.methods import DOMAINS, ENGINES, EVAL_MODES
@@ -102,8 +103,11 @@ if inflight:
     if pending is None:
         finish_request(req_key)
         st.rerun()
-    with st.spinner(f"Решаем {len(pending['tasks'])} задач…"):
-        result = solve_batch(**pending)
+    render_progress(
+        f"Решаем {len(pending['tasks'])} задач…",
+        "Задачи обрабатываются параллельно, максимум по четыре одновременно.",
+    )
+    result = solve_batch(**pending)
     finish_request(req_key)
     if result:
         st.session_state.batch_result = result

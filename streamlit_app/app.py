@@ -12,7 +12,7 @@ from __future__ import annotations
 import streamlit as st
 
 from utils.api_client import login, logout, register
-from utils.history import render_history
+from utils.history import ensure_loaded, render_history
 from utils.navigation import (
     HOME_PAGE,
     USER_SECTION,
@@ -34,7 +34,6 @@ for key, default in (
     ("user", None),
     ("quick_result", None),
     ("quick_key", None),
-    ("history", []),
 ):
     st.session_state.setdefault(key, default)
 
@@ -82,6 +81,7 @@ with st.sidebar:
 
     if user:
         render_user_nav(role)
+        ensure_loaded(user)
         render_history()
         render_admin_nav(role)
     else:

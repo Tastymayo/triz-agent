@@ -50,8 +50,12 @@ def _extract_detail(response: requests.Response) -> str:
     return ""
 
 
+_FORM_PREFIXES = ("home_", "single_", "batch_", "ensemble_", "multi_")
+
+
 def api_request(method: str, endpoint: str, **kwargs: Any) -> Optional[Dict[str, Any]]:
     url = f"{API_URL}{endpoint}"
+    silent = bool(kwargs.pop("silent", False))
     headers = get_headers()
     if "headers" in kwargs:
         headers.update(kwargs.pop("headers"))
@@ -69,10 +73,13 @@ def api_request(method: str, endpoint: str, **kwargs: Any) -> Optional[Dict[str,
                 return {}
 
         response.raise_for_status()
-        st.session_state["last_api_error"] = None
+        if not silent:
+            st.session_state["last_api_error"] = None
         return response.json() if response.content else {}
 
     except requests.exceptions.RequestException as exc:
+        if silent:
+            return None
         status = exc.response.status_code if exc.response is not None else "??"
         detail = _extract_detail(exc.response) if exc.response is not None else ""
         message = f"API Error ({status}): {detail or exc}"
@@ -88,7 +95,14 @@ def _clear_session_state() -> None:
     st.session_state.user = None
     st.session_state["last_api_error"] = None
     for key in list(st.session_state.keys()):
-        if isinstance(key, str) and key.endswith(_EPHEMERAL_SUFFIXES):
+        if not isinstance(key, str):
+            continue
+        if (
+            key.endswith(_EPHEMERAL_SUFFIXES)
+            or key.startswith("history::")
+            or key.startswith("history_loaded::")
+            or key.startswith(_FORM_PREFIXES)
+        ):
             del st.session_state[key]
 
 
@@ -142,6 +156,16 @@ def get_health() -> Optional[Dict[str, Any]]:
 # ---------------------------------------------------------------------------
 # Решение задач
 # ---------------------------------------------------------------------------
+def get_history(limit: int = 20) -> Optional[Dict[str, Any]]:
+    """История запросов и ответов текущего пользователя (без всплывающих ошибок)."""
+
+    return api_request("GET", "/history", params={"limit": limit}, silent=True)
+
+
+def clear_history() -> Optional[Dict[str, Any]]:
+    return api_request("DELETE", "/history", silent=True)
+
+
 def solve(
     task_text: str,
     desired_result: str = "",

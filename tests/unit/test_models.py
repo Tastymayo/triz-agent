@@ -43,13 +43,14 @@ async def session(engine):
 class TestTablesCreated:
     """Проверка, что схема содержит нужные таблицы и индексы."""
 
-    def test_all_five_tables(self):
+    def test_all_tables(self):
         expected = {
             "triz_terms",
             "solution_cases",
             "uncertain_solutions",
             "solution_cache",
             "users",
+            "query_history",
         }
         assert set(Base.metadata.tables.keys()) == expected
 

@@ -12,7 +12,17 @@ import json
 import logging
 import re
 
+from backend.core.constants import TRIZ_METHODS
+
 logger = logging.getLogger(__name__)
+
+_METHOD_IDS = tuple(sorted(TRIZ_METHODS, key=len, reverse=True))
+_METHOD_ID_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?:"
+    + "|".join(re.escape(item) for item in _METHOD_IDS)
+    + r")(?![A-Za-z0-9_])",
+    re.IGNORECASE,
+)
 
 _TOKENIZER_ARTEFACT_RE = re.compile(
     r"(?:LBLBLB|YYZBB|CCWCC|XXZXX)[A-Z_]*",
@@ -46,6 +56,39 @@ def _extract_from_json(raw: str) -> str:
 
     logger.warning("JSON has no known solution key, keeping original response")
     return raw
+
+
+def humanize_method_ids(text: str) -> str:
+    """Заменяет машинные id методов ТРИЗ на русские названия.
+
+    Модель иногда переписывает в ответ технические идентификаторы из
+    промпта (``ifr``, ``principles_40``). Пользователю нужны названия
+    методов, а не ключи каталога.
+    """
+
+    if not text:
+        return text
+
+    for method, title in TRIZ_METHODS.items():
+        token = rf"(?<![A-Za-z0-9_]){re.escape(method)}(?![A-Za-z0-9_])"
+        escaped_title = re.escape(title)
+        text = re.sub(
+            rf"{token}\s*[—–\-:]\s*{escaped_title}",
+            title,
+            text,
+            flags=re.IGNORECASE,
+        )
+        text = re.sub(
+            rf"{token}\s*\(\s*{escaped_title}\s*\)",
+            title,
+            text,
+            flags=re.IGNORECASE,
+        )
+
+    return _METHOD_ID_RE.sub(
+        lambda match: TRIZ_METHODS.get(match.group(0).lower(), match.group(0)),
+        text,
+    )
 
 
 def clean_solution(raw: str) -> str:
@@ -113,6 +156,9 @@ def clean_solution(raw: str) -> str:
     if _CJK_PUNCT_RE.search(raw):
         logger.warning("CJK punctuation detected in output")
         raw = _CJK_PUNCT_RE.sub("", raw).strip()
+
+    # 10. Машинные id методов ТРИЗ → русские названия.
+    raw = humanize_method_ids(raw).strip()
 
     if not raw:
         logger.warning("Clean solution resulted in empty string, returning raw")

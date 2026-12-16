@@ -20,12 +20,13 @@ import httpx
 from backend.core.config import get_settings
 from backend.utils.http_client import get_ollama_client
 from backend.utils.llm_processing import clean_solution
+from backend.utils.ollama_options import DEFAULT_SEED, build_ollama_options
 
 logger = logging.getLogger(__name__)
 
 settings = get_settings()
 
-_DEFAULT_SEED = 42
+_DEFAULT_SEED = DEFAULT_SEED
 
 
 async def call_ollama_with_model(
@@ -47,9 +48,7 @@ async def call_ollama_with_model(
     if model_name.startswith("ollama/"):
         model_name = model_name.replace("ollama/", "")
 
-    options: dict = {"temperature": temperature}
-    if seed is not None:
-        options["seed"] = seed
+    options = build_ollama_options(temperature=temperature, seed=seed)
 
     payload = {
         "model": model_name,

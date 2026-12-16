@@ -12,6 +12,7 @@ from utils.inflight import (
     finish_request,
     is_inflight,
     render_api_error,
+    render_progress,
     take_pending,
 )
 from utils.methods import DOMAINS, ENGINES, EVAL_MODES
@@ -111,8 +112,12 @@ if inflight:
     if pending is None:
         finish_request(req_key)
         st.rerun()
-    with st.spinner("Агенты работают… Это может занять до нескольких минут."):
-        result = solve(**pending)
+    render_progress(
+        "Агенты работают…",
+        "Подбор методов ТРИЗ, поиск по базе знаний, критик и редактор. "
+        "Обычно занимает 1–3 минуты.",
+    )
+    result = solve(**pending)
     finish_request(req_key)
     if result:
         st.session_state.quick_result = result
